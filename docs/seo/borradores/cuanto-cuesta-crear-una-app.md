@@ -12,7 +12,7 @@
 
 ## Decisiones pendientes de Rubén antes de publicar
 
-1. **Precio de entrada en toda la web.** Hoy la web dice «una primera fase suele partir de 10.000 €» (home, FAQ de «Sobre Nimbel Code») y /desarrollo-de-apps dice que «la primera fase es el MVP y suele partir de 10.000 €». El catálogo pone el MVP en 5.000–6.500 € y la app básica en 10.000–18.000 €. Este borrador usa el catálogo. Propuesta para alinear el resto: «Un MVP parte de 5.000 €; una app con usuarios y panel de gestión, de 10.000 €». El 10.000 € sigue siendo cierto (app básica) y solo cambia la frase de /desarrollo-de-apps, que confunde MVP con app básica. Ojo: la decisión del 2026-10-28 avisaba de que una cifra baja puede restar credibilidad; aquí se compensa diciendo qué incluye cada nivel.
+1. ~~**Precio de entrada en toda la web.**~~ **Resuelta el 2026-11-30:** mandan los precios del catálogo (MVP 5.000–6.500 €, app básica 10.000–18.000 €) y el resto de la web se alinea con ellos en la tarea T4.32 de la guía comercial (home, FAQ de «Sobre Nimbel Code», /desarrollo-de-apps y `llms.txt`). La frase exacta de cada página se revisa en esa tarea. Ver `docs/seo/decisiones.md`.
 2. **Publicar los cuatro rangos.** La guía T6.1 los usa y GEO Metrics pide cifras en HTML. Confirmar que también van en la web abierta.
 3. **Caso con precio.** No se publica el precio de FAMBA ni de ningún cliente. Los ejemplos de cada nivel van sin nombre.
 

@@ -2,6 +2,10 @@
 
 Registro cronológico, la más reciente arriba. Formato: `### AAAA-MM-DD — título`, qué se decidió y por qué.
 
+### 2026-11-30 — Los precios de la web salen del catálogo comercial
+**Qué**: las cifras de precio de toda la web (home, FAQ de «Sobre Nimbel Code», /desarrollo-de-apps, `llms.txt` y la futura /cuanto-cuesta-crear-una-app) usan los rangos del catálogo comercial de la base: MVP 5.000–6.500 € y app básica 10.000–18.000 €. Hoy /desarrollo-de-apps dice que el MVP «suele partir de 10.000 €», que mezcla MVP con app básica. Se corrige en la tarea T4.32 de la guía comercial.
+**Por qué**: la página de precios (T6.2) y la guía descargable (T6.1) usan el catálogo, y una web con dos precios de entrada distintos resta credibilidad. Lo decidió Rubén el 30/11. Sigue vigente el aviso del 2026-10-28: cada cifra va con lo que incluye ese nivel.
+
 ### 2026-11-24 — Enlaces cortos /l/ para LinkedIn, con redirección 302
 **Qué**: los enlaces con UTM que se publican en LinkedIn se comparten como un enlace corto bajo `/l/`, que redirige con un 302 en `vercel.json` a la URL con UTM. El primero es `/l/famba`, que lleva a `/casos/famba/?utm_source=linkedin&utm_medium=post&utm_campaign=salud`. Las UTM siguen la convención del 2026-11-15.
 **Por qué**: LinkedIn no acorta los enlaces de los comentarios y la URL con UTM queda a la vista (pasó en el primer comentario del post de Famba). El prefijo `/l/` reserva un espacio para estos enlaces sin ocupar rutas de la raíz. Se usa 302 y no 301 porque el navegador no lo guarda en caché y así se pueden cambiar las UTM o el destino. Estos enlaces no necesitan transmitir SEO, porque la página de destino tiene su canonical. Se descartaron un acortador externo (otro dominio en un post sobre datos de salud) y quitar las UTM (se pierden la distinción entre post y mensaje y la atribución en Calendly). Decisión de Rubén.
