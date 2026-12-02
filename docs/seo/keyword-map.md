@@ -322,7 +322,7 @@ Candidatas (7):
 
 Referencia ya medida: «auditoria de codigo», 20 (DataForSEO, 2026-11-12), y «mantenimiento de apps», 10.
 
-Para la validación: una sola tarea de volumen (Keywords Data API, España/español) con las 5 que faltan; Labs y SERP solo si alguna sale con volumen.
+Para la validación (la hace Sol y elige ella la keyword, `decisiones.md`, 2026-12-02): una sola tarea de volumen (Keywords Data API, España/español) con las 5 que faltan; Labs y SERP solo si alguna sale con volumen.
 
 Antes de T4.28 no quedaba ninguna: las candidatas anteriores se validaron con DataForSEO el 2026-11-15 (ver «En investigación: sector salud, aplicaciones, SaaS, mantenimiento y Barcelona») o ya tenían dato («cómo elegir empresa de desarrollo de software», sin volumen, en «En investigación: comparativa de empresas», 2026-11-11). Las nuevas candidatas se añaden aquí y no se crean páginas con ellas hasta validarlas.
 
