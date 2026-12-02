@@ -38,6 +38,7 @@
 | custom software development barcelona | — | /en | Comercial | GSC: posición 4 | n/d | En curso: en el title desde 2026-11-02 |
 | base de datos vectorial | pgvector (480), búsqueda semántica (50), que es una base de datos vectorial (40), RAG con PostgreSQL | /blog/base-de-datos-vectorial | Informativa (autoridad y GEO, no captación directa) | 260 (DataForSEO) | 32 (Semrush) | Hecho 2026-11-07 (primer artículo del blog) |
 | sistema legacy | sistemas legacy (140, agrupada), software legacy (40, KD 47), modernización de sistemas legacy (10) | /blog/modernizar-sistema-legacy | Informativa con interés comercial (puja de anuncios 17–24 $) | 140 (DataForSEO) | 0 (DataForSEO) | Hecho 2026-11-20 (artículo de Albert, caso NewsUp) |
+| rescate de proyectos de software | auditoría de software (20, agrupa «auditoria de software»; secundaria, solo en la sección de la auditoría), auditoria de codigo (20) | /rescate-de-proyectos/ (nueva) | Comercial (conversión y GEO: prompt de rescate de GEO Metrics, no captación) | — (DataForSEO 2026-11-12) | n/d | Elegida — pendiente de crear (Sol, 2026-12-02; ver «Página de rescate de proyectos (T4.28)») |
 
 ### Revalidación con DataForSEO (2026-11-20)
 
@@ -301,7 +302,37 @@ Fuente: DataForSEO, Keywords Data API (Google Ads), España/español, media de 1
 | desarrollo software médico, digitalización sanitaria, transformación digital sanidad, desarrollo de apps médicas, plataforma educativa a medida, desarrollo plataforma educativa, plataforma lms a medida, software educativo a medida, desarrollo app educativa, plataforma de formación para empresas, software industrial a medida, desarrollo software industrial, software para fábricas, app para industria, software para logística a medida | — | — | Sin volumen |
 
 ## Sin validar todavía
-Ninguna desde el 2026-11-15: las candidatas que había se validaron con DataForSEO ese día (ver «En investigación: sector salud, aplicaciones, SaaS, mantenimiento y Barcelona») o ya tenían dato («cómo elegir empresa de desarrollo de software», sin volumen, en «En investigación: comparativa de empresas», 2026-11-11). Las nuevas candidatas se añaden aquí y no se crean páginas con ellas hasta validarlas.
+
+No queda ninguna pendiente (la última, T4.28, se validó el 2026-12-02; abajo se deja su análisis).
+
+### Página de rescate de proyectos (T4.28) — validada 2026-12-02
+
+Origen: borrador de textos de la página de rescate (Sol, 2026-11-27), que sale de la recomendación de GEO Metrics del 24/11 (`nimbel-kb/marketing/blog/recomendaciones-geo-metrics-2026-11.md`). URL: `/rescate-de-proyectos/` (confirmada), enlazada desde la home (servicio «Rescate e integración») y desde `/desarrollo-de-apps`. La página sirve sobre todo para el prompt de rescate de GEO Metrics («Necesito una empresa que rescate un proyecto de software que dejó a medias otro proveedor»), no para tráfico de Google.
+
+Ya sin volumen antes (no repetir): «rescate de proyectos de software», «rescatar proyecto software», «terminar mi app» y «arreglar app hecha con ia» (2026-11-12, «En investigación: vibe coding y apps hechas con IA»).
+
+Datos (DataForSEO, Keywords Data API, Google Ads search volume, España/español, modo Standard, media de 12 meses nov 2025–oct 2026; 2026-12-02):
+
+| Keyword | Vol/mes | Competencia | CPC | Fuente y fecha |
+|---|---|---|---|---|
+| cambiar de empresa de desarrollo | — | — | — | DataForSEO 2026-12-02 |
+| continuar desarrollo app | — | — | — | DataForSEO 2026-12-02 |
+| terminar desarrollo app | — | — | — | DataForSEO 2026-12-02 |
+| proyecto de software abandonado | — | — | — | DataForSEO 2026-12-02 |
+| auditoría de software | 20 (10–50 según el mes; pico de 50 en marzo de 2026) | Baja (índice 10) | 2,25 $ | DataForSEO 2026-12-02 |
+| auditoria de software | 20 (mismos datos mes a mes: Google Ads la agrupa con «auditoría de software») | Baja (índice 10) | 2,25 $ | DataForSEO 2026-12-02 |
+| cambiar de proveedor de software | — | — | — | DataForSEO 2026-11-15 (no se repitió) |
+| mantenimiento de aplicaciones | 10 | — | — | DataForSEO 2026-11-15 (no se repitió) |
+
+Referencia ya medida: «auditoria de codigo», 20 (DataForSEO, 2026-11-12), y «mantenimiento de apps», 10.
+
+SERP de «auditoría de software» (top 10 orgánico, google.es, escritorio, modo Standard, 2026-12-02): intención mixta. Hay auditorías de seguridad (sentinelone.com, ciberso.com), herramientas para hacer auditorías contables o de riesgos (piranirisk.com, blog.invgate.com, lefebvre.es), auditorías de procesos y de calidad (sqs.es, luisvilanova.es), un PDF de Scribd sobre auditar licencias y un vídeo de YouTube sobre auditoría informática. Solo una página es un servicio como el nuestro: ceroideas.es/auditoria-software («auditoría técnica y operativa… precio fijo desde 1.500 €… presupuesto cerrado por fases»).
+
+Coste: 2 tareas de pago, ~0,06 $ en total (1 de volumen con 6 keywords y 1 de SERP top 10, 0,0012 $). Sin Labs ni KD: con 20/mes no hacía falta.
+
+**Elegida: «rescate de proyectos de software»** (Sol, 2026-12-02), con «auditoría de software» como secundaria. Ninguna keyword de rescate tiene volumen en Google, así que se elige la que mejor describe el servicio: es lo que pide el prompt de GEO Metrics para el que se hace la página, coincide con la URL `/rescate-de-proyectos/` y con el H1 provisional del borrador, y no la tiene ninguna otra URL. «auditoría de software» es la única con volumen (20), pero describe solo una fase del servicio (la auditoría de 200 €), no el rescate entero, y su SERP mezcla seguridad, herramientas de auditoría contable y calidad, con un solo servicio parecido al nuestro. Sirve como secundaria en la sección de la auditoría (fases 2 y 3 y el precio de 200 €), no como principal. Ver `decisiones.md` (2026-12-02).
+
+Antes de T4.28 no quedaba ninguna: las candidatas anteriores se validaron con DataForSEO el 2026-11-15 (ver «En investigación: sector salud, aplicaciones, SaaS, mantenimiento y Barcelona») o ya tenían dato («cómo elegir empresa de desarrollo de software», sin volumen, en «En investigación: comparativa de empresas», 2026-11-11). Las nuevas candidatas se añaden aquí y no se crean páginas con ellas hasta validarlas.
 
 ## Descartadas
 | Keyword | Motivo |
