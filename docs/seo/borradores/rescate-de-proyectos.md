@@ -12,8 +12,9 @@
 
 ## Keyword y URL
 
-- **Principal:** pendiente. Las candidatas están en `keyword-map.md` («Sin validar todavía» → «Página de rescate de proyectos (T4.28)»). La elige Sol tras el volumen de DataForSEO (`decisiones.md`, 2026-12-02).
-- **URL propuesta:** `/rescate-de-proyectos/`, a confirmar con la keyword.
+- **Principal:** «rescate de proyectos de software» (elegida por Sol el 2026-12-02; datos en `keyword-map.md`, «Página de rescate de proyectos (T4.28)», y motivo en `decisiones.md`, 2026-12-02). No tiene volumen en Google: se elige porque es la que mejor describe el servicio y la que usa el prompt de rescate de GEO Metrics. Ya está en el H1 provisional.
+- **Secundaria:** «auditoría de software» (20/mes, la única candidata con volumen). Va en la sección de la auditoría, no en el H1 ni en el title.
+- **URL:** `/rescate-de-proyectos/`, confirmada (coincide con la keyword principal).
 - **Enlaces hacia esta página:** desde la home (servicio «Rescate e integración» y situación «Tu proveedor anterior desapareció o el proyecto quedó a medias») y desde `/desarrollo-de-apps` (bloque «Rescates: cuando el proveedor anterior no funcionó»).
 
 ## Decisiones de Rubén
@@ -26,7 +27,7 @@ Resuelto (02/12):
 
 Ya resuelto (27/11): auditoría como segunda opinión aunque el proveedor siga, sí; «lo ponemos a tu nombre», se quita; FAMBA y NewsUp como rescate, sí.
 
-Falta: la keyword principal y que Rubén apruebe el texto.
+Falta: que Rubén apruebe el texto (la keyword ya está elegida, 02/12).
 
 Revisado (02/12): ninguna pregunta repite otra de la web. Se quitaron las respuestas que ya estaban en otras páginas (cómo programamos con IA y «el código queda en tu poder»), que ahora se enlazan, y «¿Hay que tirarlo todo?», que ya responde la fase 4.
 
