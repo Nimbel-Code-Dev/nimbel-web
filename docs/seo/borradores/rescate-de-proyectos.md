@@ -16,13 +16,17 @@
 - **URL propuesta:** `/rescate-de-proyectos/`, a confirmar con la keyword.
 - **Enlaces hacia esta página:** desde la home (servicio «Rescate e integración» y situación «Tu proveedor anterior desapareció o el proyecto quedó a medias») y desde `/desarrollo-de-apps` (bloque «Rescates: cuando el proveedor anterior no funcionó»).
 
-## Pendiente de Rubén
+## Decisiones de Rubén
 
-1. Precio, plazo y alcance de la auditoría (es la misma pregunta que la de los 100 € de Luis Alberto).
-2. Tecnologías con las que sí y con las que no.
-3. **¿Puede llevar bloque de preguntas frecuentes?** La regla del 03/11 (`decisiones.md`) solo lo permite en artículos nuevos (3–5 dudas, respuesta en ≤3 líneas); la home y /desarrollo-de-apps no lo llevan. Si no, las cuatro respuestas pasan a texto normal en sus secciones.
+Resuelto (02/12):
+
+1. **Auditoría:** 200 € sin IVA (todos los precios de Nimbel van sin IVA), una semana de plazo y aviso en el momento si aparece algo urgente. Si contratan la primera fase en el mes siguiente, se descuentan los 200 €. Qué incluye y qué no, en el catálogo comercial de la base («Auditoría de proyecto»). Lo de uso interno (las horas que lleva) no se publica.
+2. **Tecnologías:** las de la ficha de Nimbel («Tecnologías con las que trabajamos»). Si un proyecto usa otra, se dice que se revisa en la auditoría.
+3. **Preguntas frecuentes:** desde el 02/12 van en todas las páginas (`decisiones.md`), así que esta lleva las suyas tal cual. Maribel las monta con el bloque reutilizable (T4.31).
 
 Ya resuelto (27/11): auditoría como segunda opinión aunque el proveedor siga, sí; «lo ponemos a tu nombre», se quita; FAMBA y NewsUp como rescate, sí.
+
+Falta: la keyword principal y que Rubén apruebe el texto.
 
 Revisado (02/12): ninguna pregunta repite otra de la web. Se quitaron las respuestas que ya estaban en otras páginas (cómo programamos con IA y «el código queda en tu poder»), que ahora se enlazan, y «¿Hay que tirarlo todo?», que ya responde la fase 4.
 
@@ -76,16 +80,16 @@ Las herramientas de IA sirven para validar una idea muy rápido. El problema lle
 - **FAMBA**, con el Hospital Clínic de Barcelona. Cuando llegamos, llevaban casi dos años con otro proveedor. En tres meses tenían la primera versión y hoy la usan 8.000 personas. [Ver el caso](/casos/famba/)
 - **NewsUp**, plataforma de RRPP y comunicación para marcas y agencias. Pasó por dos proveedores hasta que rescatamos el proyecto y lo llevamos a producción. [Ver el caso](/casos/newsup/)
 
-### 8. Preguntas frecuentes (pendiente del punto 3)
+### 8. Preguntas frecuentes
 
 **¿Cuánto cuesta la auditoría?**
-[Pendiente de Rubén: precio, si lleva IVA y qué incluye. Solo de la auditoría: no repetir el precio de «¿Cuánto cuesta un proyecto?».]
+200 € sin IVA. Incluye la revisión de los accesos y del código, una prueba de la app, un informe de 2 o 3 páginas con nuestra recomendación y el precio cerrado de la primera fase, y una llamada de 30 minutos para explicártelo. Si contratas la primera fase en el mes siguiente, te descontamos los 200 €.
 
 **¿Cuánto se tarda en saber qué hacer?**
-[Pendiente de Rubén: plazo de la auditoría.]
+Una semana. Si durante la auditoría encontramos algo urgente, te avisamos en el momento, sin esperar al informe.
 
 **¿Trabajáis con cualquier tecnología?**
-[Pendiente de Rubén: con qué tecnologías sí y con cuáles no.]
+Trabajamos sobre todo con TypeScript, React, Astro, Capacitor (apps de iOS y Android), Node.js con NestJS, Firebase y Google Cloud, PostgreSQL y Stripe. Si tu proyecto usa otra tecnología, la revisamos en la auditoría.
 
 **¿Y si el proveedor anterior sigue en el proyecto?**
 Podemos hacer solo la auditoría, como segunda opinión, y tú decides qué hacer con ella.
