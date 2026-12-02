@@ -13,8 +13,9 @@
 ## Decisiones pendientes de Rubén antes de publicar
 
 1. ~~**Precio de entrada en toda la web.**~~ **Resuelta el 2026-11-30:** mandan los precios del catálogo (MVP 5.000–6.500 €, app básica 10.000–18.000 €) y el resto de la web se alinea con ellos en la tarea T4.32 de la guía comercial (home, FAQ de «Sobre Nimbel Code», /desarrollo-de-apps y `llms.txt`). La frase exacta de cada página se revisa en esa tarea. Ver `docs/seo/decisiones.md`.
-2. **Publicar los cuatro rangos.** La guía T6.1 los usa y GEO Metrics pide cifras en HTML. Confirmar que también van en la web abierta.
-3. **Caso con precio.** No se publica el precio de FAMBA ni de ningún cliente. Los ejemplos de cada nivel van sin nombre.
+2. ~~**Publicar los cuatro rangos.**~~ **Resuelta el 2026-12-02:** sí, los cuatro rangos van también en la web abierta, en HTML.
+3. ~~**Caso con precio.**~~ **Resuelta el 2026-12-02:** no se publica el precio de FAMBA ni de ningún cliente. Los ejemplos de cada nivel van sin nombre.
+4. **Formulario: resuelta el 2026-12-02.** Lo desarrollamos nosotros, sin servicios de terceros incrustados. El camino técnico se elige antes de montarlo.
 
 ## Keywords
 
@@ -123,10 +124,10 @@ No repite «¿Cuánto cuesta un proyecto?» de la FAQ de «Sobre Nimbel Code».
 
 - **¿El precio incluye el diseño?** Sí. Cada nivel incluye el diseño de las pantallas que entran en esa fase.
 - **¿Puedo empezar con un MVP y ampliarlo después?** Sí. Es como trabajamos: la app crece por fases y cada una tiene su presupuesto cerrado.
-- **¿Hay costes aparte del desarrollo?** El alojamiento y las cuentas de App Store y Google Play se pagan aparte, salvo en la gestión completa, que incluye la infraestructura.
+- **¿Hay costes aparte del desarrollo?** El alojamiento y las cuentas de App Store y Google Play se pagan aparte, salvo en la gestión completa, que incluye la infraestructura. Van siempre a nombre de tu empresa, porque son tuyas.
 - **¿Por qué no cobráis por horas?** Porque lo que te importa es lo que consigues, no el tiempo que tardamos. Así sabes el precio antes de empezar.
 
-> Comprobar con Rubén las respuestas 1 y 3 antes de publicar: son razonables con el catálogo, pero el catálogo no lo dice expresamente.
+> Respuestas 1 y 3 confirmadas por Rubén el 2026-12-02 y anotadas en el catálogo comercial.
 
 ### 9. Cierre (bloque «¿Hablamos de tu app?» del Design System)
 
@@ -172,9 +173,9 @@ Antetítulo: El siguiente paso · H2: ¿Hablamos de tu app? · Texto: Reserva un
 
 ## Antes de publicar
 
-- [ ] Rubén aprueba el texto y resuelve las «Decisiones pendientes».
+- [ ] Rubén aprueba el texto. Las «Decisiones pendientes» están resueltas (02/12).
 - [ ] Maribel entrega el diseño y Rubén lo aprueba.
 - [ ] PDF de la guía T6.1 maquetado y subido a `public/`.
-- [ ] Formulario conectado (camino por decidir) y `/privacidad` actualizada.
+- [ ] Formulario conectado (desarrollo propio, 02/12; camino técnico por elegir) y `/privacidad` actualizada.
 - [ ] Ruta en Astro, enlace desde /desarrollo-de-apps y desde la FAQ de «Sobre Nimbel Code».
 - [ ] Estado en `keyword-map.md` y tarea en `backlog.md`.
