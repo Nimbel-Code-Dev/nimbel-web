@@ -1,6 +1,6 @@
 # /rescate-de-proyectos — borrador
 
-> **BORRADOR, sin publicar.** Textos de la página de rescate de proyectos (T4.28 de la guía comercial). Pasa al repo desde Notion el 2026-12-02 para que el equipo pueda leerlo. Cuando la keyword esté elegida y Rubén apruebe el texto, Maribel la diseña (T4.29).
+> **TEXTO APROBADO, sin publicar.** Textos de la página de rescate de proyectos (T4.28 de la guía comercial, hecha el 2026-12-02). Pasa al repo desde Notion el 2026-12-02 para que el equipo pueda leerlo. Rubén aprobó el texto el 02/12; con la keyword, la auditoría y las tecnologías ya añadidas, Maribel la diseña (T4.31, 09/12) y después se monta en código (T4.29).
 
 Última actualización: 2026-12-02 · Solo en español (sin versión en inglés por ahora).
 
@@ -27,7 +27,7 @@ Resuelto (02/12):
 
 Ya resuelto (27/11): auditoría como segunda opinión aunque el proveedor siga, sí; «lo ponemos a tu nombre», se quita; FAMBA y NewsUp como rescate, sí.
 
-Falta: que Rubén apruebe el texto (la keyword ya está elegida, 02/12).
+Texto aprobado por Rubén el 02/12, sin otra revisión. No falta nada: la T4.28 está hecha.
 
 Revisado (02/12): ninguna pregunta repite otra de la web. Se quitaron las respuestas que ya estaban en otras páginas (cómo programamos con IA y «el código queda en tu poder»), que ahora se enlazan, y «¿Hay que tirarlo todo?», que ya responde la fase 4.
 
