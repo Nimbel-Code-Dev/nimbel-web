@@ -3,7 +3,7 @@
 Registro cronológico, la más reciente arriba. Formato: `### AAAA-MM-DD — título`, qué se decidió y por qué.
 
 ### 2026-12-02 — Sol hace el análisis de keywords y elige la keyword de las páginas nuevas
-**Qué**: desde la página de rescate (T4.28), Sol hace el análisis de keywords de las páginas nuevas con DataForSEO y elige ella la keyword principal, sin que Rubén la valide. Todo el análisis (datos, fecha, fuente, coste y keyword elegida) se apunta en `keyword-map.md`, nunca en Notion ni en otro sitio. Siguen igual las reglas de gasto de DataForSEO del `CLAUDE.md` del repo y el criterio de `keyword-map.md`. Sol usa sus propias credenciales de la API, que le pasa Rubén por el gestor de contraseñas.
+**Qué**: desde la página de rescate (T4.28), Sol hace el análisis de keywords de las páginas nuevas con DataForSEO y elige ella la keyword principal, sin que Rubén la valide. Todo el análisis (datos, fecha, fuente, coste y keyword elegida) se apunta en `keyword-map.md`, nunca en Notion ni en otro sitio. Siguen igual las reglas de gasto de DataForSEO del `CLAUDE.md` del repo y el criterio de `keyword-map.md`. Las credenciales de la API se las pasa Rubén por el gestor de contraseñas.
 **Por qué**: lo decidió Rubén el 02/12 para no frenar las páginas nuevas esperando su validación. Antes, Sol preparaba las candidatas y Rubén las validaba, y las de T4.28 se quedaron en un borrador de Notion al que él no tenía acceso.
 
 ### 2026-11-30 — Los precios de la web salen del catálogo comercial
