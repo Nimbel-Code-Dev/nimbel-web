@@ -1,6 +1,6 @@
 # Keyword map — nimbel.net
 
-Última actualización: 2026-11-20 · Fuente: Semrush (base de datos España) + Google Search Console + DataForSEO (desde 2026-11-07)
+Última actualización: 2026-12-02 · Fuente: Semrush (base de datos España) + Google Search Console + DataForSEO (desde 2026-11-07)
 
 > Volúmenes <100 son estimaciones poco fiables: sirven para priorizar, no como cifra real. Desde 2026-11-07 los datos nuevos salen de DataForSEO; los marcados como Semrush son anteriores y Semrush ya no se usa. DataForSEO suele dar menos volumen que Semrush para la misma keyword.
 
@@ -301,7 +301,30 @@ Fuente: DataForSEO, Keywords Data API (Google Ads), España/español, media de 1
 | desarrollo software médico, digitalización sanitaria, transformación digital sanidad, desarrollo de apps médicas, plataforma educativa a medida, desarrollo plataforma educativa, plataforma lms a medida, software educativo a medida, desarrollo app educativa, plataforma de formación para empresas, software industrial a medida, desarrollo software industrial, software para fábricas, app para industria, software para logística a medida | — | — | Sin volumen |
 
 ## Sin validar todavía
-Ninguna desde el 2026-11-15: las candidatas que había se validaron con DataForSEO ese día (ver «En investigación: sector salud, aplicaciones, SaaS, mantenimiento y Barcelona») o ya tenían dato («cómo elegir empresa de desarrollo de software», sin volumen, en «En investigación: comparativa de empresas», 2026-11-11). Las nuevas candidatas se añaden aquí y no se crean páginas con ellas hasta validarlas.
+
+### Página de rescate de proyectos (T4.28)
+
+Origen: borrador de textos de la página de rescate (Sol, 2026-11-27), que sale de la recomendación de GEO Metrics del 24/11 (`nimbel-kb/marketing/blog/recomendaciones-geo-metrics-2026-11.md`). URL propuesta: `/rescate-de-proyectos/`, enlazada desde la home (servicio «Rescate e integración») y desde `/desarrollo-de-apps`. La página sirve sobre todo para el prompt de rescate de GEO Metrics («Necesito una empresa que rescate un proyecto de software que dejó a medias otro proveedor»), no para tráfico de Google. No se crea hasta tener keyword principal validada.
+
+Ya sin volumen (no repetir): «rescate de proyectos de software», «rescatar proyecto software», «terminar mi app» y «arreglar app hecha con ia» (2026-11-12, «En investigación: vibe coding y apps hechas con IA»).
+
+Candidatas (7):
+
+| Keyword | Dato previo en este archivo | Qué hacer |
+|---|---|---|
+| cambiar de empresa de desarrollo | — | Validar volumen |
+| continuar desarrollo app | — | Validar volumen |
+| terminar desarrollo app | — | Validar volumen |
+| proyecto de software abandonado | — | Validar volumen |
+| auditoria de software (y «auditoría de software») | — | Validar volumen |
+| cambiar de proveedor de software | Sin volumen (DataForSEO, 2026-11-15) | No repetir: dato de menos de 6 meses |
+| mantenimiento de aplicaciones | 10 (DataForSEO, 2026-11-15) | No repetir: dato de menos de 6 meses |
+
+Referencia ya medida: «auditoria de codigo», 20 (DataForSEO, 2026-11-12), y «mantenimiento de apps», 10.
+
+Para la validación: una sola tarea de volumen (Keywords Data API, España/español) con las 5 que faltan; Labs y SERP solo si alguna sale con volumen.
+
+Antes de T4.28 no quedaba ninguna: las candidatas anteriores se validaron con DataForSEO el 2026-11-15 (ver «En investigación: sector salud, aplicaciones, SaaS, mantenimiento y Barcelona») o ya tenían dato («cómo elegir empresa de desarrollo de software», sin volumen, en «En investigación: comparativa de empresas», 2026-11-11). Las nuevas candidatas se añaden aquí y no se crean páginas con ellas hasta validarlas.
 
 ## Descartadas
 | Keyword | Motivo |
