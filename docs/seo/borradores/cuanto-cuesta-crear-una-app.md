@@ -131,7 +131,7 @@ No repite «¿Cuánto cuesta un proyecto?» de la FAQ de «Sobre Nimbel Code».
 
 ### 9. Cierre (bloque «¿Hablamos de tu app?» del Design System)
 
-Antetítulo: El siguiente paso · H2: ¿Hablamos de tu app? · Texto: Reserva una llamada con Rubén, nuestro CEO y CTO. Cuéntale qué necesitas y te dirá en qué nivel encaja y cuánto costaría. · Lista: Llamada sin compromiso · Respuesta en menos de 24 h · Presupuesto cerrado por fases · Botón `Hablemos`.
+Antetítulo: El siguiente paso · H2: ¿Hablamos de tu app? · Texto: Reserva una llamada con Rubén, nuestro CEO. Cuéntale qué necesitas y te dirá en qué nivel encaja y cuánto costaría. · Lista: Llamada sin compromiso · Respuesta en menos de 24 h · Presupuesto cerrado por fases · Botón `Hablemos`.
 
 ## Página de gracias: /cuanto-cuesta-crear-una-app/gracias
 

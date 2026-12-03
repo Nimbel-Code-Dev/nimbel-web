@@ -1200,7 +1200,7 @@ describe('Team', () => {
   test('displays member names and roles', () => {
     const { container } = render(Team, { props: { locale: 'es' } });
     expect(container).toHaveTextContent('Rubén Sahagún');
-    expect(container).toHaveTextContent('CEO / CTO');
+    expect(container).toHaveTextContent('CEO');
   });
 
   test('images lazy loaded', () => {

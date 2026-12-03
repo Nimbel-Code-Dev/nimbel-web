@@ -244,10 +244,10 @@ export const es = {
       {
         id: "ruben-sahagun",
         name: "Rubén Sahagún",
-        role: "CEO / CTO",
+        role: "CEO",
         photo: "people/Ruben.jpg",
         linkedin: "https://www.linkedin.com/in/ruben1/",
-        photoAlt: "Foto de Rubén Sahagún, CEO/CTO de Nimbel Code",
+        photoAlt: "Foto de Rubén Sahagún, CEO de Nimbel Code",
       },
       {
         id: "giampiero-fermini",
@@ -404,7 +404,7 @@ export const es = {
       {
         question: "¿Quién dirige Nimbel Code?",
         answer:
-          '<a href="https://www.linkedin.com/in/ruben1" target="_blank" rel="noopener">Rubén Sahagún</a>, fundador, CEO y CTO. Es ingeniero informático por la Universidad Autónoma de Barcelona (UAB) y tiene más de 20 años de experiencia en desarrollo de software en banca, salud, certificación digital y streaming.',
+          '<a href="https://www.linkedin.com/in/ruben1" target="_blank" rel="noopener">Rubén Sahagún</a>, fundador y CEO. Es ingeniero informático por la Universidad Autónoma de Barcelona (UAB) y tiene más de 20 años de experiencia en desarrollo de software en banca, salud, certificación digital y streaming.',
       },
       {
         question: "¿Cuánto cuesta un proyecto?",

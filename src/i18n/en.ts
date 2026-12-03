@@ -246,10 +246,10 @@ export const en = {
       {
         id: "ruben-sahagun",
         name: "Rubén Sahagún",
-        role: "CEO / CTO",
+        role: "CEO",
         photo: "people/Ruben.jpg",
         linkedin: "https://www.linkedin.com/in/ruben1/",
-        photoAlt: "Photo of Rubén Sahagún, CEO/CTO at Nimbel Code",
+        photoAlt: "Photo of Rubén Sahagún, CEO at Nimbel Code",
       },
       {
         id: "giampiero-fermini",
@@ -405,7 +405,7 @@ export const en = {
       {
         question: "Who runs Nimbel Code?",
         answer:
-          '<a href="https://www.linkedin.com/in/ruben1" target="_blank" rel="noopener">Rubén Sahagún</a>, founder, CEO and CTO. He holds a degree in Computer Engineering from the Universitat Autònoma de Barcelona (UAB) and has over 20 years of experience in software development across banking, healthcare, digital certification and streaming.',
+          '<a href="https://www.linkedin.com/in/ruben1" target="_blank" rel="noopener">Rubén Sahagún</a>, founder and CEO. He holds a degree in Computer Engineering from the Universitat Autònoma de Barcelona (UAB) and has over 20 years of experience in software development across banking, healthcare, digital certification and streaming.',
       },
       {
         question: "How much does a project cost?",
