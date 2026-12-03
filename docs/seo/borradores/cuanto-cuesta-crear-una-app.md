@@ -2,7 +2,7 @@
 
 > **BORRADOR, sin publicar.** Contenido de la página y de su página de gracias para la T6.2 de la guía comercial. El diseño lo hace Maribel con el Design System Web a partir de este texto (ver «Brief de diseño» al final). Cuando Rubén apruebe el texto y Maribel el diseño, se monta en código y el texto pasa a `src/i18n/es.ts`.
 
-Última actualización: 2026-11-30 · Solo en español (sin versión en inglés por ahora).
+Última actualización: 2026-12-03 · Solo en español (sin versión en inglés por ahora).
 
 ## Fuentes de los datos
 
@@ -82,7 +82,7 @@ Respuesta directa: Mantener una app cuesta entre 0 y 490 € al mes, según cuá
 | **Mantenimiento** | 2 horas al mes y respuesta en 48 horas. La infraestructura está en tu cuenta. | 290 €/mes |
 | **Gestión completa** | 4 horas al mes, respuesta en 24 horas e infraestructura incluida. | 490 €/mes |
 
-Cierre: El código es tuyo desde el primer día, así que puedes cambiar de modalidad o de proveedor cuando quieras.
+Cierre: El código queda en tu poder desde el primer día, así que puedes cambiar de modalidad o de proveedor cuando quieras.
 
 ### 5. Cómo trabajamos por fases (H2: «Por qué trabajamos por fases»)
 
@@ -131,7 +131,7 @@ No repite «¿Cuánto cuesta un proyecto?» de la FAQ de «Sobre Nimbel Code».
 
 ### 9. Cierre (bloque «¿Hablamos de tu app?» del Design System)
 
-Antetítulo: El siguiente paso · H2: ¿Hablamos de tu app? · Texto: Reserva una llamada con Rubén, nuestro CEO. Cuéntale qué necesitas y te dirá en qué nivel encaja y cuánto costaría. · Lista: Llamada sin compromiso · Respuesta en menos de 24 h · Presupuesto cerrado por fases · Botón `Hablemos`.
+Antetítulo: El siguiente paso · H2: ¿Hablamos de tu app? · Texto: Reserva una llamada con Rubén, nuestro CEO. Cuéntale qué necesitas y te dirá en qué nivel encaja y cuánto costaría. · Lista: Llamada sin compromiso · Presupuesto cerrado por fases · Botón `Hablemos`.
 
 ## Página de gracias: /cuanto-cuesta-crear-una-app/gracias
 
@@ -173,7 +173,7 @@ Antetítulo: El siguiente paso · H2: ¿Hablamos de tu app? · Texto: Reserva un
 
 ## Antes de publicar
 
-- [ ] Rubén aprueba el texto. Las «Decisiones pendientes» están resueltas (02/12).
+- [x] Rubén aprueba el texto (03/12), con «el código queda en tu poder» y sin «Respuesta en menos de 24 h». Las «Decisiones pendientes» están resueltas (02/12).
 - [ ] Maribel entrega el diseño y Rubén lo aprueba.
 - [ ] PDF de la guía T6.1 maquetado y subido a `public/`.
 - [ ] Formulario conectado (desarrollo propio, 02/12; camino técnico por elegir) y `/privacidad` actualizada.
