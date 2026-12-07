@@ -303,7 +303,7 @@ Fuente: DataForSEO, Keywords Data API (Google Ads), España/español, media de 1
 
 ## En investigación: Stripe y pagos
 
-Origen: Rubén preguntó el 2026-12-07 si merece la pena nombrar Stripe en la web. La ficha de Nimbel lo cita en su stack («Stripe: pagos dentro de la app y suscripciones», en FAMBA y NewsUP); la web no lo nombra en ninguna página. Sin keyword principal ni URL asignada; no se ha decidido nada.
+Origen: Rubén preguntó el 2026-12-07 si merece la pena nombrar Stripe en la web. La ficha de Nimbel lo cita en su stack («Stripe: pagos dentro de la app y suscripciones», en FAMBA y NewsUP); la web no lo nombra en ninguna página. Sin keyword principal ni URL asignada. **Descartado el 2026-12-07**: la web no nombra Stripe (`decisiones.md`).
 
 Fuente: DataForSEO, Keywords Data API (Google Ads), España/español, media de 12 meses (nov 2025–oct 2026), modo live, consultado 2026-12-07. KD: DataForSEO Labs (no comparable con Semrush). «—» = sin dato. Coste: ~0,11 $ (1 de volumen con 46 keywords, 1 de KD con 5 y 2 de SERP top 10).
 
@@ -323,7 +323,7 @@ Fuente: DataForSEO, Keywords Data API (Google Ads), España/español, media de 1
 | integrar stripe, suscripciones stripe, stripe pagos recurrentes, integrar pasarela de pago, pasarela de pago (para) app, pagos en app, monetizar una app | 10 c/u | — | — | Residual |
 | integración stripe, integracion stripe, integrar stripe en app, integrar stripe en web, stripe desarrollador, desarrollador stripe, experto stripe, programador stripe, agencia stripe, integración pasarela de pago, integrar pagos en app, cobrar suscripciones online, app de suscripción, plataforma de suscripción a medida, integrar redsys, cobrar en una app, pasarela de pago a medida, desarrollo pasarela de pago | — | — | — | Sin volumen |
 
-Lectura: nadie busca en Google a alguien que le integre Stripe. Las keywords con volumen son de quien ya usa Stripe (entrar en su cuenta, documentación, comisiones) o de quien quiere pagar un recibo; todas las de contratar («integrar stripe», «desarrollador stripe», «experto stripe», «agencia stripe», «pasarela de pago a medida») tienen 10 o ninguna búsqueda. No justifica página propia ni keyword. Nombrar Stripe en el texto, como dato del stack o de un caso (pagos y suscripciones en FAMBA), no aporta tráfico, pero tampoco resta, y puede ayudar a que una IA asocie Nimbel con apps que cobran. El directorio stripe.partners es una vía de presencia (como los directorios de «Para conseguir presencia»), no de keyword; no se ha comprobado qué pide Stripe para entrar.
+Lectura: nadie busca en Google a alguien que le integre Stripe. Las keywords con volumen son de quien ya usa Stripe (entrar en su cuenta, documentación, comisiones) o de quien quiere pagar un recibo; todas las de contratar («integrar stripe», «desarrollador stripe», «experto stripe», «agencia stripe», «pasarela de pago a medida») tienen 10 o ninguna búsqueda. No justifica página propia ni keyword. Nombrar Stripe en el texto, como dato del stack o de un caso (pagos y suscripciones en FAMBA), no aporta tráfico, pero tampoco resta, y puede ayudar a que una IA asocie Nimbel con apps que cobran. El directorio stripe.partners es una vía de presencia (como los directorios de «Para conseguir presencia»), no de keyword; no se ha comprobado qué pide Stripe para entrar. Rubén lo descartó todo el 2026-12-07: más trabajo que beneficio.
 
 ## Sin validar todavía
 

@@ -2,6 +2,10 @@
 
 Registro cronológico, la más reciente arriba. Formato: `### AAAA-MM-DD — título`, qué se decidió y por qué.
 
+### 2026-12-07 — Stripe no se nombra en la web
+**Qué**: la web no nombra Stripe: ni página propia, ni keyword, ni mención en los textos de los casos o de /desarrollo-de-apps, ni alta en el directorio de partners de Stripe. Los datos están en «En investigación: Stripe y pagos» de `keyword-map.md`.
+**Por qué**: decisión de Rubén: es más trabajo que beneficio. Las búsquedas de contratar a alguien que integre Stripe («integrar stripe», «desarrollador stripe», «experto stripe», «agencia stripe», «pasarela de pago a medida») tienen 10 o ninguna al mes (DataForSEO, 2026-12-07). Las que tienen volumen son de quien ya usa Stripe o de quien quiere pagar un recibo («pasarela de pago»). Mencionarlo en el texto solo daría una señal pequeña a las IAs, sin tráfico.
+
 ### 2026-12-03 — Industria queda aparcada: la ficha no la incluye
 **Qué**: de las tres páginas de sector del 2026-11-15, se hacen salud (/software-sanitario) y educación (/software-centros-educativos). La de industria (/digitalizacion-industrial) queda aparcada y su keyword pasa a «En pausa» en `keyword-map.md`. La ficha de Nimbel sigue con cuatro sectores (salud, educación, medios y finanzas) y lo anota en «Qué no se dice». Se retoma cuando haya un cliente industrial con nombre: entonces se añade a la ficha y se escribe la página.
 **Por qué**: decisión de Rubén (T4.6 de la guía comercial). Cada sector de la ficha lleva un cliente real, y en industria no hay ninguno. Las páginas de sector son de conversión, no de captación (2026-11-15): lo que convence es el caso real, y sin él la página sería la más débil de las tres. Lombard Medical, si se cierra, encaja en salud.
