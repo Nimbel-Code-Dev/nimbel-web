@@ -1,6 +1,6 @@
 # Keyword map — nimbel.net
 
-Última actualización: 2026-12-02 · Fuente: Semrush (base de datos España) + Google Search Console + DataForSEO (desde 2026-11-07)
+Última actualización: 2026-12-07 · Fuente: Semrush (base de datos España) + Google Search Console + DataForSEO (desde 2026-11-07)
 
 > Volúmenes <100 son estimaciones poco fiables: sirven para priorizar, no como cifra real. Desde 2026-11-07 los datos nuevos salen de DataForSEO; los marcados como Semrush son anteriores y Semrush ya no se usa. DataForSEO suele dar menos volumen que Semrush para la misma keyword.
 
@@ -300,6 +300,30 @@ Fuente: DataForSEO, Keywords Data API (Google Ads), España/español, media de 1
 | software para centros educativos | 10 | 8,96 $ | Elegida para educación |
 | software para industria, software de gestión de producción, software industria 4.0, software gestión incidencias, digitalización de procesos industriales, software para empresas industriales | 10 c/u | — / 2,8 $ | Secundarias de industria |
 | desarrollo software médico, digitalización sanitaria, transformación digital sanidad, desarrollo de apps médicas, plataforma educativa a medida, desarrollo plataforma educativa, plataforma lms a medida, software educativo a medida, desarrollo app educativa, plataforma de formación para empresas, software industrial a medida, desarrollo software industrial, software para fábricas, app para industria, software para logística a medida | — | — | Sin volumen |
+
+## En investigación: Stripe y pagos
+
+Origen: Rubén preguntó el 2026-12-07 si merece la pena nombrar Stripe en la web. La ficha de Nimbel lo cita en su stack («Stripe: pagos dentro de la app y suscripciones», en FAMBA y NewsUP); la web no lo nombra en ninguna página. Sin keyword principal ni URL asignada; no se ha decidido nada.
+
+Fuente: DataForSEO, Keywords Data API (Google Ads), España/español, media de 12 meses (nov 2025–oct 2026), modo live, consultado 2026-12-07. KD: DataForSEO Labs (no comparable con Semrush). «—» = sin dato. Coste: ~0,11 $ (1 de volumen con 46 keywords, 1 de KD con 5 y 2 de SERP top 10).
+
+| Keyword | Vol/mes | KD | CPC | Lectura |
+|---|---|---|---|---|
+| stripe | 90.500 (110.000 en oct 2026) | — | 0,59 $ | Navegacional: quien ya usa Stripe y entra en su cuenta. No es nuestra |
+| redsys | 14.800 | — | 9,74 $ | Navegacional (la pasarela de los bancos españoles) |
+| pasarela de pago / pasarela de pagos | 2.400 (agrupadas) | 27 | 11,25 $ | Descartada (SERP 2026-12-07: pasarelas de pago de administraciones y bancos para pagar tributos y recibos —carm.es, euskadi.eus, AEAT, CaixaBank, Abanca—, Paycomet y una guía de Stripe. Quien busca quiere pagar algo o contratar una pasarela, no un desarrollo) |
+| que es stripe | 1.000 | — | 4,2 $ | Informativa («qué es»: fuera de criterio) |
+| pagos recurrentes | 880 | 0 | 3,08 $ | Informativa y de proveedores de cobro. Sin SERP revisada |
+| stripe connect | 590 | 5 | 3,15 $ | Producto de Stripe para marketplaces; público desarrollador. Sin SERP revisada |
+| stripe api, stripe checkout, stripe billing | 390 / 320 / 170 | — | 2,4–4,9 $ | Documentación del producto; público desarrollador |
+| stripe españa, stripe comisiones, stripe precios | 260 / 260 / 90 | 9 / — / — | 2–3,4 $ | Quien elige Stripe como proveedor |
+| stripe partner / stripe partners | 30 (agrupadas) | — | 9,92 $ | Navegacional (SERP 2026-12-07: el programa de partners de Stripe y su directorio stripe.partners; ninguna agencia ni empresa de desarrollo) |
+| stripe suscripciones, stripe wordpress, stripe shopify | 30–50 c/u | — | — | Residual; las dos últimas, de plugins |
+| stripe vs redsys / redsys vs stripe | 20 c/u | — | 2,43 $ | Residual, comparativa de proveedor |
+| integrar stripe, suscripciones stripe, stripe pagos recurrentes, integrar pasarela de pago, pasarela de pago (para) app, pagos en app, monetizar una app | 10 c/u | — | — | Residual |
+| integración stripe, integracion stripe, integrar stripe en app, integrar stripe en web, stripe desarrollador, desarrollador stripe, experto stripe, programador stripe, agencia stripe, integración pasarela de pago, integrar pagos en app, cobrar suscripciones online, app de suscripción, plataforma de suscripción a medida, integrar redsys, cobrar en una app, pasarela de pago a medida, desarrollo pasarela de pago | — | — | — | Sin volumen |
+
+Lectura: nadie busca en Google a alguien que le integre Stripe. Las keywords con volumen son de quien ya usa Stripe (entrar en su cuenta, documentación, comisiones) o de quien quiere pagar un recibo; todas las de contratar («integrar stripe», «desarrollador stripe», «experto stripe», «agencia stripe», «pasarela de pago a medida») tienen 10 o ninguna búsqueda. No justifica página propia ni keyword. Nombrar Stripe en el texto, como dato del stack o de un caso (pagos y suscripciones en FAMBA), no aporta tráfico, pero tampoco resta, y puede ayudar a que una IA asocie Nimbel con apps que cobran. El directorio stripe.partners es una vía de presencia (como los directorios de «Para conseguir presencia»), no de keyword; no se ha comprobado qué pide Stripe para entrar.
 
 ## Sin validar todavía
 
