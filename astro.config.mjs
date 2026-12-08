@@ -12,6 +12,14 @@ export default defineConfig({
   // Estático: con output "server" las imágenes van por /_image y dan 404 en Vercel
   // Sin Vercel Web Analytics: la analítica es Umami (decisiones.md, 2026-11-15)
   adapter: vercel(),
+  // Dominios desde los que se aceptan envíos de formularios (/api/guia-precios).
+  // Sin esto, la función de Vercel se ve como https://localhost y rechaza el envío.
+  security: {
+    allowedDomains: [
+      { hostname: "www.nimbel.net", protocol: "https" },
+      { hostname: "**.vercel.app", protocol: "https" },
+    ],
+  },
   integrations: [
     // privacidad y las páginas de gracias son noindex: no deben aparecer en el sitemap
     sitemap({ filter: (page) => !page.includes("/privacidad") && !page.includes("/gracias") }),
