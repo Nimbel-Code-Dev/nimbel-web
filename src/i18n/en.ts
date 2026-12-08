@@ -189,7 +189,10 @@ export const en = {
       {
         title: "Price and timelines",
         description:
-          "They depend on the scope: a simple internal tool doesn't cost the same as a platform with a mobile app and integrations. That's why we work in phases, with a fixed budget and timeline for each one. A first phase usually starts at €10,000, and most of our clients started that way before continuing to evolve their software with us. We'll soon publish a page with more detail on pricing.",
+          "They depend on the scope: a simple internal tool doesn't cost the same as a platform with a mobile app and integrations. That's why we work in phases, with a fixed budget and timeline for each one. An MVP, with one key feature to validate the idea, costs between €5,000 and €6,500. A basic app, with users, permissions and an admin panel, between €10,000 and €18,000.",
+        // La página de precios solo existe en español: sin texto ni enlace en inglés
+        link: { label: "", href: "" },
+        after: "",
       },
       {
         title: "The code stays in your hands",
@@ -410,7 +413,7 @@ export const en = {
       {
         question: "How much does a project cost?",
         answer:
-          "We work in phases, with a fixed budget for each one. A first phase usually starts at €10,000, and most of our clients started that way before continuing to evolve their software with us.",
+          "We work in phases, with a fixed budget for each one. An MVP costs between €5,000 and €6,500, and a basic app between €10,000 and €18,000.",
       },
       {
         question: "How can I contact Nimbel Code?",
@@ -477,7 +480,7 @@ export const en = {
         {
           title: "How much does it cost to build an app",
           description:
-            "We work in phases, with a fixed budget for each one, so you know what you'll invest before we start. The first phase is the MVP and usually starts at €10,000. From there, the product grows in phases as you need it.",
+            "We work in phases, with a fixed budget for each one, so you know what you'll invest before we start. The first phase is usually an MVP, with one key feature to validate the idea, and costs between €5,000 and €6,500. If you need users, permissions and an admin panel from the start, it's a basic app: between €10,000 and €18,000. From there, the product grows in phases as you need it.",
         },
         {
           title: "The code stays in your hands",
