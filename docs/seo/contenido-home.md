@@ -63,7 +63,7 @@ Ves avances reales durante todo el proyecto y nos dices qué ajustar. Además, r
 Cuando el software ya está en marcha, seguimos a tu lado: lo mantenemos, lo hacemos evolucionar y estamos cuando algo falla.
 
 ### Precio y plazos
-Dependen del alcance: no cuesta lo mismo una herramienta interna sencilla que una plataforma con app móvil e integraciones. Por eso trabajamos por fases, con presupuesto cerrado y plazo en cada una. Una primera fase suele partir de 10.000 €, y la mayoría de nuestros clientes empezaron así antes de seguir evolucionando su software con nosotros. Pronto publicaremos una página con más detalle sobre el precio.
+Dependen del alcance: no cuesta lo mismo una herramienta interna sencilla que una plataforma con app móvil e integraciones. Por eso trabajamos por fases, con presupuesto cerrado y plazo en cada una. Un MVP, con una función clave para validar la idea, cuesta entre 5.000 y 6.500 €. Una app básica, con usuarios, permisos y panel de gestión, entre 10.000 y 18.000 €. Pronto publicaremos una página con más detalle sobre el precio. *(Cambiado el 2026-12-09, T4.32: el enlace a [cuánto cuesta crear una app](/cuanto-cuesta-crear-una-app/) sustituirá a la última frase cuando se publique esa página, T6.2; ver `decisiones.md`.)*
 
 ### Tu software es tuyo
 Lo que desarrollamos para ti es tuyo desde el primer día: el código, los datos y el control. No pagas licencias por usarlo ni dependes de nosotros para seguir adelante. Si algún día prefieres que lo mantenga otro equipo, puedes hacerlo.

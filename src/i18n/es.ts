@@ -187,7 +187,10 @@ export const es = {
       {
         title: "Precio y plazos",
         description:
-          "Dependen del alcance: no cuesta lo mismo una herramienta interna sencilla que una plataforma con app móvil e integraciones. Por eso trabajamos por fases, con presupuesto cerrado y plazo en cada una. Una primera fase suele partir de 10.000 €, y la mayoría de nuestros clientes empezaron así antes de seguir evolucionando su software con nosotros. Pronto publicaremos una página con más detalle sobre el precio.",
+          "Dependen del alcance: no cuesta lo mismo una herramienta interna sencilla que una plataforma con app móvil e integraciones. Por eso trabajamos por fases, con presupuesto cerrado y plazo en cada una. Un MVP, con una función clave para validar la idea, cuesta entre 5.000 y 6.500 €. Una app básica, con usuarios, permisos y panel de gestión, entre 10.000 y 18.000 €. Pronto publicaremos una página con más detalle sobre el precio.",
+        // Sin enlace hasta que se publique /cuanto-cuesta-crear-una-app (T6.2)
+        link: { label: "", href: "" },
+        after: "",
       },
       {
         title: "El código queda en tu poder",
@@ -409,7 +412,7 @@ export const es = {
       {
         question: "¿Cuánto cuesta un proyecto?",
         answer:
-          "Trabajamos por fases, con presupuesto cerrado en cada una. Una primera fase suele partir de 10.000 €, y la mayoría de nuestros clientes empezaron así antes de seguir evolucionando su software con nosotros.",
+          'Trabajamos por fases, con presupuesto cerrado en cada una. Un MVP cuesta entre 5.000 y 6.500 € y una app básica, entre 10.000 y 18.000 €.',
       },
       {
         question: "¿Cómo contactar con Nimbel Code?",
@@ -476,7 +479,7 @@ export const es = {
         {
           title: "Cuánto cuesta crear una app",
           description:
-            "Trabajamos por fases, con un presupuesto cerrado en cada una, para que sepas lo que vas a invertir antes de empezar. La primera fase es el MVP y suele partir de 10.000 €. A partir de ahí, el producto crece por fases según lo que necesites.",
+            "Trabajamos por fases, con un presupuesto cerrado en cada una, para que sepas lo que vas a invertir antes de empezar. La primera fase suele ser un MVP, con una función clave para validar la idea, y cuesta entre 5.000 y 6.500 €. Si desde el principio necesitas usuarios, permisos y panel de gestión, es una app básica: entre 10.000 y 18.000 €. A partir de ahí, el producto crece por fases según lo que necesites.",
         },
         {
           title: "El código queda en tu poder",
