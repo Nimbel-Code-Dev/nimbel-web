@@ -15,7 +15,7 @@
 1. ~~**Precio de entrada en toda la web.**~~ **Resuelta el 2026-11-30:** mandan los precios del catálogo (MVP 5.000–6.500 €, app básica 10.000–18.000 €) y el resto de la web se alinea con ellos en la tarea T4.32 de la guía comercial (home, FAQ de «Sobre Nimbel Code», /desarrollo-de-apps y `llms.txt`). La frase exacta de cada página se revisa en esa tarea. Ver `docs/seo/decisiones.md`.
 2. ~~**Publicar los cuatro rangos.**~~ **Resuelta el 2026-12-02:** sí, los cuatro rangos van también en la web abierta, en HTML.
 3. ~~**Caso con precio.**~~ **Resuelta el 2026-12-02:** no se publica el precio de FAMBA ni de ningún cliente. Los ejemplos de cada nivel van sin nombre.
-4. **Formulario: resuelta el 2026-12-02.** Lo desarrollamos nosotros, sin servicios de terceros incrustados. El camino técnico se elige antes de montarlo.
+4. **Formulario: resuelta el 2026-12-02.** Lo desarrollamos nosotros, sin servicios de terceros incrustados. **Camino técnico, 2026-12-08:** cada envío llega por correo a Sol y a Rubén con Resend.
 
 ## Keywords
 
@@ -176,6 +176,6 @@ Antetítulo: El siguiente paso · H2: ¿Hablamos de tu app? · Texto: Reserva un
 - [x] Rubén aprueba el texto (03/12), con «el código queda en tu poder» y sin «Respuesta en menos de 24 h». Las «Decisiones pendientes» están resueltas (02/12).
 - [ ] Maribel entrega el diseño y Rubén lo aprueba.
 - [ ] PDF de la guía T6.1 maquetado y subido a `public/`.
-- [ ] Formulario conectado (desarrollo propio, 02/12; camino técnico por elegir) y `/privacidad` actualizada.
+- [ ] Formulario conectado (desarrollo propio, 02/12; envíos por correo con Resend, 08/12) y `/privacidad` actualizada.
 - [ ] Ruta en Astro, enlace desde /desarrollo-de-apps y desde la FAQ de «Sobre Nimbel Code».
 - [ ] Estado en `keyword-map.md` y tarea en `backlog.md`.
