@@ -1,0 +1,42 @@
+---
+// Página de gracias del formulario de la guía de precios (T6.2). Texto del borrador
+// docs/seo/borradores/cuanto-cuesta-crear-una-app.md. noindex y fuera del sitemap.
+// Hasta que llegue el diseño de Maribel (T6.5) usa los bloques que ya tiene la web.
+import Contact from "@/components/Contact.astro";
+import Footer from "@/components/Footer.astro";
+import Navbar from "@/components/Navbar.astro";
+import Layout from "@/layouts/Layout.astro";
+
+export function getStaticPaths() {
+  return [{ params: { locale: undefined } }]; // /cuanto-cuesta-crear-una-app/gracias
+}
+
+// PDF de la guía (T6.1): se sube a public/ antes de publicar la página.
+const PDF_GUIA = "/guia-cuanto-cuesta-tu-app.pdf";
+---
+
+<Layout
+  title="Aquí tienes tu guía | Nimbel Code"
+  description="Descarga la guía de precios para crear tu app, fase a fase."
+  lang="es"
+  robots="noindex, nofollow"
+>
+  <header>
+    <Navbar currentPage="/cuanto-cuesta-crear-una-app" locale="es" />
+  </header>
+
+  <section class="w-full bg-nimbel-text">
+    <div class="max-w-3xl mx-auto px-6 py-16 text-center">
+      <p class="font-clash text-nimbel-bg/60 text-sm uppercase tracking-wide mb-2">Guía enviada</p>
+      <h1 class="font-mortend uppercase text-3xl sm:text-4xl text-nimbel-bg mb-6">Aquí tienes tu guía</h1>
+      <p class="font-clash text-nimbel-bg leading-relaxed mb-8">
+        Descárgala ahora. También te escribiremos por LinkedIn para enviártela y resolver cualquier duda.
+      </p>
+      <a href={PDF_GUIA} class="btn-primary" download>Descargar la guía (PDF)</a>
+    </div>
+  </section>
+
+  <Contact locale="es" />
+
+  <Footer locale="es" />
+</Layout>

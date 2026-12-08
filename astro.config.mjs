@@ -13,8 +13,8 @@ export default defineConfig({
   // Sin Vercel Web Analytics: la analítica es Umami (decisiones.md, 2026-11-15)
   adapter: vercel(),
   integrations: [
-    // privacidad es noindex: no debe aparecer en el sitemap
-    sitemap({ filter: (page) => !page.includes("/privacidad") }),
+    // privacidad y las páginas de gracias son noindex: no deben aparecer en el sitemap
+    sitemap({ filter: (page) => !page.includes("/privacidad") && !page.includes("/gracias") }),
     react(),
   ],
   i18n: {
