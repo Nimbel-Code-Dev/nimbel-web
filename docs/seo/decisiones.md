@@ -2,6 +2,10 @@
 
 Registro cronológico, la más reciente arriba. Formato: `### AAAA-MM-DD — título`, qué se decidió y por qué.
 
+### 2026-12-11 — Artículo YAGNI: de formación, no de captación
+**Qué**: el artículo de Albert sobre preparar el código para un servicio que aún no se necesita (caso de caché en memoria y Redis) se publica en el blog como artículo de formación, con keyword principal «yagni» (720/mes, KD 18) y secundarias «sobreingeniería» y «patrón adaptador». URL prevista: /blog/principio-yagni. El borrador (en la base, `marketing/blog/borradores/2026-12-servicio-que-aun-no-necesitas.md`) gana un H2 «¿Qué es el principio YAGNI?» y una entradilla que define YAGNI y responde al momento. Datos en `keyword-map.md` («En investigación: principio YAGNI»).
+**Por qué**: decisión de Rubén. Primero se buscó una keyword de comprador, que es el público de la web: «vendor lock-in» (320) tiene volumen pero pedía reorientar el artículo entero, y las demás («escalabilidad software», «costes de infraestructura», «deuda técnica»…) no tenían volumen o eran otro tema. El contenido es un caso técnico real, así que se publica como el de base de datos vectorial: autoridad y GEO, sin esperar captación. «yagni» es la tesis literal del artículo y su SERP solo tiene definiciones, sin casos reales con código. «vendor lock-in» queda libre para un artículo futuro dirigido a quien compra.
+
 ### 2026-12-11 — Mantenimiento: «desde 150 € al mes»
 **Qué**: el borrador de /cuanto-cuesta-crear-una-app deja los planes de 290 €/mes (mantenimiento) y 490 €/mes (gestión completa) y publica una sola cuota: «desde 150 € al mes», con alojamiento, mantenimiento y 1 hora de soporte al mes; las horas de más se presupuestan aparte. Se mantiene «sin mantenimiento, 0 €».
 **Por qué**: decisión de Rubén (T1.4 de la guía comercial). Las cuotas de 290 y 490 € parecían caras y no dejaban claro el valor. La cuota se calcula en cada proyecto como el doble de lo que le cuesta a Nimbel, con un mínimo de 150 €, como en la propuesta de Jano Dental. El catálogo comercial de la base de conocimiento da la misma cifra.

@@ -1,6 +1,6 @@
 # Keyword map — nimbel.net
 
-Última actualización: 2026-12-07 · Fuente: Semrush (base de datos España) + Google Search Console + DataForSEO (desde 2026-11-07)
+Última actualización: 2026-12-11 · Fuente: Semrush (base de datos España) + Google Search Console + DataForSEO (desde 2026-11-07)
 
 > Volúmenes <100 son estimaciones poco fiables: sirven para priorizar, no como cifra real. Desde 2026-11-07 los datos nuevos salen de DataForSEO; los marcados como Semrush son anteriores y Semrush ya no se usa. DataForSEO suele dar menos volumen que Semrush para la misma keyword.
 
@@ -38,6 +38,7 @@
 | custom software development barcelona | — | /en | Comercial | GSC: posición 4 | n/d | En curso: en el title desde 2026-11-02 |
 | base de datos vectorial | pgvector (480), búsqueda semántica (50), que es una base de datos vectorial (40), RAG con PostgreSQL | /blog/base-de-datos-vectorial | Informativa (autoridad y GEO, no captación directa) | 260 (DataForSEO) | 32 (Semrush) | Hecho 2026-11-07 (primer artículo del blog) |
 | sistema legacy | sistemas legacy (140, agrupada), software legacy (40, KD 47), modernización de sistemas legacy (10) | /blog/modernizar-sistema-legacy | Informativa con interés comercial (puja de anuncios 17–24 $) | 140 (DataForSEO) | 0 (DataForSEO) | Hecho 2026-11-20 (artículo de Albert, caso NewsUp) |
+| yagni | sobreingeniería (40), patrón adaptador (50) | /blog/principio-yagni | Informativa (formación, autoridad y GEO; no captación) | 720 (DataForSEO) | 18 (DataForSEO) | Hecho 2026-12-11 (artículo de Albert; ver «En investigación: principio YAGNI») |
 | rescate de proyectos de software | auditoría de software (20, agrupa «auditoria de software»; secundaria, solo en la sección de la auditoría), auditoria de codigo (20) | /rescate-de-proyectos/ (nueva) | Comercial (conversión y GEO: prompt de rescate de GEO Metrics, no captación) | — (DataForSEO 2026-11-12) | n/d | Elegida — pendiente de crear (Sol, 2026-12-02; ver «Página de rescate de proyectos (T4.28)») |
 
 ### Revalidación con DataForSEO (2026-11-20)
@@ -390,3 +391,27 @@ Fuente: DataForSEO, Keywords Data API (Google Ads), España/español, media de 1
 | migración de aplicaciones | 20 | n/d | Residual |
 | qué es un sistema legacy, modernización de sistemas legacy, modernización de aplicaciones, modernización tecnológica, migración de software | 10 c/u | — | Residual |
 | modernizar sistema legacy, migración de sistemas legacy, migrar sistema legacy, modernización de software, modernizar software antiguo, migración de datos sin parar, migración sin downtime | — | — | Sin volumen |
+
+## En investigación: principio YAGNI
+
+Origen: artículo de Albert sobre cómo dejar el código listo para un servicio que aún no se necesita (caché en memoria detrás de una interfaz, preparada para cambiar a Redis), a partir de un backend de un cliente que no se nombra. Borrador en la base: `marketing/blog/borradores/2026-12-servicio-que-aun-no-necesitas.md`. Keyword principal elegida el 2026-12-11: "yagni" (`decisiones.md`).
+
+Fuente: DataForSEO, Keywords Data API (Google Ads), España/español, media de 12 meses (dic 2025–nov 2026), consultado 2026-12-11. KD: DataForSEO Labs (no comparable con Semrush). "—" = sin dato. Coste: ~0,20 $ (2 de volumen, 2 de KD y 6 de SERP).
+
+Primero se buscó una keyword de comprador; ninguna encajaba con el contenido o tenía volumen, y Rubén decidió publicarlo como artículo de formación.
+
+| Keyword | Vol/mes | KD | Estado |
+|---|---|---|---|
+| yagni | 720 | 18 | Elegida (SERP 2026-12-11: Wikipedia, Arsys «Principio YAGNI: evita la sobreingeniería», Reddit, GeeksforGeeks y blogs de desarrolladores; todo definiciones, ningún caso real con código) |
+| sobreingeniería | 40 | 19 | Secundaria |
+| patrón adaptador / patron adapter | 50 | 16 | Secundaria (SERP 2026-12-11: el patrón GoF de traducir interfaces incompatibles, Refactoring Guru y Wikipedia; no es exactamente el uso del artículo) |
+| arquitectura hexagonal | 1.600 | 0 | Descartada como principal (SERP 2026-12-11: guías completas de Wikipedia, AWS y consultoras; habría que reescribir el artículo como guía de hexagonal) |
+| vendor lock in | 320 (CPC 5,99 $) | 15 | Descartada para este artículo: libre para uno futuro dirigido a quien compra (SERP 2026-12-11: «qué es y cómo evitarlo» de Arsys, IONOS, Gigas, Raiola, Wikipedia; todos desde el contrato o la nube, ninguno desde el código) |
+| deuda técnica | 170 | 13 | Descartada (SERP 2026-12-11: definiciones de Wikipedia, IBM, Atlassian, Asana; otro tema) |
+| dependencia tecnológica | 50 | 0 | Descartada (SERP 2026-12-11: adicción a la tecnología) |
+| qué es redis | 320 | — | Descartada (definición; el artículo no la responde) |
+| redis cache | 170 | 43 | Descartada (público desarrollador, KD alto) |
+| inyección de dependencias | 70 | 0 | Residual |
+| redis vs memcached | 40 | — | Residual |
+| escalabilidad software, software escalable, aplicación escalable, arquitectura escalable, infraestructura escalable, costes de infraestructura, cuánto cuesta mantener una app, que es una cache, cuando usar redis, nestjs cache, app lenta, base de datos lenta | 10–20 c/u | — | Residual |
+| app escalable, cómo escalar una aplicación, arquitectura de software escalable, desarrollo de software escalable, sobredimensionar infraestructura, costes cloud, reducir/optimizar costes cloud, dependencia de proveedor, cambiar de proveedor de software, mi app va lenta, aplicación lenta, reescribir software, rehacer una app, mvp escalable, cache en memoria | — | — | Sin volumen |
