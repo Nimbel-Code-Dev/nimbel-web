@@ -72,7 +72,30 @@ Fuera por límite del plan (retomar si se amplía): "¿Nimbel Code es una buena 
 
 Al terminar el trial: decidir si se paga según si se ha movido algo.
 
-Pendiente: completar con los 10 problemas reales del cliente (3 prompts cada uno), sacados de ventas.
+### Los 10 problemas del cliente × 3 prompts (T4.20, borrador de Sol, 11/12/2026)
+
+**BORRADOR: lo aprueba Rubén.** Los problemas salen de ventas, no de suposiciones: las [objeciones reales](https://github.com/Nimbel-Code-Dev/nimbel-kb/blob/main/ventas/manejo-de-objeciones.md#objeciones-reales-de-nimbel) (correos, HubSpot, Notion y llamadas en Fathom), las [buyer personas](https://github.com/Nimbel-Code-Dev/nimbel-kb/blob/main/marketing/buyer-personas.md) y los criterios de prospección de Rubén del 11/12. Cada problema va en lenguaje del cliente y da tres prompts, uno por categoría: **D** descubrimiento, **C** comparación y **V** validación. Los prompts están escritos como los escribiría una persona hablándole a una IA, no como keywords.
+
+| # | Problema (en palabras del cliente) | De dónde sale | D · Descubrimiento | C · Comparación | V · Validación | Página que responde |
+|---|---|---|---|---|---|---|
+| 1 | «Quiero mi propia app o plataforma, pero no tengo programadores» | Persona 3: todos los clientes actuales | ¿Qué empresa me puede hacer una app para mi negocio si no tengo equipo técnico? | ¿Me conviene contratar a un programador o a una empresa para hacer la app de mi negocio? | ¿Nimbel Code hace apps para empresas sin equipo técnico? | /desarrollo-de-apps |
+| 2 | «Tenemos equipo técnico, pero está con lo nuestro y no puede con esto» | FAMBA, Lombard Medical, Loutkar (buyer personas, 24/11) | Mi equipo técnico no tiene tiempo para un proyecto nuevo, ¿a quién se lo encargo? | ¿Es mejor contratar más gente para el equipo técnico o externalizar un proyecto concreto? | ¿Con qué empresas ha trabajado Nimbel Code? | Home y casos |
+| 3 | «No sé cuánto me va a costar y me da miedo que se dispare» | Lombard, EN7HEOS (precio por encima de lo esperado) | ¿Cuánto cuesta hacer una app para mi negocio en España? | ¿Es mejor pagar una app a precio cerrado o por horas? | ¿Cuánto cobra Nimbel Code por desarrollar una app? | /cuanto-cuesta-crear-una-app |
+| 4 | «Otro proveedor me dejó el proyecto a medias» | EN7HEOS («ya lo intenté y no funcionó»); página de rescate | Mi proveedor de software ha desaparecido y la app está a medias, ¿qué hago? | ¿Es mejor rehacer una app desde cero o recuperar la que dejó otro proveedor? | ¿Nimbel Code puede seguir con una app que empezó otra empresa? | Página de rescate |
+| 5 | «No quiero depender de un proveedor para siempre» | Lombard («estructura de costes»), UOC («recurrencia») | ¿Cómo me aseguro de que el código de mi app sea mío? | ¿Qué es mejor, una app a medida que es tuya o pagar una cuota por una plataforma? | ¿Con Nimbel Code el código de la app es del cliente? | /desarrollo-de-apps (propiedad del código) |
+| 6 | «Necesito a alguien que sepa de salud y de protección de datos» | UOC, Faro, Vitas («¿tenéis más casos de salud?») | ¿Qué empresa desarrolla apps de salud en España cumpliendo el RGPD? | ¿Qué diferencia hay entre contratar una empresa de software de salud y una de desarrollo general? | ¿Qué apps de salud ha hecho Nimbel Code? | Página de salud y caso FAMBA |
+| 7 | «Hice una app con IA y funciona a medias; no sé publicarla» | Persona 1 (hipótesis, secundaria) | Hice una app con Lovable y no funciona bien, ¿quién me ayuda a terminarla? | ¿Sigo arreglando mi app con IA o la pongo en manos de una empresa de desarrollo? | ¿Nimbel Code ayuda a terminar apps hechas con IA? | Artículos de rescate (T4.30) |
+| 8 | «Lo llevamos todo con WhatsApp y Excel y queremos meter IA» | Criterios de prospección de Rubén (11/12), Club Mira Sierra | ¿Qué empresa puede automatizar con IA la gestión diaria de una pyme que trabaja con WhatsApp y Excel? | ¿Es mejor una herramienta de IA ya hecha o un desarrollo a medida para automatizar mi empresa? | ¿Nimbel Code hace proyectos de IA para pymes? | Por decidir (keyword de IA en investigación) |
+| 9 | «Prefiero un proveedor que pueda conocer en persona» | Vitas | ¿Qué empresas de desarrollo de apps hay en Madrid, Valencia o Sevilla? | ¿Funciona contratar el desarrollo de una app a una empresa que trabaja a distancia? | ¿Dónde está el equipo de Nimbel Code? | Páginas por ciudad (T4.23) |
+| 10 | «Tengo prisa por lanzar; quiero algo sencillo que funcione ya» | Academia de seminarios («algo más sencillo, ya hecho») | ¿Cuánto se tarda en hacer la primera versión de una app? | ¿Me conviene una herramienta ya hecha o un MVP a medida para lanzar rápido? | ¿En cuánto tiempo entrega Nimbel Code un MVP? | /desarrollo-de-apps y /cuanto-cuesta-crear-una-app |
+
+**Qué se da de alta en GEO Metrics.** El trial ya tiene ocupados sus 5 prompts (los 3 de ranking, el de precisión y el de citación de arriba), así que ahora no cabe ninguno más. Si se amplía el plan, este es el orden, siguiendo la prioridad del 03/11 (validación y marca, después comparación):
+
+1. Validación de marca: V3 (precio), V5 (propiedad del código) y V6 (apps de salud). Son de precisión: se comprueba que la IA responde lo que dice la web.
+2. Comparación: C1 (programador o empresa), C3 (precio cerrado o por horas) y C4 (rehacer o recuperar).
+3. Descubrimiento: D6 (salud con RGPD) y D3 (cuánto cuesta), que ya tiene página propia.
+
+Los que no tienen página que responda todavía (8 y, en parte, 7) se dejan para cuando exista la página: medirlos antes solo confirmaría que no salimos.
 
 ## Para conseguir presencia (no página propia)
 | Keyword | Vol/mes | KD | Acción |
