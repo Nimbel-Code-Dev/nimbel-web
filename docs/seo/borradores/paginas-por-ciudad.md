@@ -2,7 +2,7 @@
 
 > **BORRADOR, sin publicar.** Textos de las tres páginas por ciudad para la T4.23 de la guía comercial. Los aprueba Rubén. Maribel las diseña con la plantilla de ciudad (T4.15) y se montan después de la home, una por PR. Al aprobarse, el texto pasa a `src/i18n/es.ts` y la keyword de cada una cambia a «Hecho» en `keyword-map.md`.
 
-Última actualización: 2026-12-08 · Solo en español por ahora (la versión en inglés espera a tener keyword, como /desarrollo-de-apps).
+Última actualización: 2026-12-11 · Solo en español por ahora (la versión en inglés espera a tener keyword, como /desarrollo-de-apps).
 
 ## Reglas que siguen los tres textos
 
@@ -23,11 +23,11 @@
 
 **No usar** como principal en title, H1 ni H2: «empresa de desarrollo de apps» ni «desarrollo de apps barcelona» (son de /desarrollo-de-apps/).
 
-## Decisiones pendientes de Rubén
+## Decisiones de Rubén (Slack, 11/12)
 
-1. **Madrid en persona:** ¿vamos a Madrid a reunirnos con clientes? ¿Cada cuánto o en qué momentos? Si no, el texto dice que todo es a distancia.
-2. **Sevilla:** quién del equipo está allí y qué hace (por rol, sin nombre si no quiere), y si se ofrece reunirse en persona.
-3. **Madrid y Valencia, cómo seguimos el proyecto a distancia:** confirmar el ritmo de las entregas y por dónde se habla (videollamada, canal compartido), para no prometer nada que no hacemos.
+1. **Madrid:** por defecto, todo a distancia. Vamos en persona solo si el proyecto lo merece y hay presupuesto para el viaje, así que no se prometen reuniones en Madrid: como mucho, «si el proyecto lo necesita, podemos vernos en Madrid».
+2. **Sevilla:** allí está el equipo de diseño. Se nombra por rol, sin nombres. Sí nos reunimos en persona con clientes de Sevilla.
+3. **A distancia:** una entrega cada semana, en la que el cliente ve la app funcionando. Videollamada para las demos y las reuniones, WhatsApp para el día a día y correo para lo formal y los documentos.
 
 ---
 
@@ -48,7 +48,7 @@ Innocard es una plataforma para crear tarjetas de presentación digitales person
 
 ### Cómo trabajamos con empresas de Madrid
 
-Nuestro equipo está en Barcelona, Sevilla, Córdoba (Argentina) e Irlanda, así que el proyecto avanza a distancia, con entregas frecuentes en las que ves avances reales y dices qué ajustar. **[PENDIENTE: si vamos a Madrid en persona, en qué momentos — p. ej., «Para el arranque y las presentaciones importantes, nos vemos en Madrid»; si no, quitar esta frase.]**
+Nuestro equipo está en Barcelona, Sevilla, Córdoba (Argentina) e Irlanda, así que el proyecto avanza a distancia, con una entrega cada semana en la que ves la app funcionando y dices qué ajustar. Hablamos por videollamada para las demos y las reuniones, por WhatsApp para el día a día y por correo para lo formal y los documentos.
 
 ### Qué cuesta y qué te llevas
 
@@ -59,7 +59,7 @@ Trabajamos por fases, con un presupuesto cerrado en cada una. Un MVP cuesta de 5
 ### Preguntas frecuentes (Madrid)
 
 - **¿Tenéis oficina en Madrid?**
-  No. Nuestro equipo trabaja en remoto desde Barcelona, Sevilla, Córdoba (Argentina) e Irlanda, y ya hemos desarrollado apps para empresas de Madrid, como Innocard. **[PENDIENTE: añadir si nos reunimos en persona en Madrid.]**
+  No. Nuestro equipo trabaja en remoto desde Barcelona, Sevilla, Córdoba (Argentina) e Irlanda, y ya hemos desarrollado apps para empresas de Madrid, como Innocard. Si el proyecto lo necesita, podemos vernos en Madrid.
 - **¿Qué tipo de empresas de Madrid trabajan con vosotros?**
   Sobre todo profesionales y empresas que tienen un negocio en marcha y quieren su propia app o plataforma sin contratar programadores. Si ya tienes equipo técnico y está libre para el proyecto, quizá no nos necesitas.
 - **¿Podéis seguir con una app de Madrid que empezó otro proveedor?**
@@ -78,7 +78,7 @@ Trabajamos por fases, con un presupuesto cerrado en cada una. Un MVP cuesta de 5
 
 ### ¿Funciona desarrollar una app con un equipo que no está en Valencia?
 
-Sí, si el proyecto se sigue bien. Lo que importa no es que estemos cerca, sino que veas el producto avanzar y puedas cambiar de rumbo a tiempo. Por eso trabajamos con entregas frecuentes: en cada una ves la app funcionando, no un informe, y decides qué ajustar. **[PENDIENTE: ritmo real de entregas y canal de contacto.]**
+Sí, si el proyecto se sigue bien. Lo que importa no es que estemos cerca, sino que veas el producto avanzar y puedas cambiar de rumbo a tiempo. Por eso hay una entrega cada semana: en cada una ves la app funcionando, no un informe, y decides qué ajustar. Hablamos por videollamada para las demos y las reuniones, por WhatsApp para el día a día y por correo para lo formal y los documentos.
 
 ### Lo que tienes bajo control aunque no estemos en la misma ciudad
 
@@ -110,11 +110,11 @@ Para negocios de Valencia que conocen su sector y quieren lanzar su propia app o
 - **Migas:** Inicio > Desarrollo de apps > Sevilla
 - **H1:** `Desarrollo de apps en Sevilla, con parte del equipo en la ciudad`
 
-**Intro.** Parte de nuestro equipo trabaja desde Sevilla. Si tu negocio está allí y quieres tu propia app sin montar un departamento técnico, puedes trabajar con nosotros como con un equipo de la ciudad. **[PENDIENTE: quién y qué rol, p. ej., «Desde Sevilla trabaja nuestro [rol]».]**
+**Intro.** Desde Sevilla trabaja nuestro equipo de diseño. Si tu negocio está allí y quieres tu propia app sin montar un departamento técnico, puedes trabajar con nosotros como con un equipo de la ciudad.
 
 ### Un equipo en Sevilla
 
-**[PENDIENTE: confirmar con Rubén.]** Si estás en Sevilla, podemos reunirnos en persona para arrancar el proyecto o cuando haga falta, y el resto avanza con entregas frecuentes en las que ves la app funcionando. El resto del equipo está en Barcelona, Córdoba (Argentina) e Irlanda: es el mismo equipo que lleva FAMBA, la plataforma de salud del viajero creada con el Hospital Clínic de Barcelona.
+Si estás en Sevilla, nos reunimos en persona contigo, y entre reunión y reunión el proyecto avanza con una entrega cada semana en la que ves la app funcionando. El resto del equipo está en Barcelona, Córdoba (Argentina) e Irlanda: es el mismo equipo que lleva FAMBA, la plataforma de salud del viajero creada con el Hospital Clínic de Barcelona.
 
 [Enlace: «Ver el caso de FAMBA» → /casos/famba/]
 
@@ -132,11 +132,11 @@ Un MVP cuesta de 5.000 a 6.500 € y una app básica, de 10.000 a 18.000 €. [E
 ### Preguntas frecuentes (Sevilla)
 
 - **¿Podemos reunirnos en persona en Sevilla?**
-  **[PENDIENTE: sí/no y cuándo.]**
+  Sí. Desde Sevilla trabaja nuestro equipo de diseño y nos reunimos en persona con clientes de la ciudad. El día a día va por WhatsApp y cada semana ves la app funcionando en una entrega.
 - **¿Trabajáis con negocios de Sevilla y del resto de Andalucía?**
   Sí. Lo que importa es que tengas un negocio en marcha y quieras tu propia app sin contratar programadores; la ciudad solo cambia cómo nos reunimos.
 - **¿El equipo de Sevilla hace todo el proyecto?**
-  No: el proyecto lo hace el equipo entero, desde Sevilla, Barcelona, Córdoba (Argentina) e Irlanda. En Sevilla tienes a alguien cerca para las reuniones.
+  No: en Sevilla está el equipo de diseño, y el proyecto lo hace el equipo entero, desde Sevilla, Barcelona, Córdoba (Argentina) e Irlanda. En Sevilla tienes a alguien cerca para las reuniones.
 
 ---
 
