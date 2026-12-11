@@ -74,13 +74,12 @@ Respuesta directa: Lo que más mueve el precio es cuántas cosas distintas tiene
 
 ### 4. Después del lanzamiento (H2: «Cuánto cuesta mantener una app»)
 
-Respuesta directa: Mantener una app cuesta entre 0 y 490 € al mes, según cuánto quieras delegar. Las funciones nuevas se presupuestan aparte, por fases de 6.000 a 10.000 €.
+Respuesta directa: Mantener una app cuesta desde 150 € al mes, según el proyecto, o nada si la lleva tu equipo. Las funciones nuevas se presupuestan aparte, por fases de 6.000 a 10.000 €.
 
 | Modalidad | Qué incluye | Cuota |
 | --- | --- | --- |
 | **Sin mantenimiento** | Te llevas el código y lo mantiene tu equipo u otro proveedor. | 0 € |
-| **Mantenimiento** | 2 horas al mes y respuesta en 48 horas. La infraestructura está en tu cuenta. | 290 €/mes |
-| **Gestión completa** | 4 horas al mes, respuesta en 24 horas e infraestructura incluida. | 490 €/mes |
+| **Mantenimiento** | Alojamiento, mantenimiento y 1 hora de soporte al mes. Las horas de más se presupuestan aparte. | Desde 150 €/mes |
 
 Cierre: El código queda en tu poder desde el primer día, así que puedes cambiar de modalidad o de proveedor cuando quieras.
 
