@@ -3,7 +3,7 @@
 Registro cronológico, la más reciente arriba. Formato: `### AAAA-MM-DD — título`, qué se decidió y por qué.
 
 ### 2026-12-12 — Páginas por ciudad: solo Madrid y Sevilla
-**Qué**: de las tres páginas por ciudad planeadas quedan `/desarrollo-de-apps/madrid/` y `/desarrollo-de-apps/sevilla/`. Valencia se descarta. Cada una se publica solo con contenido propio y real: en Madrid, el caso de Innocard (datos nuevos, con permiso del cliente); en Sevilla, el equipo que está allí. Si al cambiar el nombre de la ciudad el texto sigue sirviendo, no se publica. Sustituye, en lo relativo a Valencia, a las decisiones del 2026-11-11 y del 2026-11-20.
+**Qué**: de las tres páginas por ciudad planeadas quedan `/desarrollo-de-apps/madrid/` y `/desarrollo-de-apps/sevilla/`. Valencia se descarta. Cada una se publica solo con contenido propio y real: en Madrid, el caso de Innocard, solo con lo que ya cuenta la web (2026-12-02: no se piden datos nuevos); en Sevilla, el equipo que está allí. Si al cambiar el nombre de la ciudad el texto sigue sirviendo, no se publica. Sustituye, en lo relativo a Valencia, a las decisiones del 2026-11-11 y del 2026-11-20.
 **Por qué**: las [políticas de spam de Google](https://developers.google.com/search/docs/essentials/spam-policies) (leídas el 2026-12-12) ponen como ejemplo de páginas puerta las páginas dirigidas a ciudades que llevan al mismo sitio, y como relleno de keywords las listas de ciudades para posicionar. En Valencia no hay cliente ni equipo que contar. Se valoraron aparcar las tres y mantener las tres. Decisión de Rubén.
 
 ### 2026-12-11 — Artículo YAGNI: de formación, no de captación
