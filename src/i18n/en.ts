@@ -548,7 +548,14 @@ export const en = {
       description:
         "It isn't a training course or a cold meeting. With what you tell us we prepare everything before we meet, and in the session we get straight to the point.",
       cta: "Book your session",
-      formUrl: "https://uhbe7.share.hsforms.com/2-HXhYYzpTFuevV8e-tly5w",
+      formUrl: "/consultoria-ia/formulario/",
+    },
+    formPage: {
+      title: "Prepare your AI consulting session | Nimbel Code",
+      description:
+        "Tell us how you use AI today and where your information lives. With that we prepare the session with your own examples.",
+      eyebrow: "AI consulting",
+      headline: "Prepare your session",
     },
     servicesHeadline: "AI, applied to your company without wasting time",
     servicesHighlight: "without wasting time",

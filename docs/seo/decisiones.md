@@ -2,6 +2,10 @@
 
 Registro cronológico, la más reciente arriba. Formato: `### AAAA-MM-DD — título`, qué se decidió y por qué.
 
+### 2026-12-14 — /consultoria-ia/formulario/, sin indexar y sin keyword
+**Qué**: el formulario previo a la sesión de consultoría IA (HubSpot, «Segundo cerebro – preparación») se incrusta en `/consultoria-ia/formulario/`, solo en español, con la portada de `/consultoria-ia/` y el formulario en el panel claro del precio. Lleva `noindex, follow` y queda fuera del sitemap, como `/privacidad/`, así que no tiene keyword en `keyword-map.md`. Los dos botones «Reserva tu sesión» de `/consultoria-ia/` llevan ahora a esta página en vez de al enlace de HubSpot.
+**Por qué**: decisión de Rubén. El enlace de HubSpot no se puede personalizar (icono, pestaña y fondo de HubSpot) y no parecía de Nimbel. La página es un paso del embudo y no responde a ninguna búsqueda, así que no se posiciona.
+
 ### 2026-12-14 — H1 más corto en /consultoria-ia/
 **Qué**: el H1 de `/consultoria-ia/` pasa de «Consultoría IA: montamos contigo el segundo cerebro de tu empresa» a «Consultoría IA: un asistente que conoce tu empresa», con «conoce tu empresa» en el color de acento. El title, la meta y el precio no cambian. Primero se resaltó «Consultoría IA», pero caía sobre el brillo naranja del fondo de la web y no se leía; Rubén eligió pasar el naranja a «conoce tu empresa», que cae sobre la parte oscura y destaca la promesa. A Google el color no le afecta: la keyword sigue al principio del H1.
 **Por qué**: propuesta de Sol (el H1 era demasiado largo, cuatro líneas en escritorio). Se descartaron otras partes de su propuesta: sacar «Consultoría IA» del H1 a un antetítulo (el H1 debe llevar la keyword), poner «2 horas» y «290 €» juntos arriba y en la meta (se quitaron para que no se haga la división) y un title sin «segundo cerebro». Rubén eligió «un asistente» en lugar de «una IA» para no repetir «IA».

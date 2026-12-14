@@ -547,7 +547,14 @@ export const es = {
       description:
         "No es una formación ni una reunión en frío. Con lo que nos cuentas preparamos todo antes de vernos, y en la sesión vamos al grano.",
       cta: "Reserva tu sesión",
-      formUrl: "https://uhbe7.share.hsforms.com/2-HXhYYzpTFuevV8e-tly5w",
+      formUrl: "/consultoria-ia/formulario/",
+    },
+    formPage: {
+      title: "Prepara tu sesión de consultoría IA | Nimbel Code",
+      description:
+        "Cuéntanos cómo usáis hoy la IA y dónde tenéis la información. Con eso preparamos la sesión con vuestros ejemplos.",
+      eyebrow: "Consultoría IA",
+      headline: "Prepara tu sesión",
     },
     servicesHeadline: "La IA, aplicada a tu empresa sin perder tiempo",
     servicesHighlight: "sin perder tiempo",

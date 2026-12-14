@@ -1,0 +1,50 @@
+---
+// Formulario previo a la sesión de consultoría IA, incrustado desde HubSpot para que
+// se vea dentro de la web. Es solo un paso del embudo: noindex y fuera del sitemap
+// (decisiones.md, 2026-12-14). Solo existe en español.
+import Footer from "@/components/Footer.astro";
+import Navbar from "@/components/Navbar.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+import Layout from "@/layouts/Layout.astro";
+
+export function getStaticPaths() {
+  return [{ params: { locale: undefined } }]; // /consultoria-ia/formulario
+}
+
+const locale: Locale = "es";
+const t = useTranslations(locale);
+const page = t("aiConsulting", "formPage");
+---
+
+<Layout title={page.title} description={page.description} lang={locale} robots="noindex, follow">
+  <header>
+    <Navbar currentPage="/consultoria-ia/" locale={locale} alternateUrl="/en/" />
+  </header>
+
+  <!-- Portada de /consultoria-ia/ con el formulario debajo, en el panel claro del precio -->
+  <section class="relative w-full overflow-hidden">
+    <div class="flex flex-col px-15 pt-32 pb-24 max-md:px-6 max-md:pt-24 max-md:pb-16">
+      <span class="text-nimbel-eyebrow font-semibold text-sm tracking-widest uppercase mb-6">
+        {page.eyebrow}
+      </span>
+
+      <h1 class="font-mortend text-6xl max-lg:text-5xl max-md:text-4xl max-sm:text-2xl text-nimbel-text uppercase leading-tight mb-10 max-w-5xl">
+        {page.headline}
+      </h1>
+
+      <!-- Sin padding: el formulario de HubSpot ya trae el suyo -->
+      <div class="bg-nimbel-surface rounded-lg shadow-md overflow-hidden w-full max-w-3xl">
+        <div
+          class="hs-form-frame"
+          data-region="na1"
+          data-form-id="f875e161-8ce9-4c5b-9ebd-5f1efad972e7"
+          data-portal-id="51196399"
+        ></div>
+      </div>
+    </div>
+  </section>
+
+  <Footer locale={locale} />
+</Layout>
+
+<script is:inline src="https://js.hsforms.net/forms/embed/51196399.js" defer></script>
