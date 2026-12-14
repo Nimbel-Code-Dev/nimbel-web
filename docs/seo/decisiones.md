@@ -3,7 +3,7 @@
 Registro cronológico, la más reciente arriba. Formato: `### AAAA-MM-DD — título`, qué se decidió y por qué.
 
 ### 2026-12-14 — /consultoria-ia/formulario/, sin indexar y sin keyword
-**Qué**: el formulario previo a la sesión de consultoría IA (HubSpot, «Segundo cerebro – preparación») se incrusta en `/consultoria-ia/formulario/`, solo en español, con la portada de `/consultoria-ia/` y el formulario en el panel claro del precio. Lleva `noindex, follow` y queda fuera del sitemap, como `/privacidad/`, así que no tiene keyword en `keyword-map.md`. Los dos botones «Reserva tu sesión» de `/consultoria-ia/` llevan ahora a esta página en vez de al enlace de HubSpot.
+**Qué**: el formulario previo a la sesión de consultoría IA (HubSpot, «Segundo cerebro – preparación») se incrusta en `/consultoria-ia/formulario/`, solo en español, en dos columnas: a la izquierda el título y los pasos de «Así funciona» de `/consultoria-ia/`, y a la derecha el formulario en un panel claro. Lleva `noindex, follow` y queda fuera del sitemap, como `/privacidad/`, así que no tiene keyword en `keyword-map.md`. Los dos botones «Reserva tu sesión» de `/consultoria-ia/` llevan ahora a esta página en vez de al enlace de HubSpot.
 **Por qué**: decisión de Rubén. El enlace de HubSpot no se puede personalizar (icono, pestaña y fondo de HubSpot) y no parecía de Nimbel. La página es un paso del embudo y no responde a ninguna búsqueda, así que no se posiciona.
 
 ### 2026-12-14 — H1 más corto en /consultoria-ia/
