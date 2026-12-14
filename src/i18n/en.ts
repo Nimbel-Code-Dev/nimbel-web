@@ -540,7 +540,7 @@ export const en = {
       "We build with you an AI second brain that knows your company, the way you communicate and your brand. We prepare everything beforehand and you leave the session with it working.",
     breadcrumb: "AI consulting",
     hero: {
-      eyebrow: "Quick and painless: we prepare everything beforehand",
+      eyebrow: "No courses. No trying tools blindly.",
       headline: "AI consulting: we build your company's second brain with you",
       subtitle:
         "An AI assistant that knows your company: how you talk, how you communicate and what your brand is.",

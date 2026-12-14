@@ -539,7 +539,7 @@ export const es = {
       "Montamos contigo un segundo cerebro con IA que conoce tu empresa, tu forma de comunicar y tu marca. Lo preparamos todo antes y en una sesión lo dejas funcionando.",
     breadcrumb: "Consultoría IA",
     hero: {
-      eyebrow: "Rápido e indoloro: lo preparamos todo antes",
+      eyebrow: "Sin cursos. Sin probar herramientas a ciegas.",
       headline: "Consultoría IA: montamos contigo el segundo cerebro de tu empresa",
       subtitle:
         "Un asistente con IA que conoce tu empresa: cómo habláis, cómo comunicáis y cuál es vuestra marca.",
