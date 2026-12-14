@@ -540,7 +540,8 @@ export const es = {
     breadcrumb: "Consultoría IA",
     hero: {
       eyebrow: "Sin cursos. Sin probar herramientas a ciegas.",
-      headline: "Consultoría IA: montamos contigo el segundo cerebro de tu empresa",
+      headline: "Consultoría IA: un asistente que conoce tu empresa",
+      headlineHighlight: "Consultoría IA",
       subtitle:
         "Un asistente con IA que conoce tu empresa: cómo habláis, cómo comunicáis y cuál es vuestra marca.",
       description:

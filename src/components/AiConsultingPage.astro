@@ -37,6 +37,11 @@ const organization = { "@id": `${siteUrl}#organization` };
 // El texto del schema sale del mismo HTML visible, sin etiquetas
 const toText = (html: string) => html.replace(/<[^>]+>/g, "");
 
+const highlightedHeroHeadline = hero.headline.replace(
+  hero.headlineHighlight,
+  `<span class="text-nimbel-accent">${hero.headlineHighlight}</span>`
+);
+
 const highlightedServicesHeadline = servicesHeadline.replace(
   servicesHighlight,
   `<span class="text-nimbel-accent">${servicesHighlight}</span>`
@@ -115,9 +120,8 @@ const arrowPath = "M7 17L17 7M17 7H7M17 7V17";
 
       <h1
         class="font-mortend text-6xl max-lg:text-5xl max-md:text-4xl max-sm:text-2xl text-nimbel-text uppercase leading-tight mb-6 max-w-5xl"
-      >
-        {hero.headline}
-      </h1>
+        set:html={highlightedHeroHeadline}
+      ></h1>
 
       <p class="text-nimbel-text text-xl max-md:text-lg leading-snug max-w-2xl mb-4">
         {hero.subtitle}

@@ -541,7 +541,8 @@ export const en = {
     breadcrumb: "AI consulting",
     hero: {
       eyebrow: "No courses. No trying tools blindly.",
-      headline: "AI consulting: we build your company's second brain with you",
+      headline: "AI consulting: an assistant that knows your company",
+      headlineHighlight: "AI consulting",
       subtitle:
         "An AI assistant that knows your company: how you talk, how you communicate and what your brand is.",
       description:
