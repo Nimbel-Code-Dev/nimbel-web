@@ -1,0 +1,13 @@
+---
+// Formulario largo para preparar la sesión. Solo se llega con el enlace que se manda tras el pago (HubSpot «Segundo cerebro – preparación»).
+import AiConsultingFormPage from "@/components/AiConsultingFormPage.astro";
+import { useTranslations } from "@/i18n/utils";
+
+export function getStaticPaths() {
+  return [{ params: { locale: undefined } }]; // /consultoria-ia/preparacion
+}
+
+const t = useTranslations("es");
+---
+
+<AiConsultingFormPage page={t("aiConsulting", "prepPage")} formId="f875e161-8ce9-4c5b-9ebd-5f1efad972e7" />

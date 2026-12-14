@@ -13,9 +13,12 @@ export default defineConfig({
   // Sin Vercel Web Analytics: la analítica es Umami (decisiones.md, 2026-11-15)
   adapter: vercel(),
   integrations: [
-    // privacidad y el formulario de consultoría IA son noindex: fuera del sitemap
+    // privacidad y los formularios de consultoría IA son noindex: fuera del sitemap
     sitemap({
-      filter: (page) => !page.includes("/privacidad") && !page.includes("/consultoria-ia/formulario"),
+      filter: (page) =>
+        !page.includes("/privacidad") &&
+        !page.includes("/consultoria-ia/formulario") &&
+        !page.includes("/consultoria-ia/preparacion"),
     }),
     react(),
   ],

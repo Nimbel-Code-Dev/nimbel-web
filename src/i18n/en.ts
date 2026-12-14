@@ -551,6 +551,13 @@ export const en = {
       formUrl: "/consultoria-ia/formulario/",
     },
     formPage: {
+      title: "Book your AI consulting session | Nimbel Code",
+      description:
+        "Tell us what you want to solve with AI and we'll email you the next steps to book the session.",
+      eyebrow: "AI consulting",
+      headline: "Book your session",
+    },
+    prepPage: {
       title: "Prepare your AI consulting session | Nimbel Code",
       description:
         "Tell us how you use AI today and where your information lives. With that we prepare the session with your own examples.",
@@ -616,9 +623,13 @@ export const en = {
       intro: "We prepare everything beforehand, so the session gets straight to the point.",
       steps: [
         {
-          title: "You tell us how you work",
+          title: "You tell us what you want to solve",
+          description: "A 2-minute form. We reply by email with the next steps.",
+        },
+        {
+          title: "You book your session",
           description:
-            "A 10-minute form: which AI you use, where your documents are, who will run the pilot and two or three repetitive tasks.",
+            "You pay the €290 and tell us how you work in a 10-minute form: which AI you use, where your documents are and which tasks repeat.",
         },
         {
           title: "We prepare everything",
@@ -628,7 +639,7 @@ export const en = {
         {
           title: "We get it running",
           description:
-            "In a quick and painless 2-hour session, we connect it with you and test it with your real tasks.",
+            "In a 2-hour session we connect it with you and test it with your real tasks.",
         },
         {
           title: "You leave with it working",

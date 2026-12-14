@@ -550,6 +550,13 @@ export const es = {
       formUrl: "/consultoria-ia/formulario/",
     },
     formPage: {
+      title: "Reserva tu sesión de consultoría IA | Nimbel Code",
+      description:
+        "Cuéntanos qué queréis resolver con la IA y te escribimos por correo con los siguientes pasos para reservar la sesión.",
+      eyebrow: "Consultoría IA",
+      headline: "Reserva tu sesión",
+    },
+    prepPage: {
       title: "Prepara tu sesión de consultoría IA | Nimbel Code",
       description:
         "Cuéntanos cómo usáis hoy la IA y dónde tenéis la información. Con eso preparamos la sesión con vuestros ejemplos.",
@@ -617,9 +624,13 @@ export const es = {
       intro: "Lo preparamos todo antes, para que la sesión vaya al grano.",
       steps: [
         {
-          title: "Nos cuentas cómo trabajáis",
+          title: "Nos cuentas qué queréis resolver",
+          description: "Un formulario de 2 minutos. Te contestamos por correo con los siguientes pasos.",
+        },
+        {
+          title: "Reservas tu sesión",
           description:
-            "Un formulario de 10 minutos: qué IA usáis, dónde está vuestra documentación, quién hará el piloto y dos o tres tareas repetitivas.",
+            "Pagas los 290 € y nos cuentas cómo trabajáis en un formulario de 10 minutos: qué IA usáis, dónde está vuestra documentación y qué tareas se repiten.",
         },
         {
           title: "Lo preparamos todo",
@@ -629,7 +640,7 @@ export const es = {
         {
           title: "Lo ponemos en marcha",
           description:
-            "En una sesión de 2 horas, rápida e indolora, lo conectamos contigo y lo probamos con tus tareas reales.",
+            "En una sesión de 2 horas lo conectamos contigo y lo probamos con vuestras tareas reales.",
         },
         {
           title: "Te lo llevas funcionando",

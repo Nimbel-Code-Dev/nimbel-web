@@ -2,8 +2,12 @@
 
 Registro cronológico, la más reciente arriba. Formato: `### AAAA-MM-DD — título`, qué se decidió y por qué.
 
+### 2026-12-14 — Embudo de /consultoria-ia/: solicitud corta, pago y después el formulario largo
+**Qué**: los botones «Reserva tu sesión» llevan a `/consultoria-ia/formulario/`, que ahora tiene una solicitud corta (HubSpot «Consultoría IA – solicitud»: nombre, correo, empresa y qué quieren resolver con la IA). Rubén contesta por correo con un enlace de pago de Revolut Business y, tras el pago, manda el formulario largo, que pasa a `/consultoria-ia/preparacion/` (noindex, fuera del sitemap, solo con enlace). El formulario largo se parte en 8 pasos de 3 preguntas, con barra de progreso. «Así funciona» pasa a 5 pasos: solicitud, reserva y pago, preparación, sesión y lo que se llevan.
+**Por qué**: decisión de Rubén. Pedir el formulario largo a alguien que aún no se ha comprometido hace que lo abandone, y preparar la sesión antes de cobrar es trabajo que puede no pagarse. De momento el cobro y el envío del formulario largo son a mano; se automatizará (API de Revolut con Zapier o una función en Vercel) cuando haya volumen.
+
 ### 2026-12-14 — /consultoria-ia/formulario/, sin indexar y sin keyword
-**Qué**: el formulario previo a la sesión de consultoría IA (HubSpot, «Segundo cerebro – preparación») se incrusta en `/consultoria-ia/formulario/`, solo en español, en dos columnas: a la izquierda el título y los pasos de «Así funciona» de `/consultoria-ia/`, y a la derecha el formulario en un panel claro. Lleva `noindex, follow` y queda fuera del sitemap, como `/privacidad/`, así que no tiene keyword en `keyword-map.md`. Los dos botones «Reserva tu sesión» de `/consultoria-ia/` llevan ahora a esta página en vez de al enlace de HubSpot.
+**Qué**: el formulario previo a la sesión de consultoría IA (HubSpot, «Segundo cerebro – preparación») se incrusta en `/consultoria-ia/formulario/`, solo en español, en dos columnas: a la izquierda el título y los pasos de «Así funciona» de `/consultoria-ia/`, y a la derecha el formulario en un panel claro. Lleva `noindex, follow` y queda fuera del sitemap, como `/privacidad/`, así que no tiene keyword en `keyword-map.md`. Los dos botones «Reserva tu sesión» de `/consultoria-ia/` llevan ahora a esta página en vez de al enlace de HubSpot. Desde el mismo día tiene la solicitud corta y el formulario largo está en `/consultoria-ia/preparacion/` (ver la entrada del embudo).
 **Por qué**: decisión de Rubén. El enlace de HubSpot no se puede personalizar (icono, pestaña y fondo de HubSpot) y no parecía de Nimbel. La página es un paso del embudo y no responde a ninguna búsqueda, así que no se posiciona.
 
 ### 2026-12-14 — H1 más corto en /consultoria-ia/
