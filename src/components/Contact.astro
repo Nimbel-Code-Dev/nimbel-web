@@ -5,14 +5,19 @@ import { socialNetworks } from "@/utils/socialNetworks";
 
 interface Props {
   locale: Locale;
+  // Titular propio para páginas donde el genérico no encaja (p. ej. un servicio de pago)
+  headline?: string;
+  headlineHighlight?: string;
+  description?: string;
 }
 
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 
-const headline = t("contact", "headline") as string;
-const headlineHighlight = t("contact", "headlineHighlight") as string;
-const description = t("contact", "description") as string;
+const headline = Astro.props.headline ?? (t("contact", "headline") as string);
+const headlineHighlight =
+  Astro.props.headlineHighlight ?? (t("contact", "headlineHighlight") as string);
+const description = Astro.props.description ?? (t("contact", "description") as string);
 const contactOptions = t("contact", "contactOptions") as ReadonlyArray<{
   icon: string;
   label: string;

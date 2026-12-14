@@ -621,6 +621,12 @@ export const es = {
         ],
       },
     ],
+    contact: {
+      headline: "Reserva tu sesión de consultoría IA",
+      headlineHighlight: "consultoría IA",
+      description:
+        "Agenda una llamada corta para ver si encaja con tu empresa. Si encaja, te mandamos el formulario y preparamos la sesión con tus ejemplos.",
+    },
     faqTitle: "Preguntas frecuentes sobre la consultoría IA",
     faq: [
       {

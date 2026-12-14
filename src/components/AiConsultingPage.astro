@@ -26,6 +26,7 @@ const rows = t("aiConsulting", "rows") as ReadonlyArray<Row>;
 const journey = t("aiConsulting", "journey");
 const after = t("aiConsulting", "after") as ReadonlyArray<Row>;
 const faqTitle = t("aiConsulting", "faqTitle") as string;
+const contact = t("aiConsulting", "contact");
 const faq = t("aiConsulting", "faq") as ReadonlyArray<{ question: string; answer: string }>;
 
 const alternates = { es: "/consultoria-ia/" };
@@ -229,7 +230,12 @@ const rowClass =
     </div>
   </section>
 
-  <Contact locale={locale} />
+  <Contact
+    locale={locale}
+    headline={contact.headline}
+    headlineHighlight={contact.headlineHighlight}
+    description={contact.description}
+  />
 
   <Footer locale={locale} />
 </Layout>

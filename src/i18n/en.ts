@@ -622,6 +622,12 @@ export const en = {
         ],
       },
     ],
+    contact: {
+      headline: "Book your AI consulting session",
+      headlineHighlight: "AI consulting",
+      description:
+        "Schedule a short call to see if it fits your company. If it does, we send you the form and prepare the session with your examples.",
+    },
     faqTitle: "Frequently asked questions about AI consulting",
     faq: [
       {
