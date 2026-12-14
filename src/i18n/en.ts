@@ -544,7 +544,7 @@ export const en = {
       headline: "AI consulting: an assistant that knows your company",
       headlineHighlight: "AI consulting",
       subtitle:
-        "An AI assistant that knows your company: how you talk, how you communicate and what your brand is.",
+        "It knows how you talk, how you communicate and what your brand is.",
       description:
         "It isn't a training course or a cold meeting. With what you tell us we prepare everything before we meet, and in the session we get straight to the point.",
       cta: "Book your session",

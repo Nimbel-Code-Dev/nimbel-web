@@ -543,7 +543,7 @@ export const es = {
       headline: "Consultoría IA: un asistente que conoce tu empresa",
       headlineHighlight: "Consultoría IA",
       subtitle:
-        "Un asistente con IA que conoce tu empresa: cómo habláis, cómo comunicáis y cuál es vuestra marca.",
+        "Sabe cómo habláis, cómo comunicáis y cuál es vuestra marca.",
       description:
         "No es una formación ni una reunión en frío. Con lo que nos cuentas preparamos todo antes de vernos, y en la sesión vamos al grano.",
       cta: "Reserva tu sesión",
