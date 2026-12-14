@@ -539,89 +539,96 @@ export const en = {
     description:
       "In a 2-hour session we set up with you an AI second brain that knows your company and your email. €290, deducted if we keep working together.",
     breadcrumb: "AI consulting",
-    headline: "AI consulting: we build your company's second brain with you",
-    intro: [
-      "Our AI consulting is a 2-hour session in which we set up a second brain with you: an AI assistant connected to your email and your company's documents, which answers with what your business knows. You leave the session with it working.",
-      "It isn't a training course or a meeting to talk about possibilities. Before the session you tell us how you work and two or three tasks that repeat every week, so we arrive with the work prepared.",
+    hero: {
+      eyebrow: "One 2-hour session · €290",
+      headline: "AI consulting: we build your company's second brain with you",
+      subtitle:
+        "You leave the session with an AI assistant that knows your business, connected to your email and your documents.",
+      description: "It isn't a training course. We set it up with you and test it with your real tasks.",
+      cta: "Book your session",
+    },
+    servicesHeadline: "AI, applied to your company in a single session",
+    servicesHighlight: "in a single session",
+    services: [
+      {
+        title: "No time to try everything",
+        description:
+          "A new tool comes out every week. We use them daily and tell you which one works for your case.",
+      },
+      {
+        title: "A second brain",
+        description:
+          "An assistant that reads the email and documents you choose and answers with what your company knows.",
+      },
+      {
+        title: "ChatGPT for companies",
+        description:
+          "Not everyone on their own: company accounts, your information and clear rules, on Microsoft 365 or Google Workspace.",
+      },
     ],
-    rows: [
-      {
-        title: "You know AI can help you. You lack the time to choose",
+    audience: {
+      headline: "Who is it for?",
+      intro:
+        "For companies that know AI can help them and don't have time to choose where to start. AI should take the load off repetitive tasks, not be one more thing to learn.",
+      items: [
+        {
+          title: "You know AI can help, but not where to start",
+          description: "We tell you what works in your case and leave it set up.",
+        },
+        {
+          title: "Your team already uses ChatGPT, each on their own",
+          description: "We move it to company accounts, with your information and clear rules.",
+        },
+        {
+          title: "You want to start with a pilot",
+          description: "We start with one person or one department. Once it works, it goes to the rest.",
+        },
+        {
+          title: "It isn't for you if you want a course",
+          description: "We don't give general training or build our own AI models.",
+        },
+      ],
+      why: {
+        title: "Why Nimbel Code",
         paragraphs: [
-          "A new tool comes out every week and you don't have time to try them all. Meanwhile, each person on the team uses whichever they like, with their own account, and the company's information is still scattered across folders and emails.",
-          "AI shouldn't be one more thing to learn. It should take the load off repetitive tasks so that you and your team can spend your time on what only you know how to do.",
+          "We're a software development company and we use AI every day, so we know what works and what doesn't. We also build it into products: in FAMBA, with Hospital Clínic de Barcelona, it translates content and classifies health alerts.",
+          "Behind it is Rubén Sahagún, with more than 20 years developing software in banking, health and digital certification.",
         ],
       },
-      {
-        title: "What an AI second brain is",
-        paragraphs: [
-          "It's an assistant that knows your company. It reads the documents and the email you choose, and answers with that information: where a contract is, what was agreed with a client, how an internal procedure works or how to reply to a question that comes in every week.",
-          "It starts with one person or one department, as a pilot. Once it works, it's extended to the rest of the department and then to other areas of the company, with each one's permissions.",
-        ],
-      },
-      {
-        title: "ChatGPT for companies, not everyone on their own",
-        paragraphs: [
-          "If everyone in your company uses ChatGPT, Claude, Copilot or Gemini on their own, you're halfway there. What's missing is for AI to work with the company's information, with company accounts and with clear rules on what can go in and what can't.",
-          "We set it up on what you already use: Microsoft 365 or Google Workspace, and the AI you already pay for. If you don't pay for any yet, we tell you which one fits best with the way you work.",
-        ],
-      },
-    ],
+    },
     journey: {
-      headline: "How the AI consulting works",
+      headline: "How it works",
       intro: "One 2-hour session, prepared beforehand with your examples.",
       steps: [
         {
           title: "You tell us how you work",
           description:
-            "You fill in a 5-minute form: which AI you use, where your documents are, who will run the pilot and two or three repetitive tasks. We prepare the session with that.",
+            "A 5-minute form: which AI you use, where your documents are and two or three repetitive tasks.",
         },
         {
           title: "We set it up together",
-          description:
-            "In a 2-hour session we connect your second brain to your email and your documents, and we test it with your real tasks.",
+          description: "In 2 hours we connect it to your email and documents, and test it with your tasks.",
         },
         {
           title: "You leave with it working",
           description:
-            "With the prompts, a short guide to roll it out to the rest of the team and a map of what could be automated next.",
+            "With the prompts, a guide for the rest of the team and a map of what can be automated next.",
         },
       ],
-      notes: [
-        {
-          title: "What's included",
-          description:
-            "Preparation with your examples, the 2-hour session, your second brain working, the prompts, the guide for the team and your company's opportunity map.",
-        },
-        {
-          title: "Price: €290",
-          description:
-            "Fixed price. If you hire another service from us within the next three months, we deduct the €290.",
-        },
-      ],
+      price: {
+        label: "Fixed price",
+        amount: "€290",
+        note: "If you hire another service from us within the next three months, we deduct it.",
+        includesTitle: "Includes",
+        includes: [
+          "Preparation with your examples",
+          "2-hour session",
+          "Your second brain working",
+          "Prompts and team guide",
+          "Opportunity map",
+        ],
+      },
     },
-    after: [
-      {
-        title: "Who it's for",
-        paragraphs: [
-          "For companies that know AI can help them and don't have the time or the criteria to choose where to start. And for teams that already use it on their own and want to do it as a company.",
-          "It isn't for people looking for an AI course or wanting to build their own model.",
-        ],
-      },
-      {
-        title: "After the session",
-        paragraphs: [
-          "Your team stops searching folders and emails for what's already written down, and you have a map of the next tasks that could be automated. If you want to keep going, we automate them with you. If not, you keep your second brain working.",
-        ],
-      },
-      {
-        title: "Why Nimbel Code",
-        paragraphs: [
-          "We're a software development company and we use AI every day to work, so we've already tried much of what comes out and we know what works and what doesn't. We also build it into our clients' products: in FAMBA, the travel health platform created with Hospital Clínic de Barcelona, it translates content and classifies health alerts.",
-          "Behind it is Rubén Sahagún, with more than 20 years developing software in banking, health and digital certification.",
-        ],
-      },
-    ],
     contact: {
       headline: "Book your AI consulting session",
       headlineHighlight: "AI consulting",

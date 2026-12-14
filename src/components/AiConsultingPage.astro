@@ -1,7 +1,8 @@
 ---
 // Página de consultoría IA (producto de entrada: segundo cerebro), montada con los
-// bloques de /desarrollo-de-apps y las preguntas de «Sobre Nimbel Code».
-// Texto en aiConsulting de es.ts. Solo existe en español.
+// bloques de la home: portada, Servicios, ¿Para quién es?, Cómo trabajamos y
+// Contacto, más las preguntas de «Sobre Nimbel Code». Texto en aiConsulting de es.ts.
+// Solo existe en español.
 import Contact from "@/components/Contact.astro";
 import Footer from "@/components/Footer.astro";
 import Navbar from "@/components/Navbar.astro";
@@ -12,21 +13,20 @@ interface Props {
   locale: Locale;
 }
 
-type Row = { title: string; paragraphs: ReadonlyArray<string> };
-
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 
 const title = t("aiConsulting", "title") as string;
 const description = t("aiConsulting", "description") as string;
 const breadcrumb = t("aiConsulting", "breadcrumb") as string;
-const headline = t("aiConsulting", "headline") as string;
-const intro = t("aiConsulting", "intro") as ReadonlyArray<string>;
-const rows = t("aiConsulting", "rows") as ReadonlyArray<Row>;
+const hero = t("aiConsulting", "hero");
+const servicesHeadline = t("aiConsulting", "servicesHeadline") as string;
+const servicesHighlight = t("aiConsulting", "servicesHighlight") as string;
+const services = t("aiConsulting", "services");
+const audience = t("aiConsulting", "audience");
 const journey = t("aiConsulting", "journey");
-const after = t("aiConsulting", "after") as ReadonlyArray<Row>;
-const faqTitle = t("aiConsulting", "faqTitle") as string;
 const contact = t("aiConsulting", "contact");
+const faqTitle = t("aiConsulting", "faqTitle") as string;
 const faq = t("aiConsulting", "faq") as ReadonlyArray<{ question: string; answer: string }>;
 
 const alternates = { es: "/consultoria-ia/" };
@@ -36,6 +36,11 @@ const organization = { "@id": `${siteUrl}#organization` };
 
 // El texto del schema sale del mismo HTML visible, sin etiquetas
 const toText = (html: string) => html.replace(/<[^>]+>/g, "");
+
+const highlightedServicesHeadline = servicesHeadline.replace(
+  servicesHighlight,
+  `<span class="text-nimbel-accent">${servicesHighlight}</span>`
+);
 
 const graph = [
   {
@@ -87,8 +92,7 @@ const graph = [
   },
 ];
 
-const rowClass =
-  "flex flex-col lg:flex-row gap-4 lg:gap-10 items-start mt-12 sm:mt-16 border-t border-nimbel-muted/30 pt-8 sm:pt-10";
+const arrowPath = "M7 17L17 7M17 7H7M17 7V17";
 ---
 
 <Layout
@@ -102,37 +106,133 @@ const rowClass =
     <Navbar currentPage={alternates.es} locale={locale} alternateUrl="/en/" />
   </header>
 
-  <!-- Mensaje central, problema y definición: bloque de "¿Para quién es?" -->
-  <section class="w-full bg-nimbel-bg py-16 sm:py-20 lg:py-24">
-    <div class="mx-auto w-full max-w-7xl px-6 sm:px-12 lg:px-16">
+  <!-- Portada: la de la home, sin imagen, sobre el fondo de la web -->
+  <section class="relative w-full overflow-hidden">
+    <div class="flex flex-col justify-center px-15 pt-32 pb-24 max-md:px-6 max-md:pt-24 max-md:pb-16">
+      <span class="text-nimbel-eyebrow font-semibold text-sm tracking-widest uppercase mb-6">
+        {hero.eyebrow}
+      </span>
+
       <h1
-        class="font-mortend text-2xl sm:text-3xl lg:text-4xl xl:text-5xl text-nimbel-text uppercase leading-tight tracking-[-0.01em] mb-6"
+        class="font-mortend text-6xl max-lg:text-5xl max-md:text-4xl max-sm:text-2xl text-nimbel-text uppercase leading-tight mb-6 max-w-5xl"
       >
-        {headline}
+        {hero.headline}
       </h1>
 
-      <div
-        class="max-w-3xl flex flex-col gap-4 text-nimbel-muted text-base sm:text-lg leading-relaxed"
-      >
-        {intro.map((paragraph) => <p>{paragraph}</p>)}
-      </div>
+      <p class="text-nimbel-text text-xl max-md:text-lg leading-snug max-w-2xl mb-4">
+        {hero.subtitle}
+      </p>
 
+      <p class="text-nimbel-muted text-base leading-relaxed max-w-xl mb-10">
+        {hero.description}
+      </p>
+
+      <div>
+        <a href="#contact" class="btn-primary inline-flex items-center gap-2">
+          <span>{hero.cta}</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Titular centrado y filas con flecha: ServicesHeadline + Services de la home -->
+  <section class="w-full bg-nimbel-bg py-20 px-15 max-md:px-6 max-md:py-14">
+    <h2
+      class="font-mortend text-2xl sm:text-3xl lg:text-4xl xl:text-5xl text-nimbel-text uppercase text-center leading-tight tracking-[-0.01em]"
+      set:html={highlightedServicesHeadline}
+    />
+  </section>
+
+  <section class="w-full bg-nimbel-text px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-20 rounded-2xl">
+    <div class="flex flex-col">
       {
-        rows.map((row) => (
-          <div class={rowClass}>
-            <h2 class="flex-1 font-bold text-xl lg:text-2xl text-nimbel-text leading-snug">
-              {row.title}
-            </h2>
-            <div class="flex-1 flex flex-col gap-4 text-nimbel-muted text-base sm:text-lg leading-relaxed">
-              {row.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        services.map((service, index) => (
+          <div
+            class={`flex flex-col lg:flex-row gap-4 lg:gap-10 items-start py-6 sm:py-8 lg:py-10 px-2 sm:px-4 lg:px-10${
+              index < services.length - 1 ? " border-b border-nimbel-bg" : ""
+            }`}
+          >
+            <div class="shrink-0 w-10 h-10 sm:w-14 sm:h-14 lg:w-20 lg:h-20">
+              <svg
+                viewBox="0 0 24 24"
+                class="w-full h-full text-nimbel-accent"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d={arrowPath} />
+              </svg>
             </div>
+            <h3 class="flex-1 font-mortend font-bold text-xl sm:text-2xl lg:text-4xl text-nimbel-bg uppercase tracking-[-0.36px] leading-tight">
+              {service.title}
+            </h3>
+            <p class="flex-1 font-clash text-sm sm:text-base lg:text-2xl text-nimbel-bg leading-normal">
+              {service.description}
+            </p>
           </div>
         ))
       }
     </div>
   </section>
 
-  <!-- Plan en 3 pasos, qué incluye y precio: bloque de "Cómo trabajamos" -->
+  <!-- ¿Para quién es?: tarjetas con flecha y fila de autoridad, como en la home -->
+  <section class="w-full bg-nimbel-bg py-16 sm:py-20 lg:py-24">
+    <div class="mx-auto w-full max-w-7xl px-6 sm:px-12 lg:px-16">
+      <h2
+        class="font-mortend text-2xl sm:text-3xl lg:text-4xl xl:text-5xl text-nimbel-text uppercase leading-tight tracking-[-0.01em] mb-6"
+      >
+        {audience.headline}
+      </h2>
+
+      <p class="max-w-3xl text-nimbel-muted text-base sm:text-lg leading-relaxed mb-12 sm:mb-16">
+        {audience.intro}
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-10">
+        {
+          audience.items.map((item) => (
+            <div class="flex flex-col lg:flex-row gap-4 border-t border-nimbel-muted/30 pt-6">
+              <svg
+                viewBox="0 0 24 24"
+                class="shrink-0 w-8 h-8 sm:w-10 sm:h-10 text-nimbel-accent"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d={arrowPath} />
+              </svg>
+              <div class="flex flex-col gap-3">
+                <h3 class="font-bold text-lg lg:text-xl text-nimbel-text leading-snug">
+                  {item.title}
+                </h3>
+                <p class="text-nimbel-muted text-base leading-relaxed">{item.description}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="flex flex-col lg:flex-row gap-4 lg:gap-10 items-start mt-12 sm:mt-16 border-t border-nimbel-muted/30 pt-8 sm:pt-10">
+        <h3 class="flex-1 font-bold text-xl lg:text-2xl text-nimbel-text leading-snug">
+          {audience.why.title}
+        </h3>
+        <div class="flex-1 flex flex-col gap-4 text-nimbel-muted text-base sm:text-lg leading-relaxed">
+          {audience.why.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plan en 3 pasos y precio: bloque de "Cómo trabajamos" -->
   <section class="w-full bg-nimbel-text py-16 sm:py-20 lg:py-24">
     <div class="mx-auto w-full max-w-7xl px-6 sm:px-12 lg:px-16">
       <h2
@@ -167,46 +267,67 @@ const rowClass =
         }
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10 sm:mt-14">
-        {
-          journey.notes.map((note) => (
-            <div class="bg-nimbel-surface rounded-lg shadow-md p-6 lg:p-8 flex flex-col gap-4">
-              <h3 class="font-bold text-xl text-nimbel-bg leading-tight">
-                {note.title}
-              </h3>
-              <p class="text-gray-700 text-base leading-relaxed">
-                {note.description}
-              </p>
-            </div>
-          ))
-        }
+      <!-- Precio: la tarjeta de "Cómo trabajamos", con la cifra en grande -->
+      <div class="bg-nimbel-surface rounded-lg shadow-md p-6 lg:p-10 mt-10 sm:mt-14 flex flex-col lg:flex-row gap-8 lg:gap-16">
+        <div class="flex-1 flex flex-col gap-3">
+          <span class="text-gray-600 font-semibold text-sm tracking-widest uppercase">
+            {journey.price.label}
+          </span>
+          <p class="font-mortend text-5xl lg:text-6xl text-nimbel-accent leading-none">
+            {journey.price.amount}
+          </p>
+          <p class="text-gray-700 text-base leading-relaxed max-w-md">
+            {journey.price.note}
+          </p>
+          <div class="mt-4">
+            <a href="#contact" class="btn-primary inline-flex items-center gap-2">
+              <span>{hero.cta}</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="flex-1 flex flex-col gap-4">
+          <h3 class="font-bold text-xl text-nimbel-bg leading-tight">
+            {journey.price.includesTitle}
+          </h3>
+          <ul class="flex flex-col gap-3">
+            {
+              journey.price.includes.map((item) => (
+                <li class="flex items-center gap-3 text-gray-700 text-base">
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="shrink-0 w-5 h-5 text-nimbel-accent"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d={arrowPath} />
+                  </svg>
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Para quién, resultado, autoridad y preguntas frecuentes -->
+  <!-- Preguntas frecuentes: el desplegable de «Sobre Nimbel Code» -->
   <section class="w-full bg-nimbel-bg py-16 sm:py-20 lg:py-24">
-    <div class="mx-auto w-full max-w-7xl px-6 sm:px-12 lg:px-16">
-      {
-        after.map((row, index) => (
-          <div class={index === 0 ? "flex flex-col lg:flex-row gap-4 lg:gap-10 items-start" : rowClass}>
-            <h2 class="flex-1 font-bold text-xl lg:text-2xl text-nimbel-text leading-snug">
-              {row.title}
-            </h2>
-            <div class="flex-1 flex flex-col gap-4 text-nimbel-muted text-base sm:text-lg leading-relaxed">
-              {row.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-            </div>
-          </div>
-        ))
-      }
-
+    <div class="max-w-3xl mx-auto px-6">
       <h2
-        class="font-mortend text-2xl sm:text-3xl lg:text-4xl text-nimbel-text uppercase leading-tight tracking-[-0.01em] mt-16 sm:mt-20 mb-6"
+        class="font-mortend text-2xl sm:text-3xl text-nimbel-text uppercase leading-tight tracking-[-0.01em] mb-8"
       >
         {faqTitle}
       </h2>
       <!-- Desplegable nativo: las respuestas siguen en el HTML para Google y los LLM -->
-      <div class="max-w-3xl text-nimbel-text leading-relaxed text-base border-b border-nimbel-muted/30">
+      <div class="text-nimbel-text leading-relaxed text-base border-b border-nimbel-muted/30">
         {
           faq.map((item) => (
             <details class="group border-t border-nimbel-muted/30">

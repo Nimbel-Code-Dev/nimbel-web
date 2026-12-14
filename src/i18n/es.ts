@@ -538,89 +538,100 @@ export const es = {
     description:
       "En una sesión de 2 horas montamos contigo un segundo cerebro con IA que conoce tu empresa y tu correo. 290 €, que se descuentan si después seguimos juntos.",
     breadcrumb: "Consultoría IA",
-    headline: "Consultoría IA: montamos contigo el segundo cerebro de tu empresa",
-    intro: [
-      "Nuestra consultoría IA es una sesión de 2 horas en la que montamos contigo un segundo cerebro: un asistente con IA conectado a tu correo y a la documentación de tu empresa, que responde con lo que sabe tu negocio. Sales de la sesión con él funcionando.",
-      "No es una formación ni una reunión para hablar de posibilidades. Antes de la sesión nos cuentas cómo trabajáis y dos o tres tareas que se repiten cada semana, y llegamos con el trabajo preparado.",
+    hero: {
+      eyebrow: "Una sesión de 2 horas · 290 €",
+      headline: "Consultoría IA: montamos contigo el segundo cerebro de tu empresa",
+      subtitle:
+        "Sales de la sesión con un asistente con IA que conoce tu negocio, conectado a tu correo y a tu documentación.",
+      description:
+        "No es una formación. Lo montamos contigo y lo probamos con tus tareas reales.",
+      cta: "Reserva tu sesión",
+    },
+    servicesHeadline: "La IA, aplicada a tu empresa en una sola sesión",
+    servicesHighlight: "en una sola sesión",
+    services: [
+      {
+        title: "Sin tiempo para probarlo todo",
+        description:
+          "Cada semana sale una herramienta nueva. Nosotros la usamos a diario y te decimos cuál funciona para tu caso.",
+      },
+      {
+        title: "Un segundo cerebro",
+        description:
+          "Un asistente que lee el correo y los documentos que elijas y responde con lo que sabe tu empresa.",
+      },
+      {
+        title: "ChatGPT para empresas",
+        description:
+          "No cada uno por su cuenta: cuentas de empresa, vuestra información y reglas claras, sobre Microsoft 365 o Google Workspace.",
+      },
     ],
-    rows: [
-      {
-        title: "Sabes que la IA te puede ayudar. Te falta tiempo para elegir",
+    audience: {
+      headline: "¿Para quién es?",
+      intro:
+        "Para empresas que saben que la IA les puede ayudar y no tienen tiempo de elegir por dónde empezar. La IA debería aliviar las tareas repetitivas, no ser una cosa más que aprender.",
+      items: [
+        {
+          title: "Sabes que la IA te puede ayudar, pero no por dónde empezar",
+          description: "Te decimos qué funciona en tu caso y lo dejamos montado.",
+        },
+        {
+          title: "Tu equipo ya usa ChatGPT, cada uno por su cuenta",
+          description:
+            "Lo pasamos a cuentas de empresa, con vuestra información y unas reglas claras.",
+        },
+        {
+          title: "Quieres empezar con un piloto",
+          description:
+            "Empezamos con una persona o un departamento. Cuando funciona, se lleva al resto.",
+        },
+        {
+          title: "No es para ti si buscas un curso",
+          description: "No damos formación general ni desarrollamos modelos de IA propios.",
+        },
+      ],
+      why: {
+        title: "Por qué con Nimbel Code",
         paragraphs: [
-          "Cada semana sale una herramienta nueva y no tienes tiempo de probarlas todas. Mientras tanto, cada persona del equipo usa la que le parece, con su cuenta, y la información de la empresa sigue repartida entre carpetas y correos.",
-          "La IA no debería ser una cosa más que aprender. Debería aliviar las tareas repetitivas para que tú y tu equipo dediquéis el tiempo a lo que solo vosotros sabéis hacer.",
+          "Somos una empresa de desarrollo de software y usamos la IA cada día, así que sabemos qué funciona y qué no. También la integramos en productos: en FAMBA, con el Hospital Clínic de Barcelona, traduce contenidos y clasifica alertas sanitarias.",
+          "Detrás está Rubén Sahagún, con más de 20 años desarrollando software en banca, salud y certificación digital.",
         ],
       },
-      {
-        title: "Qué es un segundo cerebro con IA",
-        paragraphs: [
-          "Es un asistente que conoce tu empresa. Lee la documentación y el correo que tú decidas, y responde con esa información: dónde está un contrato, qué se acordó con un cliente, cómo se hace un trámite interno o qué contestar a una consulta que llega cada semana.",
-          "Empieza con una persona o un departamento, como piloto. Cuando funciona, se lleva al resto del departamento y después a otras áreas de la empresa, con los permisos de cada una.",
-        ],
-      },
-      {
-        title: "ChatGPT para empresas, no cada uno por su cuenta",
-        paragraphs: [
-          "Si en tu empresa cada uno usa ChatGPT, Claude, Copilot o Gemini por su cuenta, ya tenéis la mitad del camino. Lo que falta es que la IA trabaje con la información de la empresa, con cuentas de empresa y con unas reglas claras de qué se puede meter y qué no.",
-          "Lo montamos sobre lo que ya usáis: Microsoft 365 o Google Workspace, y la IA que ya pagáis. Si todavía no pagáis ninguna, te decimos cuál encaja mejor con vuestra forma de trabajar.",
-        ],
-      },
-    ],
+    },
     journey: {
-      headline: "Así funciona la consultoría IA",
+      headline: "Así funciona",
       intro: "Una sesión de 2 horas, preparada antes con tus ejemplos.",
       steps: [
         {
           title: "Nos cuentas cómo trabajáis",
           description:
-            "Rellenas un formulario de 5 minutos: qué IA usáis, dónde tenéis la documentación, quién hará el piloto y dos o tres tareas repetitivas. Con eso preparamos la sesión.",
+            "Un formulario de 5 minutos: qué IA usáis, dónde está vuestra documentación y dos o tres tareas repetitivas.",
         },
         {
           title: "Lo montamos juntos",
           description:
-            "En una sesión de 2 horas conectamos tu segundo cerebro a tu correo y a tu documentación, y lo probamos con tus tareas reales.",
+            "En 2 horas lo conectamos a tu correo y a tu documentación, y lo probamos con tus tareas.",
         },
         {
           title: "Te lo llevas funcionando",
           description:
-            "Con los prompts, una guía corta para llevarlo al resto del equipo y un mapa de lo que se podría automatizar después.",
+            "Con los prompts, una guía para el resto del equipo y un mapa de lo que se puede automatizar después.",
         },
       ],
-      notes: [
-        {
-          title: "Qué incluye",
-          description:
-            "La preparación con tus ejemplos, la sesión de 2 horas, tu segundo cerebro funcionando, los prompts, la guía para el equipo y el mapa de oportunidades de tu empresa.",
-        },
-        {
-          title: "Cuánto cuesta: 290 €",
-          description:
-            "Precio cerrado. Si en los tres meses siguientes nos contratas otro servicio, te descontamos los 290 €.",
-        },
-      ],
+      price: {
+        label: "Precio cerrado",
+        amount: "290 €",
+        note: "Si en los tres meses siguientes nos contratas otro servicio, te los descontamos.",
+        includesTitle: "Incluye",
+        includes: [
+          "Preparación con tus ejemplos",
+          "Sesión de 2 horas",
+          "Tu segundo cerebro funcionando",
+          "Prompts y guía para el equipo",
+          "Mapa de oportunidades",
+        ],
+      },
     },
-    after: [
-      {
-        title: "Para quién es",
-        paragraphs: [
-          "Para empresas que saben que la IA les puede ayudar y no tienen tiempo ni criterio para elegir por dónde empezar. Y para equipos que ya la usan cada uno por su cuenta y quieren hacerlo como empresa.",
-          "No es para quien busca un curso de IA ni para quien quiere desarrollar su propio modelo.",
-        ],
-      },
-      {
-        title: "Después de la sesión",
-        paragraphs: [
-          "Tu equipo deja de buscar en carpetas y correos lo que ya está escrito, y tienes un mapa con las siguientes tareas que se podrían automatizar. Si quieres seguir, las automatizamos contigo. Si no, te quedas con tu segundo cerebro funcionando.",
-        ],
-      },
-      {
-        title: "Por qué con Nimbel Code",
-        paragraphs: [
-          "Somos una empresa de desarrollo de software y usamos la IA cada día para trabajar, así que ya hemos probado mucho de lo que sale y sabemos qué funciona y qué no. También la integramos en los productos de nuestros clientes: en FAMBA, la plataforma de salud del viajero creada con el Hospital Clínic de Barcelona, traduce contenidos y clasifica alertas sanitarias.",
-          "Detrás está Rubén Sahagún, con más de 20 años desarrollando software en banca, salud y certificación digital.",
-        ],
-      },
-    ],
     contact: {
       headline: "Reserva tu sesión de consultoría IA",
       headlineHighlight: "consultoría IA",
