@@ -537,18 +537,19 @@ export const en = {
   aiConsulting: {
     title: "AI consulting for companies: your second brain | Nimbel Code",
     description:
-      "In a 2-hour session we set up with you an AI second brain that knows your company and your email. €290, deducted if we keep working together.",
+      "We build with you an AI second brain that knows your company, the way you communicate and your brand. We prepare everything beforehand and you leave the session with it working.",
     breadcrumb: "AI consulting",
     hero: {
-      eyebrow: "One 2-hour session · €290",
+      eyebrow: "Quick and painless: we prepare everything beforehand",
       headline: "AI consulting: we build your company's second brain with you",
       subtitle:
-        "You leave the session with an AI assistant that knows your business, connected to your email and your documents.",
-      description: "It isn't a training course. We set it up with you and test it with your real tasks.",
+        "An AI assistant that knows your company: how you talk, how you communicate and what your brand is.",
+      description:
+        "It isn't a training course or a cold meeting. With what you tell us we prepare everything before we meet, and in the session we get straight to the point.",
       cta: "Book your session",
     },
-    servicesHeadline: "AI, applied to your company in a single session",
-    servicesHighlight: "in a single session",
+    servicesHeadline: "AI, applied to your company without wasting time",
+    servicesHighlight: "without wasting time",
     services: [
       {
         title: "No time to try everything",
@@ -558,7 +559,12 @@ export const en = {
       {
         title: "A second brain",
         description:
-          "An assistant that reads the email and documents you choose and answers with what your company knows.",
+          "An assistant that knows your company: your documents, the way you talk and how you address your clients.",
+      },
+      {
+        title: "With your brand",
+        description:
+          "If you have brand guidelines, the AI follows them in every document, presentation or contract. If you don't, we suggest creating them.",
       },
       {
         title: "ChatGPT for companies",
@@ -598,16 +604,22 @@ export const en = {
     },
     journey: {
       headline: "How it works",
-      intro: "One 2-hour session, prepared beforehand with your examples.",
+      intro: "We prepare everything beforehand, so the session gets straight to the point.",
       steps: [
         {
           title: "You tell us how you work",
           description:
-            "A 5-minute form: which AI you use, where your documents are and two or three repetitive tasks.",
+            "A 5-minute form: which AI you use, where your documents are, whether you have brand guidelines and two or three repetitive tasks.",
         },
         {
-          title: "We set it up together",
-          description: "In 2 hours we connect it to your email and documents, and test it with your tasks.",
+          title: "We prepare everything",
+          description:
+            "With your answers we adapt to your company and your brand the same method and tools we use at Nimbel, before we meet.",
+        },
+        {
+          title: "We get it running",
+          description:
+            "In a quick and painless 2-hour session, we connect it with you and test it with your real tasks.",
         },
         {
           title: "You leave with it working",
@@ -616,14 +628,15 @@ export const en = {
         },
       ],
       price: {
-        label: "Fixed price",
+        label: "Fixed price for the whole package",
         amount: "€290",
-        note: "If you hire another service from us within the next three months, we deduct it.",
+        note: "It includes the preparation, the session and everything you take away. If you hire another service from us within the next three months, we deduct it.",
         includesTitle: "Includes",
         includes: [
-          "Preparation with your examples",
-          "2-hour session",
-          "Your second brain working",
+          "Analysis of how you work",
+          "Preparation before the session",
+          "Our method and tools, adapted to your company",
+          "Kick-off session",
           "Prompts and team guide",
           "Opportunity map",
         ],
@@ -665,7 +678,7 @@ export const en = {
       {
         question: "How much does the AI consulting cost?",
         answer:
-          "€290, including the preparation, the 2-hour session and everything you take away. If you hire another service from us within the next three months, we deduct that amount.",
+          "€290 for the whole package: the analysis of how you work, the preparation before we meet, the kick-off session and everything you take away. If you hire another service from us within the next three months, we deduct that amount.",
       },
       {
         question: "What if we want to automate more things afterwards?",

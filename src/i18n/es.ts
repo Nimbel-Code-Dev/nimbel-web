@@ -536,19 +536,19 @@ export const es = {
   aiConsulting: {
     title: "Consultoría IA para empresas: tu segundo cerebro | Nimbel Code",
     description:
-      "En una sesión de 2 horas montamos contigo un segundo cerebro con IA que conoce tu empresa y tu correo. 290 €, que se descuentan si después seguimos juntos.",
+      "Montamos contigo un segundo cerebro con IA que conoce tu empresa, tu forma de comunicar y tu marca. Lo preparamos todo antes y en una sesión lo dejas funcionando.",
     breadcrumb: "Consultoría IA",
     hero: {
-      eyebrow: "Una sesión de 2 horas · 290 €",
+      eyebrow: "Rápido e indoloro: lo preparamos todo antes",
       headline: "Consultoría IA: montamos contigo el segundo cerebro de tu empresa",
       subtitle:
-        "Sales de la sesión con un asistente con IA que conoce tu negocio, conectado a tu correo y a tu documentación.",
+        "Un asistente con IA que conoce tu empresa: cómo habláis, cómo comunicáis y cuál es vuestra marca.",
       description:
-        "No es una formación. Lo montamos contigo y lo probamos con tus tareas reales.",
+        "No es una formación ni una reunión en frío. Con lo que nos cuentas preparamos todo antes de vernos, y en la sesión vamos al grano.",
       cta: "Reserva tu sesión",
     },
-    servicesHeadline: "La IA, aplicada a tu empresa en una sola sesión",
-    servicesHighlight: "en una sola sesión",
+    servicesHeadline: "La IA, aplicada a tu empresa sin perder tiempo",
+    servicesHighlight: "sin perder tiempo",
     services: [
       {
         title: "Sin tiempo para probarlo todo",
@@ -558,7 +558,12 @@ export const es = {
       {
         title: "Un segundo cerebro",
         description:
-          "Un asistente que lee el correo y los documentos que elijas y responde con lo que sabe tu empresa.",
+          "Un asistente que conoce tu empresa: vuestros documentos, vuestra forma de hablar y cómo os dirigís a vuestros clientes.",
+      },
+      {
+        title: "Con tu marca",
+        description:
+          "Si tenéis una guía de marca, la IA la sigue en cada documento, presentación o contrato. Si no la tenéis, te proponemos crearla.",
       },
       {
         title: "ChatGPT para empresas",
@@ -600,17 +605,22 @@ export const es = {
     },
     journey: {
       headline: "Así funciona",
-      intro: "Una sesión de 2 horas, preparada antes con tus ejemplos.",
+      intro: "Lo preparamos todo antes, para que la sesión vaya al grano.",
       steps: [
         {
           title: "Nos cuentas cómo trabajáis",
           description:
-            "Un formulario de 5 minutos: qué IA usáis, dónde está vuestra documentación y dos o tres tareas repetitivas.",
+            "Un formulario de 5 minutos: qué IA usáis, dónde está vuestra documentación, si tenéis guía de marca y dos o tres tareas repetitivas.",
         },
         {
-          title: "Lo montamos juntos",
+          title: "Lo preparamos todo",
           description:
-            "En 2 horas lo conectamos a tu correo y a tu documentación, y lo probamos con tus tareas.",
+            "Con tus respuestas adaptamos a tu empresa y a tu marca el mismo método y las herramientas que usamos en Nimbel, antes de vernos.",
+        },
+        {
+          title: "Lo ponemos en marcha",
+          description:
+            "En una sesión de 2 horas, rápida e indolora, lo conectamos contigo y lo probamos con tus tareas reales.",
         },
         {
           title: "Te lo llevas funcionando",
@@ -619,14 +629,15 @@ export const es = {
         },
       ],
       price: {
-        label: "Precio cerrado",
+        label: "Precio cerrado por todo el paquete",
         amount: "290 €",
-        note: "Si en los tres meses siguientes nos contratas otro servicio, te los descontamos.",
+        note: "Incluye el trabajo previo, la sesión y todo lo que te llevas. Si en los tres meses siguientes nos contratas otro servicio, te lo descontamos.",
         includesTitle: "Incluye",
         includes: [
-          "Preparación con tus ejemplos",
-          "Sesión de 2 horas",
-          "Tu segundo cerebro funcionando",
+          "Análisis de cómo trabajáis",
+          "Preparación antes de la sesión",
+          "Nuestro método y nuestras herramientas, adaptados a tu empresa",
+          "Sesión de puesta en marcha",
           "Prompts y guía para el equipo",
           "Mapa de oportunidades",
         ],
@@ -668,7 +679,7 @@ export const es = {
       {
         question: "¿Cuánto cuesta la consultoría IA?",
         answer:
-          "290 €, con la preparación, la sesión de 2 horas y todo lo que te llevas. Si en los tres meses siguientes nos contratas otro servicio, te descontamos ese importe.",
+          "290 € por todo el paquete: el análisis de cómo trabajáis, la preparación antes de vernos, la sesión de puesta en marcha y todo lo que te llevas. Si en los tres meses siguientes nos contratas otro servicio, te descontamos ese importe.",
       },
       {
         question: "¿Y si después queremos automatizar más cosas?",
