@@ -3,7 +3,7 @@
 Registro cronológico, la más reciente arriba. Formato: `### AAAA-MM-DD — título`, qué se decidió y por qué.
 
 ### 2026-12-14 — H1 más corto en /consultoria-ia/
-**Qué**: el H1 de `/consultoria-ia/` pasa de «Consultoría IA: montamos contigo el segundo cerebro de tu empresa» a «Consultoría IA: un asistente que conoce tu empresa», con «Consultoría IA» en el color de acento. El title, la meta, el subtítulo y el precio no cambian.
+**Qué**: el H1 de `/consultoria-ia/` pasa de «Consultoría IA: montamos contigo el segundo cerebro de tu empresa» a «Consultoría IA: un asistente que conoce tu empresa», con «conoce tu empresa» en el color de acento. El title, la meta y el precio no cambian. Primero se resaltó «Consultoría IA», pero caía sobre el brillo naranja del fondo de la web y no se leía; Rubén eligió pasar el naranja a «conoce tu empresa», que cae sobre la parte oscura y destaca la promesa. A Google el color no le afecta: la keyword sigue al principio del H1.
 **Por qué**: propuesta de Sol (el H1 era demasiado largo, cuatro líneas en escritorio). Se descartaron otras partes de su propuesta: sacar «Consultoría IA» del H1 a un antetítulo (el H1 debe llevar la keyword), poner «2 horas» y «290 €» juntos arriba y en la meta (se quitaron para que no se haga la división) y un title sin «segundo cerebro». Rubén eligió «un asistente» en lugar de «una IA» para no repetir «IA».
 
 ### 2026-12-14 — Página /consultoria-ia/ para el producto de entrada de IA

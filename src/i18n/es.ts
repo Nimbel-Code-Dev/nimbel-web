@@ -541,7 +541,7 @@ export const es = {
     hero: {
       eyebrow: "Sin cursos. Sin probar herramientas a ciegas.",
       headline: "Consultoría IA: un asistente que conoce tu empresa",
-      headlineHighlight: "Consultoría IA",
+      headlineHighlight: "conoce tu empresa",
       subtitle:
         "Sabe cómo habláis, cómo comunicáis y cuál es vuestra marca.",
       description:

@@ -542,7 +542,7 @@ export const en = {
     hero: {
       eyebrow: "No courses. No trying tools blindly.",
       headline: "AI consulting: an assistant that knows your company",
-      headlineHighlight: "AI consulting",
+      headlineHighlight: "knows your company",
       subtitle:
         "It knows how you talk, how you communicate and what your brand is.",
       description:
