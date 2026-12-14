@@ -534,4 +534,131 @@ export const en = {
       ],
     },
   },
+  aiConsulting: {
+    title: "AI consulting for companies: your second brain | Nimbel Code",
+    description:
+      "In a 2-hour session we set up with you an AI second brain that knows your company and your email. €290, deducted if we keep working together.",
+    breadcrumb: "AI consulting",
+    headline: "AI consulting: we build your company's second brain with you",
+    intro: [
+      "Our AI consulting is a 2-hour session in which we set up a second brain with you: an AI assistant connected to your email and your company's documents, which answers with what your business knows. You leave the session with it working.",
+      "It isn't a training course or a meeting to talk about possibilities. Before the session you tell us how you work and two or three tasks that repeat every week, so we arrive with the work prepared.",
+    ],
+    rows: [
+      {
+        title: "You know AI can help you. You lack the time to choose",
+        paragraphs: [
+          "A new tool comes out every week and you don't have time to try them all. Meanwhile, each person on the team uses whichever they like, with their own account, and the company's information is still scattered across folders and emails.",
+          "AI shouldn't be one more thing to learn. It should take the load off repetitive tasks so that you and your team can spend your time on what only you know how to do.",
+        ],
+      },
+      {
+        title: "What an AI second brain is",
+        paragraphs: [
+          "It's an assistant that knows your company. It reads the documents and the email you choose, and answers with that information: where a contract is, what was agreed with a client, how an internal procedure works or how to reply to a question that comes in every week.",
+          "It starts with one person or one department, as a pilot. Once it works, it's extended to the rest of the department and then to other areas of the company, with each one's permissions.",
+        ],
+      },
+      {
+        title: "ChatGPT for companies, not everyone on their own",
+        paragraphs: [
+          "If everyone in your company uses ChatGPT, Claude, Copilot or Gemini on their own, you're halfway there. What's missing is for AI to work with the company's information, with company accounts and with clear rules on what can go in and what can't.",
+          "We set it up on what you already use: Microsoft 365 or Google Workspace, and the AI you already pay for. If you don't pay for any yet, we tell you which one fits best with the way you work.",
+        ],
+      },
+    ],
+    journey: {
+      headline: "How the AI consulting works",
+      intro: "One 2-hour session, prepared beforehand with your examples.",
+      steps: [
+        {
+          title: "You tell us how you work",
+          description:
+            "You fill in a 5-minute form: which AI you use, where your documents are, who will run the pilot and two or three repetitive tasks. We prepare the session with that.",
+        },
+        {
+          title: "We set it up together",
+          description:
+            "In a 2-hour session we connect your second brain to your email and your documents, and we test it with your real tasks.",
+        },
+        {
+          title: "You leave with it working",
+          description:
+            "With the prompts, a short guide to roll it out to the rest of the team and a map of what could be automated next.",
+        },
+      ],
+      notes: [
+        {
+          title: "What's included",
+          description:
+            "Preparation with your examples, the 2-hour session, your second brain working, the prompts, the guide for the team and your company's opportunity map.",
+        },
+        {
+          title: "Price: €290",
+          description:
+            "Fixed price. If you hire another service from us within the next three months, we deduct the €290.",
+        },
+      ],
+    },
+    after: [
+      {
+        title: "Who it's for",
+        paragraphs: [
+          "For companies that know AI can help them and don't have the time or the criteria to choose where to start. And for teams that already use it on their own and want to do it as a company.",
+          "It isn't for people looking for an AI course or wanting to build their own model.",
+        ],
+      },
+      {
+        title: "After the session",
+        paragraphs: [
+          "Your team stops searching folders and emails for what's already written down, and you have a map of the next tasks that could be automated. If you want to keep going, we automate them with you. If not, you keep your second brain working.",
+        ],
+      },
+      {
+        title: "Why Nimbel Code",
+        paragraphs: [
+          "We're a software development company and we use AI every day to work, so we've already tried much of what comes out and we know what works and what doesn't. We also build it into our clients' products: in FAMBA, the travel health platform created with Hospital Clínic de Barcelona, it translates content and classifies health alerts.",
+          "Behind it is Rubén Sahagún, with more than 20 years developing software in banking, health and digital certification.",
+        ],
+      },
+    ],
+    faqTitle: "Frequently asked questions about AI consulting",
+    faq: [
+      {
+        question: "Is it a training course?",
+        answer:
+          "No. We don't explain what AI is: we set up with you a tool that works with your information and your tasks. The guide you take away helps the rest of the team start using it.",
+      },
+      {
+        question: "Do I need to know about AI?",
+        answer:
+          "No. It's enough that you know well how your team works. It does help to have someone at the session with admin rights over the email and the documents, because without them nothing can be connected.",
+      },
+      {
+        question: "Which AI do you use: ChatGPT, Claude, Copilot or Gemini?",
+        answer:
+          "Whichever your company already uses. If you don't pay for any, we recommend one based on the email and documents you have: it makes no sense to choose without knowing where your information is.",
+      },
+      {
+        question: "Does it work with Microsoft 365 and Google Workspace?",
+        answer:
+          "Yes. We set it up where you already have your email and documents, whether Outlook and SharePoint or OneDrive, or Gmail and Google Drive.",
+      },
+      {
+        question: "What happens to my company's data?",
+        answer:
+          "Before connecting anything we look at what data you handle and who can see what. We use company accounts, not personal ones, and anything only one department should see stays out of the pilot or keeps its permissions. If you handle health data, we take it into account from the start: we work with it in FAMBA.",
+      },
+      {
+        question: "How much does the AI consulting cost?",
+        answer:
+          "€290, including the preparation, the 2-hour session and everything you take away. If you hire another service from us within the next three months, we deduct that amount.",
+      },
+      {
+        question: "What if we want to automate more things afterwards?",
+        answer:
+          "That's what the opportunity map you take away is for. If you want to keep going, we do it with you in phases, with a fixed budget for each one.",
+      },
+    ],
+  },
 } as const;

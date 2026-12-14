@@ -392,7 +392,7 @@ export const es = {
       {
         question: "¿Qué servicios ofrece?",
         answer:
-          "Sobre todo software a medida y aplicaciones web y móviles. También integra IA en productos y procesos, como asistentes conversacionales, y desarrolla webs.",
+          'Sobre todo software a medida y aplicaciones web y móviles. También integra IA en productos y procesos, como asistentes conversacionales, ayuda a empresas a empezar con la IA con una <a href="/consultoria-ia/">consultoría IA</a> y desarrolla webs.',
       },
       {
         question: "¿Nimbel Code programa con IA?",
@@ -532,5 +532,132 @@ export const es = {
         },
       ],
     },
+  },
+  aiConsulting: {
+    title: "Consultoría IA para empresas: tu segundo cerebro | Nimbel Code",
+    description:
+      "En una sesión de 2 horas montamos contigo un segundo cerebro con IA que conoce tu empresa y tu correo. 290 €, que se descuentan si después seguimos juntos.",
+    breadcrumb: "Consultoría IA",
+    headline: "Consultoría IA: montamos contigo el segundo cerebro de tu empresa",
+    intro: [
+      "Nuestra consultoría IA es una sesión de 2 horas en la que montamos contigo un segundo cerebro: un asistente con IA conectado a tu correo y a la documentación de tu empresa, que responde con lo que sabe tu negocio. Sales de la sesión con él funcionando.",
+      "No es una formación ni una reunión para hablar de posibilidades. Antes de la sesión nos cuentas cómo trabajáis y dos o tres tareas que se repiten cada semana, y llegamos con el trabajo preparado.",
+    ],
+    rows: [
+      {
+        title: "Sabes que la IA te puede ayudar. Te falta tiempo para elegir",
+        paragraphs: [
+          "Cada semana sale una herramienta nueva y no tienes tiempo de probarlas todas. Mientras tanto, cada persona del equipo usa la que le parece, con su cuenta, y la información de la empresa sigue repartida entre carpetas y correos.",
+          "La IA no debería ser una cosa más que aprender. Debería aliviar las tareas repetitivas para que tú y tu equipo dediquéis el tiempo a lo que solo vosotros sabéis hacer.",
+        ],
+      },
+      {
+        title: "Qué es un segundo cerebro con IA",
+        paragraphs: [
+          "Es un asistente que conoce tu empresa. Lee la documentación y el correo que tú decidas, y responde con esa información: dónde está un contrato, qué se acordó con un cliente, cómo se hace un trámite interno o qué contestar a una consulta que llega cada semana.",
+          "Empieza con una persona o un departamento, como piloto. Cuando funciona, se lleva al resto del departamento y después a otras áreas de la empresa, con los permisos de cada una.",
+        ],
+      },
+      {
+        title: "ChatGPT para empresas, no cada uno por su cuenta",
+        paragraphs: [
+          "Si en tu empresa cada uno usa ChatGPT, Claude, Copilot o Gemini por su cuenta, ya tenéis la mitad del camino. Lo que falta es que la IA trabaje con la información de la empresa, con cuentas de empresa y con unas reglas claras de qué se puede meter y qué no.",
+          "Lo montamos sobre lo que ya usáis: Microsoft 365 o Google Workspace, y la IA que ya pagáis. Si todavía no pagáis ninguna, te decimos cuál encaja mejor con vuestra forma de trabajar.",
+        ],
+      },
+    ],
+    journey: {
+      headline: "Así funciona la consultoría IA",
+      intro: "Una sesión de 2 horas, preparada antes con tus ejemplos.",
+      steps: [
+        {
+          title: "Nos cuentas cómo trabajáis",
+          description:
+            "Rellenas un formulario de 5 minutos: qué IA usáis, dónde tenéis la documentación, quién hará el piloto y dos o tres tareas repetitivas. Con eso preparamos la sesión.",
+        },
+        {
+          title: "Lo montamos juntos",
+          description:
+            "En una sesión de 2 horas conectamos tu segundo cerebro a tu correo y a tu documentación, y lo probamos con tus tareas reales.",
+        },
+        {
+          title: "Te lo llevas funcionando",
+          description:
+            "Con los prompts, una guía corta para llevarlo al resto del equipo y un mapa de lo que se podría automatizar después.",
+        },
+      ],
+      notes: [
+        {
+          title: "Qué incluye",
+          description:
+            "La preparación con tus ejemplos, la sesión de 2 horas, tu segundo cerebro funcionando, los prompts, la guía para el equipo y el mapa de oportunidades de tu empresa.",
+        },
+        {
+          title: "Cuánto cuesta: 290 €",
+          description:
+            "Precio cerrado. Si en los tres meses siguientes nos contratas otro servicio, te descontamos los 290 €.",
+        },
+      ],
+    },
+    after: [
+      {
+        title: "Para quién es",
+        paragraphs: [
+          "Para empresas que saben que la IA les puede ayudar y no tienen tiempo ni criterio para elegir por dónde empezar. Y para equipos que ya la usan cada uno por su cuenta y quieren hacerlo como empresa.",
+          "No es para quien busca un curso de IA ni para quien quiere desarrollar su propio modelo.",
+        ],
+      },
+      {
+        title: "Después de la sesión",
+        paragraphs: [
+          "Tu equipo deja de buscar en carpetas y correos lo que ya está escrito, y tienes un mapa con las siguientes tareas que se podrían automatizar. Si quieres seguir, las automatizamos contigo. Si no, te quedas con tu segundo cerebro funcionando.",
+        ],
+      },
+      {
+        title: "Por qué con Nimbel Code",
+        paragraphs: [
+          "Somos una empresa de desarrollo de software y usamos la IA cada día para trabajar, así que ya hemos probado mucho de lo que sale y sabemos qué funciona y qué no. También la integramos en los productos de nuestros clientes: en FAMBA, la plataforma de salud del viajero creada con el Hospital Clínic de Barcelona, traduce contenidos y clasifica alertas sanitarias.",
+          "Detrás está Rubén Sahagún, con más de 20 años desarrollando software en banca, salud y certificación digital.",
+        ],
+      },
+    ],
+    faqTitle: "Preguntas frecuentes sobre la consultoría IA",
+    faq: [
+      {
+        question: "¿Es una formación?",
+        answer:
+          "No. No te explicamos qué es la IA: montamos contigo una herramienta que funciona con tu información y tus tareas. La guía que te llevas sirve para que el resto del equipo empiece a usarla.",
+      },
+      {
+        question: "¿Necesito saber de IA?",
+        answer:
+          "No. Basta con que conozcas bien cómo trabaja tu equipo. Sí conviene que en la sesión esté alguien con permisos de administrador del correo y de la documentación, porque sin ellos no se puede conectar nada.",
+      },
+      {
+        question: "¿Qué IA usáis: ChatGPT, Claude, Copilot o Gemini?",
+        answer:
+          "La que ya uséis en tu empresa. Si no pagáis ninguna, te recomendamos una según el correo y la documentación que tengáis: no tiene sentido elegir sin saber dónde está vuestra información.",
+      },
+      {
+        question: "¿Funciona con Microsoft 365 y con Google Workspace?",
+        answer:
+          "Sí. Lo montamos donde ya tenéis el correo y la documentación, sea Outlook y SharePoint u OneDrive, o Gmail y Google Drive.",
+      },
+      {
+        question: "¿Qué pasa con los datos de mi empresa?",
+        answer:
+          "Antes de conectar nada vemos qué datos manejáis y quién puede ver cada cosa. Usamos cuentas de empresa, no personales, y lo que solo debe ver un departamento se queda fuera del piloto o con sus permisos. Si manejáis datos de salud, lo tenemos en cuenta desde el principio: trabajamos con ellos en FAMBA.",
+      },
+      {
+        question: "¿Cuánto cuesta la consultoría IA?",
+        answer:
+          "290 €, con la preparación, la sesión de 2 horas y todo lo que te llevas. Si en los tres meses siguientes nos contratas otro servicio, te descontamos ese importe.",
+      },
+      {
+        question: "¿Y si después queremos automatizar más cosas?",
+        answer:
+          "Para eso es el mapa de oportunidades que te llevas. Si quieres seguir, lo hacemos contigo por fases, con presupuesto cerrado en cada una.",
+      },
+    ],
   },
 } as const;

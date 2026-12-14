@@ -1,0 +1,9 @@
+---
+import AiConsultingPage from "@/components/AiConsultingPage.astro";
+
+export function getStaticPaths() {
+  return [{ params: { locale: undefined } }]; // /consultoria-ia
+}
+---
+
+<AiConsultingPage locale="es" />

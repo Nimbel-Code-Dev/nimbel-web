@@ -1,6 +1,6 @@
 # Keyword map — nimbel.net
 
-Última actualización: 2026-12-11 · Fuente: Semrush (base de datos España) + Google Search Console + DataForSEO (desde 2026-11-07)
+Última actualización: 2026-12-14 · Fuente: Semrush (base de datos España) + Google Search Console + DataForSEO (desde 2026-11-07)
 
 > Volúmenes <100 son estimaciones poco fiables: sirven para priorizar, no como cifra real. Desde 2026-11-07 los datos nuevos salen de DataForSEO; los marcados como Semrush son anteriores y Semrush ya no se usa. DataForSEO suele dar menos volumen que Semrush para la misma keyword.
 
@@ -40,6 +40,7 @@
 | sistema legacy | sistemas legacy (140, agrupada), software legacy (40, KD 47), modernización de sistemas legacy (10) | /blog/modernizar-sistema-legacy | Informativa con interés comercial (puja de anuncios 17–24 $) | 140 (DataForSEO) | 0 (DataForSEO) | Hecho 2026-11-20 (artículo de Albert, caso NewsUp) |
 | yagni | sobreingeniería (40), patrón adaptador (50) | /blog/principio-yagni | Informativa (formación, autoridad y GEO; no captación) | 720 (DataForSEO) | 18 (DataForSEO) | Hecho 2026-12-11 (artículo de Albert; ver «En investigación: principio YAGNI») |
 | rescate de proyectos de software | auditoría de software (20, agrupa «auditoria de software»; secundaria, solo en la sección de la auditoría), auditoria de codigo (20) | /rescate-de-proyectos/ (nueva) | Comercial (conversión y GEO: prompt de rescate de GEO Metrics, no captación) | — (DataForSEO 2026-11-12) | n/d | Elegida — pendiente de crear (Sol, 2026-12-02; ver «Página de rescate de proyectos (T4.28)») |
+| consultoría ia | consultora ia (agrupada), chatgpt para empresas (210), consultoría inteligencia artificial (90) | /consultoria-ia/ | Comercial (SERP 2026-11-12: consultoras pequeñas y freelancers; Accenture y Telefónica Tech arriba) | 320 (DataForSEO 2026-12-14; 260 el 2026-11-12) | 7 (DataForSEO) | Hecho 2026-12-14: página del producto de entrada «segundo cerebro» (`decisiones.md`) |
 
 ### Revalidación con DataForSEO (2026-11-20)
 
@@ -160,6 +161,24 @@ Fuente: DataForSEO, Keywords Data API (Google Ads), España/español, media de 1
 | consultoría de procesos de ia, consultoria de procesos ia, consultoría ia para empresas, consultoría ia generativa, implementar ia en empresas, implementar inteligencia artificial en empresas, implementacion inteligencia artificial empresas, integrar ia en mi empresa, como implementar ia en mi empresa, ia en procesos de negocio, desarrollo de soluciones de inteligencia artificial, formación ia empresas | — | — | — | Sin volumen |
 
 Lectura: la frase "consultoría de procesos de IA" y el vocabulario de "implementar/integrar IA" no se buscan. La demanda comercial está en "consultoría ia" (poca dificultad y competidores pequeños en la SERP) y la informativa, en "automatización de procesos con ia" (al alza). No hay demanda que cruce IA y salud (matizado el 2026-11-16: la hay, pero informativa; ver «En investigación: IA en salud»).
+
+### Ampliación 2026-12-14: producto de entrada «segundo cerebro»
+
+Origen: producto de entrada a 290 € + IVA (nombre por definir), que consiste en una sesión de 2 h para montar con el cliente su base de conocimiento con IA conectada al correo, con un formulario previo en HubSpot. Sale de la hipótesis E6 de la base (`ventas/hipotesis/e6-consultoria-de-ia.md`). Se quiso ver cómo buscaría alguien este servicio. Desde el 2026-12-14, «consultoría ia» es la keyword principal de /consultoria-ia/ (ver «Keywords elegidas»).
+
+Fuente: DataForSEO, Keywords Data API (Google Ads), España/español, media de 12 meses (dic 2025–nov 2026), consultado 2026-12-14. Coste: ~0,15 $ (3 de volumen). Las keywords de la tabla de arriba se volvieron a pedir sin necesidad y salen casi iguales (consultor ia 1.000; ia para empresas 320; consultoría ia 320; inteligencia artificial para empresas 90; consultoria inteligencia artificial 90), así que no se repiten aquí. Solo va lo nuevo:
+
+| Keyword | Vol/mes | CPC | Estado |
+|---|---|---|---|
+| second brain | 320 (590 en nov 2026, al alza) | 1,9 € | Nombre, no captación: público de productividad personal (método, Notion, Obsidian), no empresas |
+| chatgpt para empresas | 210 (320 en oct–nov 2026) | 3,16 € | Candidata secundaria: el caso «cada uno usa ChatGPT por su cuenta y queremos hacerlo bien»; competencia baja |
+| segundo cerebro | 170 | 0,05 € | Nombre, no captación: nadie puja por ella para vender |
+| segundo cerebro ia | 20 (70 en oct–nov 2026) | — | Residual, al alza |
+| second brain ia, base de conocimiento ia | 10 c/u | — | Residual |
+| notebooklm | 1.220.000 | 1,11 € | Navegacional (buscan la herramienta). Como mucho, tema de artículo que lleve al formulario |
+| base de conocimiento con ia, claude para empresas, copilot para empresas, asistente ia empresa, curso ia empresas, experto en ia para empresas, ia para pymes, automatizar tareas con ia, ia para clinicas | — | — | Sin volumen |
+
+Lectura: nadie busca el producto por su nombre. «Segundo cerebro» puede servir para nombrarlo, pero la página tendría que posicionarse con «consultoría ia», la finalista de la tabla de arriba, y llevar «chatgpt para empresas» como secundaria. Por sector no hay demanda: ese canal es la prospección directa, no el SEO.
 
 ## En investigación: vibe coding y apps hechas con IA
 
