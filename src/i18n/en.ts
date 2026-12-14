@@ -547,6 +547,7 @@ export const en = {
       description:
         "It isn't a training course or a cold meeting. With what you tell us we prepare everything before we meet, and in the session we get straight to the point.",
       cta: "Book your session",
+      formUrl: "https://uhbe7.share.hsforms.com/2-HXhYYzpTFuevV8e-tly5w",
     },
     servicesHeadline: "AI, applied to your company without wasting time",
     servicesHighlight: "without wasting time",
@@ -609,7 +610,7 @@ export const en = {
         {
           title: "You tell us how you work",
           description:
-            "A 5-minute form: which AI you use, where your documents are, whether you have brand guidelines and two or three repetitive tasks.",
+            "A 10-minute form: which AI you use, where your documents are, who will run the pilot and two or three repetitive tasks.",
         },
         {
           title: "We prepare everything",
@@ -646,7 +647,7 @@ export const en = {
       headline: "Book your AI consulting session",
       headlineHighlight: "AI consulting",
       description:
-        "Schedule a short call to see if it fits your company. If it does, we send you the form and prepare the session with your examples.",
+        "The first step is the form. If you'd rather talk first, schedule a short call and we'll look at it.",
     },
     faqTitle: "Frequently asked questions about AI consulting",
     faq: [

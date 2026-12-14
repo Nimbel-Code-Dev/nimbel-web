@@ -546,6 +546,7 @@ export const es = {
       description:
         "No es una formación ni una reunión en frío. Con lo que nos cuentas preparamos todo antes de vernos, y en la sesión vamos al grano.",
       cta: "Reserva tu sesión",
+      formUrl: "https://uhbe7.share.hsforms.com/2-HXhYYzpTFuevV8e-tly5w",
     },
     servicesHeadline: "La IA, aplicada a tu empresa sin perder tiempo",
     servicesHighlight: "sin perder tiempo",
@@ -610,7 +611,7 @@ export const es = {
         {
           title: "Nos cuentas cómo trabajáis",
           description:
-            "Un formulario de 5 minutos: qué IA usáis, dónde está vuestra documentación, si tenéis guía de marca y dos o tres tareas repetitivas.",
+            "Un formulario de 10 minutos: qué IA usáis, dónde está vuestra documentación, quién hará el piloto y dos o tres tareas repetitivas.",
         },
         {
           title: "Lo preparamos todo",
@@ -647,7 +648,7 @@ export const es = {
       headline: "Reserva tu sesión de consultoría IA",
       headlineHighlight: "consultoría IA",
       description:
-        "Agenda una llamada corta para ver si encaja con tu empresa. Si encaja, te mandamos el formulario y preparamos la sesión con tus ejemplos.",
+        "El primer paso es el formulario. Si prefieres hablar antes, agenda una llamada corta y lo vemos.",
     },
     faqTitle: "Preguntas frecuentes sobre la consultoría IA",
     faq: [
