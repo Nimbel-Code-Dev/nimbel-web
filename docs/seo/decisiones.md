@@ -2,6 +2,10 @@
 
 Registro cronológico, la más reciente arriba. Formato: `### AAAA-MM-DD — título`, qué se decidió y por qué.
 
+### 2026-12-15 — /consultoria-ia/formulario/ cuenta qué se lleva el cliente
+**Qué**: la columna izquierda de la solicitud deja de repetir los pasos de «Así funciona» y explica qué se lleva el cliente, el precio y que cada persona necesita un plan de pago de Claude. El paso a paso se cuenta en el correo que se manda tras la solicitud. `/consultoria-ia/preparacion/` mantiene los pasos. Sigue con `noindex`; no cambian el title, la meta ni el H1.
+**Por qué**: propuesta de Sol, aceptada por Rubén con ajustes. Los pasos ya están en `/consultoria-ia/`.
+
 ### 2026-12-15 — /consultoria-ia/: solo con Claude y con el plugin propio
 **Qué**: la página explica el proceso con el plugin de Nimbel: con el formulario se ajusta a cada empresa, se manda antes una lista con lo que hay que tener listo y, si hace falta un técnico, se avisa. Se trabaja solo con Claude, con plan de pago aparte; se deja de decir «la IA que ya uséis». La tarjeta «ChatGPT para empresas» pasa a «La misma IA para todo el equipo» y la expresión queda en una pregunta frecuente que dice que de momento no se monta en ChatGPT. Se corrige que siempre haga falta un administrador: depende de las cuentas. El precio incluye 15 días de asistencia por correo después de la sesión. No cambian el title, la meta, el H1, la keyword principal ni el precio de 290 €.
 **Por qué**: decisión de Rubén. El plugin solo está preparado para Claude. Se valoró adaptarlo también a Codex (ChatGPT) y se descartó para esta primera prueba por el tiempo de revisión que exige. «chatgpt para empresas» sigue como secundaria en `keyword-map.md`, aunque con menos peso en la página: decidir si se mantiene corresponde a Rubén.

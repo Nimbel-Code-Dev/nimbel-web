@@ -556,6 +556,35 @@ export const en = {
         "Tell us what you want to solve with AI and we'll email you the next steps to book the session.",
       eyebrow: "AI consulting",
       headline: "Book your session",
+      intro:
+        "An AI assistant that knows your company. Fill in the form (2 minutes) and we'll email you the next steps.",
+      steps: [
+        {
+          title: "Your company's knowledge base",
+          description:
+            "It's created where you already keep your documents (Drive, OneDrive, SharePoint…). Your files are not moved or modified.",
+        },
+        {
+          title: "An assistant that works with it",
+          description:
+            "It connects to your email and writes with your information, your tone and your brand.",
+        },
+        {
+          title: "Ready for the team",
+          description:
+            "You get the instructions for everyone else to join, each person with their own profile.",
+        },
+        {
+          title: "Prepared beforehand and set up with you",
+          description:
+            "In a 2-hour session we install it and test it with your tasks. Afterwards you have 15 days of email support.",
+        },
+      ],
+      price: {
+        label: "Fixed price: €290.",
+        text: "If you hire another service in the following three months, we deduct it.",
+        note: "It works with Claude. Each person who uses it needs a paid plan, which is separate.",
+      },
     },
     prepPage: {
       title: "Prepare your AI consulting session | Nimbel Code",

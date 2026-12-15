@@ -555,6 +555,35 @@ export const es = {
         "Cuéntanos qué queréis resolver con la IA y te escribimos por correo con los siguientes pasos para reservar la sesión.",
       eyebrow: "Consultoría IA",
       headline: "Reserva tu sesión",
+      intro:
+        "Un asistente con IA que conoce tu empresa. Rellena el formulario (2 minutos) y te contestamos por correo con los siguientes pasos.",
+      steps: [
+        {
+          title: "La base de conocimiento de tu empresa",
+          description:
+            "Se crea donde ya guardáis los documentos (Drive, OneDrive, SharePoint…). Tus archivos no se mueven ni se modifican.",
+        },
+        {
+          title: "Un asistente que trabaja con ella",
+          description:
+            "Se conecta a tu correo y escribe con vuestra información, vuestro tono y vuestra marca.",
+        },
+        {
+          title: "Listo para el equipo",
+          description:
+            "Te llevas las instrucciones para que se una el resto, cada persona con su perfil.",
+        },
+        {
+          title: "Preparado antes y montado contigo",
+          description:
+            "En una sesión de 2 horas lo instalamos y lo probamos con vuestras tareas. Después tienes 15 días de asistencia por correo.",
+        },
+      ],
+      price: {
+        label: "Precio cerrado: 290 €.",
+        text: "Si en los tres meses siguientes contratas otro servicio, te lo descontamos.",
+        note: "Funciona con Claude. Cada persona que lo use necesita un plan de pago, que va aparte.",
+      },
     },
     prepPage: {
       title: "Prepara tu sesión de consultoría IA | Nimbel Code",
