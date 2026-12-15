@@ -644,13 +644,13 @@ export const en = {
         {
           title: "You leave with it working",
           description:
-            "With the plugin installed, the prompts, a guide for the rest of the team to join and a map of what can be automated next.",
+            "With the plugin installed, the prompts, a guide for the rest of the team to join and a map of what can be automated next. For 15 days we answer your questions by email.",
         },
       ],
       price: {
         label: "Fixed price for the whole package",
         amount: "€290",
-        note: "It includes the preparation, the session and everything you take away. The paid Claude plan is separate. If you hire another service from us within the next three months, we deduct it.",
+        note: "It includes the preparation, the session, 15 days of email support and everything you take away. The paid Claude plan is separate. If you hire another service from us within the next three months, we deduct it.",
         includesTitle: "Includes",
         includes: [
           "Analysis of how you work",
@@ -658,6 +658,7 @@ export const en = {
           "Our plugin, adjusted to your company",
           "Kick-off session",
           "Prompts and team guide",
+          "15 days of email support",
           "Opportunity map",
         ],
       },
@@ -703,7 +704,7 @@ export const en = {
       {
         question: "How much does the AI consulting cost?",
         answer:
-          "€290 for the whole package: the analysis of how you work, the preparation before we meet, the kick-off session and everything you take away. If you hire another service from us within the next three months, we deduct that amount. You pay for the Claude plan separately.",
+          "€290 for the whole package: the analysis of how you work, the preparation before we meet, the kick-off session, 15 days of email support and everything you take away. If you hire another service from us within the next three months, we deduct that amount. You pay for the Claude plan separately.",
       },
       {
         question: "What if we want to automate more things afterwards?",

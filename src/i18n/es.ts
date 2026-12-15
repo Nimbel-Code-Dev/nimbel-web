@@ -645,13 +645,13 @@ export const es = {
         {
           title: "Te lo llevas funcionando",
           description:
-            "Con el plugin instalado, los prompts, una guía para que se una el resto del equipo y un mapa de lo que se puede automatizar después.",
+            "Con el plugin instalado, los prompts, una guía para que se una el resto del equipo y un mapa de lo que se puede automatizar después. Durante 15 días te resolvemos las dudas por correo.",
         },
       ],
       price: {
         label: "Precio cerrado por todo el paquete",
         amount: "290 €",
-        note: "Incluye el trabajo previo, la sesión y todo lo que te llevas. El plan de pago de Claude va aparte. Si en los tres meses siguientes nos contratas otro servicio, te lo descontamos.",
+        note: "Incluye el trabajo previo, la sesión, 15 días de asistencia por correo y todo lo que te llevas. El plan de pago de Claude va aparte. Si en los tres meses siguientes nos contratas otro servicio, te lo descontamos.",
         includesTitle: "Incluye",
         includes: [
           "Análisis de cómo trabajáis",
@@ -659,6 +659,7 @@ export const es = {
           "Nuestro plugin, ajustado a tu empresa",
           "Sesión de puesta en marcha",
           "Prompts y guía para el equipo",
+          "15 días de asistencia por correo",
           "Mapa de oportunidades",
         ],
       },
@@ -704,7 +705,7 @@ export const es = {
       {
         question: "¿Cuánto cuesta la consultoría IA?",
         answer:
-          "290 € por todo el paquete: el análisis de cómo trabajáis, la preparación antes de vernos, la sesión de puesta en marcha y todo lo que te llevas. Si en los tres meses siguientes nos contratas otro servicio, te descontamos ese importe. El plan de pago de Claude lo contratáis aparte.",
+          "290 € por todo el paquete: el análisis de cómo trabajáis, la preparación antes de vernos, la sesión de puesta en marcha, 15 días de asistencia por correo y todo lo que te llevas. Si en los tres meses siguientes nos contratas otro servicio, te descontamos ese importe. El plan de pago de Claude lo contratáis aparte.",
       },
       {
         question: "¿Y si después queremos automatizar más cosas?",
