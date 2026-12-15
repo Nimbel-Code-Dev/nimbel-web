@@ -574,7 +574,7 @@ export const es = {
       {
         title: "Un segundo cerebro",
         description:
-          "Un asistente que conoce tu empresa: vuestros documentos, vuestra forma de hablar y cómo os dirigís a vuestros clientes.",
+          "Nuestro plugin para Claude crea la base de conocimiento de tu empresa a partir de vuestros documentos y te ayuda a mantenerla al día.",
       },
       {
         title: "Con tu marca",
@@ -582,9 +582,9 @@ export const es = {
           "Si tenéis una guía de marca, la IA la sigue en cada documento, presentación o contrato. Si no la tenéis, te proponemos crearla.",
       },
       {
-        title: "ChatGPT para empresas",
+        title: "La misma IA para todo el equipo",
         description:
-          "No cada uno por su cuenta: cuentas de empresa, vuestra información y reglas claras, sobre Microsoft 365 o Google Workspace.",
+          "No cada uno por su cuenta: todos con la misma información y unas reglas claras, sobre Microsoft 365 o Google Workspace.",
       },
     ],
     audience: {
@@ -599,7 +599,7 @@ export const es = {
         {
           title: "Tu equipo ya usa ChatGPT, cada uno por su cuenta",
           description:
-            "Lo pasamos a cuentas de empresa, con vuestra información y unas reglas claras.",
+            "Lo pasamos a Claude, con cuentas de empresa, vuestra información y unas reglas claras.",
         },
         {
           title: "Quieres empezar con un piloto",
@@ -633,30 +633,30 @@ export const es = {
             "Pagas los 290 € y nos cuentas cómo trabajáis en un formulario de 10 minutos: qué IA usáis, dónde está vuestra documentación y qué tareas se repiten.",
         },
         {
-          title: "Lo preparamos todo",
+          title: "Preparamos tu plugin",
           description:
-            "Con tus respuestas adaptamos a tu empresa y a tu marca el mismo método y las herramientas que usamos en Nimbel, antes de vernos.",
+            "Con tus respuestas ajustamos nuestro plugin a tu empresa y te mandamos una lista con lo que debes tener listo. Si hace falta que asista un técnico, te avisamos antes.",
         },
         {
           title: "Lo ponemos en marcha",
           description:
-            "En una sesión de 2 horas lo conectamos contigo y lo probamos con vuestras tareas reales.",
+            "En una sesión de 2 horas lo instalamos contigo, lo conectamos y lo probamos con vuestras tareas reales.",
         },
         {
           title: "Te lo llevas funcionando",
           description:
-            "Con los prompts, una guía para el resto del equipo y un mapa de lo que se puede automatizar después.",
+            "Con el plugin instalado, los prompts, una guía para que se una el resto del equipo y un mapa de lo que se puede automatizar después.",
         },
       ],
       price: {
         label: "Precio cerrado por todo el paquete",
         amount: "290 €",
-        note: "Incluye el trabajo previo, la sesión y todo lo que te llevas. Si en los tres meses siguientes nos contratas otro servicio, te lo descontamos.",
+        note: "Incluye el trabajo previo, la sesión y todo lo que te llevas. El plan de pago de Claude va aparte. Si en los tres meses siguientes nos contratas otro servicio, te lo descontamos.",
         includesTitle: "Incluye",
         includes: [
           "Análisis de cómo trabajáis",
           "Preparación antes de la sesión",
-          "Nuestro método y nuestras herramientas, adaptados a tu empresa",
+          "Nuestro plugin, ajustado a tu empresa",
           "Sesión de puesta en marcha",
           "Prompts y guía para el equipo",
           "Mapa de oportunidades",
@@ -679,17 +679,22 @@ export const es = {
       {
         question: "¿Necesito saber de IA?",
         answer:
-          "No. Basta con que conozcas bien cómo trabaja tu equipo. Sí conviene que en la sesión esté alguien con permisos de administrador del correo y de la documentación, porque sin ellos no se puede conectar nada.",
+          "No. Basta con que conozcas bien cómo trabaja tu equipo. Nosotros te acompañamos en la instalación y en las primeras pruebas.",
       },
       {
-        question: "¿Qué IA usáis: ChatGPT, Claude, Copilot o Gemini?",
+        question: "¿Hace falta que asista un técnico?",
         answer:
-          "La que ya uséis en tu empresa. Si no pagáis ninguna, te recomendamos una según el correo y la documentación que tengáis: no tiene sentido elegir sin saber dónde está vuestra información.",
+          "Depende de vuestras cuentas. Con Microsoft 365, lo habitual es que el administrador tenga que autorizar la conexión una vez. Con Google Workspace normalmente basta con tu cuenta, salvo que la empresa tenga las conexiones restringidas. Lo vemos con el formulario y te avisamos antes de la sesión, con lo que tiene que hacer.",
+      },
+      {
+        question: "¿Qué IA usáis? ¿Sirve ChatGPT para empresas?",
+        answer:
+          "Trabajamos con Claude, porque nuestro plugin está hecho para esa herramienta. Necesitas un plan de pago de Claude, que no está incluido en el precio. De momento no lo montamos en ChatGPT, Copilot ni Gemini.",
       },
       {
         question: "¿Funciona con Microsoft 365 y con Google Workspace?",
         answer:
-          "Sí. Lo montamos donde ya tenéis el correo y la documentación, sea Outlook y SharePoint u OneDrive, o Gmail y Google Drive.",
+          "Sí. La base de conocimiento se guarda donde ya tenéis la documentación, sea SharePoint, OneDrive o Google Drive, y se conecta con vuestro correo de Outlook o Gmail.",
       },
       {
         question: "¿Qué pasa con los datos de mi empresa?",
@@ -699,7 +704,7 @@ export const es = {
       {
         question: "¿Cuánto cuesta la consultoría IA?",
         answer:
-          "290 € por todo el paquete: el análisis de cómo trabajáis, la preparación antes de vernos, la sesión de puesta en marcha y todo lo que te llevas. Si en los tres meses siguientes nos contratas otro servicio, te descontamos ese importe.",
+          "290 € por todo el paquete: el análisis de cómo trabajáis, la preparación antes de vernos, la sesión de puesta en marcha y todo lo que te llevas. Si en los tres meses siguientes nos contratas otro servicio, te descontamos ese importe. El plan de pago de Claude lo contratáis aparte.",
       },
       {
         question: "¿Y si después queremos automatizar más cosas?",

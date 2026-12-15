@@ -575,7 +575,7 @@ export const en = {
       {
         title: "A second brain",
         description:
-          "An assistant that knows your company: your documents, the way you talk and how you address your clients.",
+          "Our plugin for Claude builds your company's knowledge base from your documents and helps you keep it up to date.",
       },
       {
         title: "With your brand",
@@ -583,9 +583,9 @@ export const en = {
           "If you have brand guidelines, the AI follows them in every document, presentation or contract. If you don't, we suggest creating them.",
       },
       {
-        title: "ChatGPT for companies",
+        title: "The same AI for the whole team",
         description:
-          "Not everyone on their own: company accounts, your information and clear rules, on Microsoft 365 or Google Workspace.",
+          "Not everyone on their own: the same information for everyone and clear rules, on Microsoft 365 or Google Workspace.",
       },
     ],
     audience: {
@@ -599,7 +599,7 @@ export const en = {
         },
         {
           title: "Your team already uses ChatGPT, each on their own",
-          description: "We move it to company accounts, with your information and clear rules.",
+          description: "We move it to Claude, with company accounts, your information and clear rules.",
         },
         {
           title: "You want to start with a pilot",
@@ -632,30 +632,30 @@ export const en = {
             "You pay the €290 and tell us how you work in a 10-minute form: which AI you use, where your documents are and which tasks repeat.",
         },
         {
-          title: "We prepare everything",
+          title: "We prepare your plugin",
           description:
-            "With your answers we adapt to your company and your brand the same method and tools we use at Nimbel, before we meet.",
+            "With your answers we adjust our plugin to your company and send you a list of what you need to have ready. If a technician has to attend, we let you know beforehand.",
         },
         {
           title: "We get it running",
           description:
-            "In a 2-hour session we connect it with you and test it with your real tasks.",
+            "In a 2-hour session we install it with you, connect it and test it with your real tasks.",
         },
         {
           title: "You leave with it working",
           description:
-            "With the prompts, a guide for the rest of the team and a map of what can be automated next.",
+            "With the plugin installed, the prompts, a guide for the rest of the team to join and a map of what can be automated next.",
         },
       ],
       price: {
         label: "Fixed price for the whole package",
         amount: "€290",
-        note: "It includes the preparation, the session and everything you take away. If you hire another service from us within the next three months, we deduct it.",
+        note: "It includes the preparation, the session and everything you take away. The paid Claude plan is separate. If you hire another service from us within the next three months, we deduct it.",
         includesTitle: "Includes",
         includes: [
           "Analysis of how you work",
           "Preparation before the session",
-          "Our method and tools, adapted to your company",
+          "Our plugin, adjusted to your company",
           "Kick-off session",
           "Prompts and team guide",
           "Opportunity map",
@@ -678,17 +678,22 @@ export const en = {
       {
         question: "Do I need to know about AI?",
         answer:
-          "No. It's enough that you know well how your team works. It does help to have someone at the session with admin rights over the email and the documents, because without them nothing can be connected.",
+          "No. It's enough that you know well how your team works. We guide you through the installation and the first tests.",
       },
       {
-        question: "Which AI do you use: ChatGPT, Claude, Copilot or Gemini?",
+        question: "Does a technician need to attend?",
         answer:
-          "Whichever your company already uses. If you don't pay for any, we recommend one based on the email and documents you have: it makes no sense to choose without knowing where your information is.",
+          "It depends on your accounts. With Microsoft 365, the administrator usually has to authorize the connection once. With Google Workspace your own account is normally enough, unless the company restricts connections. We check it with the form and let you know before the session, with what they need to do.",
+      },
+      {
+        question: "Which AI do you use? Does ChatGPT for companies work?",
+        answer:
+          "We work with Claude, because our plugin is made for it. You need a paid Claude plan, which isn't included in the price. For now we don't set it up on ChatGPT, Copilot or Gemini.",
       },
       {
         question: "Does it work with Microsoft 365 and Google Workspace?",
         answer:
-          "Yes. We set it up where you already have your email and documents, whether Outlook and SharePoint or OneDrive, or Gmail and Google Drive.",
+          "Yes. The knowledge base is stored where you already keep your documents, whether SharePoint, OneDrive or Google Drive, and it connects to your Outlook or Gmail.",
       },
       {
         question: "What happens to my company's data?",
@@ -698,7 +703,7 @@ export const en = {
       {
         question: "How much does the AI consulting cost?",
         answer:
-          "€290 for the whole package: the analysis of how you work, the preparation before we meet, the kick-off session and everything you take away. If you hire another service from us within the next three months, we deduct that amount.",
+          "€290 for the whole package: the analysis of how you work, the preparation before we meet, the kick-off session and everything you take away. If you hire another service from us within the next three months, we deduct that amount. You pay for the Claude plan separately.",
       },
       {
         question: "What if we want to automate more things afterwards?",
