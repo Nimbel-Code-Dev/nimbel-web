@@ -8,7 +8,7 @@
 
 - **Solo Madrid y Sevilla.** Valencia queda descartada: allí no hay cliente ni equipo que contar, y las páginas por ciudad sin contenido propio son páginas puerta según las políticas de spam de Google (`decisiones.md`, 2026-12-12).
 - **No son la misma página con otro nombre.** Cada una cuenta algo propio y real, con estructura y preguntas distintas: Madrid, el caso de Innocard y cómo trabajamos a distancia; Sevilla, el equipo de diseño que está allí. **Prueba antes de publicar:** si al cambiar el nombre de la ciudad un bloque sigue sirviendo, ese bloque sobra o se reescribe (`decisiones.md`, 2026-12-12).
-- **No se inventan clientes, proyectos, visitas, plazos ni cifras.** Lo que falta por confirmar va marcado como **[PENDIENTE]**.
+- **No se inventan clientes, proyectos, visitas ni cifras.** Lo que falta por confirmar va marcado como **[PENDIENTE]**.
 - **Innocard:** solo lo que ya cuenta la web (plataforma para crear tarjetas de presentación digitales personalizadas, desarrollada desde cero). No se piden datos nuevos (Rubén, 02/12). Ver «Para revisar con Rubén»: la decisión del 12/12 dice otra cosa.
 - **Precio:** los del catálogo, que la web adopta en la T4.32: MVP de 5.000 a 6.500 € y app básica de 10.000 a 18.000 €, sin IVA, con enlace a /cuanto-cuesta-crear-una-app. No va en las preguntas frecuentes, porque esa pregunta ya tiene su respuesta en la web.
 - **Preguntas frecuentes:** cada página lleva su bloque con marcado `FAQPage` (`decisiones.md`, 2026-12-02), con preguntas de su ciudad que no se repiten en ninguna otra página.
@@ -113,7 +113,7 @@ Trabajamos por fases, con un presupuesto cerrado en cada una. Un MVP cuesta de 5
 1. **Innocard: ¿datos nuevos o no?** La guía (02/12) dice que en Madrid solo se usa lo que ya cuenta la web y que no se piden datos nuevos. La decisión del 12/12 en `decisiones.md` dice «el caso de Innocard (datos nuevos, con permiso del cliente)». Con solo dos frases de Innocard, el bloque del caso es corto: si hay permiso para contar algo más (qué problema resolvía, qué hace hoy la plataforma), Madrid pasa mejor la prueba de la página puerta.
 2. **Que Innocard es de Madrid** no lo dice la web hoy. La página lo afirma porque la guía lo asigna a Madrid; si no se puede decir en público, el bloque del caso cae y Madrid se queda sin contenido propio.
 3. **Prueba de la página puerta.** En Madrid, «Qué cuesta y qué te llevas» y en Sevilla «Qué cuesta» y «Detrás, el equipo entero» servirían en otra ciudad. Los he dejado cortos y detrás del contenido propio. Si prefieres, se quitan y se enlaza a /desarrollo-de-apps/.
-4. **Quitado del borrador del 11/12:** la página de Valencia, y en Sevilla, «una primera versión suele estar lista en unos 3 meses». Esos 3 meses son el dato de FAMBA, que fue un rescate; no hay un plazo general del MVP en el catálogo.
+4. **Quitado del borrador del 11/12:** la página de Valencia, y en Sevilla, «una primera versión suele estar lista en unos 3 meses». La frase sí está en la web (/desarrollo-de-apps, «Una primera versión (MVP) suele estar lista en unos 3 meses»), así que se puede usar; la quité porque serviría igual en cualquier ciudad (prueba de la página puerta). Si se quiere en Sevilla, se recupera tal cual.
 
 ---
 
