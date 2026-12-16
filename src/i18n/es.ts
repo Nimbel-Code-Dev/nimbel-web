@@ -616,6 +616,60 @@ export const es = {
           "No cada uno por su cuenta: todos con la misma información y unas reglas claras, sobre Microsoft 365 o Google Workspace.",
       },
     ],
+    demo: {
+      headline: "Míralo con un ejemplo",
+      intro:
+        "La misma pregunta, antes y después de que la IA conozca tu empresa. Y lo que pasa entre una y otra.",
+      note: "Luz Norte, instaladora de placas solares, es una empresa inventada. Los documentos, los precios y las conversaciones son de ejemplo.",
+      pause: "Pausar",
+      replay: "Ver otra vez",
+      steps: [
+        {
+          title: "Hoy tu IA no conoce tu empresa",
+          description:
+            "La información existe, pero está repartida entre documentos, correos y la cabeza de cada uno.",
+          chat: [
+            { me: true, lines: ["¿Qué precio le damos a", "un cliente de 8 placas?"] },
+            { me: false, lines: ["No tengo esa información."] },
+          ],
+        },
+        {
+          title: "Lee solo lo que tú eliges",
+          description:
+            "Tú decides qué documentos puede usar. Lo delicado, como las nóminas, se queda fuera.",
+          chat: [
+            { me: true, lines: ["Usa estos tres documentos.", "Nóminas, no."] },
+            { me: false, lines: ["Leo solo esos tres."] },
+          ],
+        },
+        {
+          title: "Monta tu segundo cerebro",
+          description:
+            "Ordena lo importante por áreas, en tu propia carpeta. No crea nada hasta que le dices que sí.",
+          chat: [
+            { me: false, lines: ["Propongo cuatro áreas.", "¿Lo monto así?"] },
+            { me: true, lines: ["Sí, adelante."] },
+          ],
+        },
+        {
+          title: "La misma pregunta, ahora con respuesta",
+          description:
+            "Busca en la base, abre el documento original y te dice de dónde sale el dato.",
+          chat: [
+            { me: true, lines: ["¿Qué precio le damos a", "un cliente de 8 placas?"] },
+            { me: false, lines: ["6.400 €, con la instalación.", "Fuente: Tarifas 2026"] },
+          ],
+        },
+      ],
+      art: {
+        label:
+          "Esquema animado: una conversación con la IA, el segundo cerebro de la empresa y los documentos de los que sale la información.",
+        brain: "Segundo cerebro",
+        areas: ["Empresa", "Ventas", "Marca", "Decisiones"],
+        documents: ["Presentación", "Contrato", "Tarifas 2026"],
+        excluded: "Nóminas",
+      },
+    },
     audience: {
       headline: "¿Para quién es?",
       intro:

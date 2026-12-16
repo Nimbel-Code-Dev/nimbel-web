@@ -1,0 +1,313 @@
+---
+// Demo animada de /consultoria-ia/: cuatro escenas de un solo dibujo, resumen de la
+// presentación de ventas. La escena activa va en data-scene y el CSS hace el resto.
+// Los textos están en el HTML; sin JavaScript se ve la última escena.
+import { useTranslations, type Locale } from "@/i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const t = useTranslations(Astro.props.locale);
+const demo = t("aiConsulting", "demo");
+const art = demo.art;
+
+// Conversación de cada escena: quién habla, líneas y posición
+const chat = demo.steps.map((step, scene) => {
+  let y = 24;
+  // En la última escena la respuesta espera a que la consulta vuelva del documento
+  const wait = scene === demo.steps.length - 1 ? 3800 : 900;
+  return step.chat.map((message, i) => {
+    const width = Math.max(...message.lines.map((line) => line.length)) * 13 + 44;
+    const height = message.lines.length * 32 + 22;
+    const bubble = { ...message, y, width, height, x: message.me ? 600 - width : 40, delay: 200 + i * wait };
+    y += height + 12;
+    return bubble;
+  });
+});
+
+const index = [320, 365];
+const nodes = [
+  { x: 190, y: 315, from: 0 },
+  { x: 450, y: 315, from: 1 },
+  { x: 190, y: 415, from: -1 },
+  { x: 450, y: 415, from: 2 },
+].map((node, i) => ({ ...node, label: art.areas[i] }));
+const docs = [95, 245, 395].map((x, i) => ({ x, label: art.documents[i] }));
+const docPath = "M-26 -34h34l18 18v50h-52Z";
+---
+
+<section class="w-full bg-nimbel-bg pt-16 sm:pt-20 lg:pt-24">
+  <div class="mx-auto w-full max-w-7xl px-6 sm:px-12 lg:px-16">
+    <h2
+      class="font-mortend text-2xl sm:text-3xl lg:text-4xl xl:text-5xl text-nimbel-text uppercase leading-tight tracking-[-0.01em] mb-6"
+    >
+      {demo.headline}
+    </h2>
+    <p class="max-w-3xl text-nimbel-muted text-base sm:text-lg leading-relaxed mb-10 sm:mb-14">
+      {demo.intro}
+    </p>
+
+    <div data-demo data-scene="4" class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+      <div class="order-2 lg:order-1">
+        <ol class="border-b border-nimbel-muted/30">
+          {
+            demo.steps.map((step, i) => (
+              <li class="step border-t border-nimbel-muted/30" data-step={i + 1}>
+                <h3>
+                  <button
+                    type="button"
+                    class="w-full flex gap-4 py-4 text-left font-bold text-lg lg:text-xl leading-snug cursor-pointer hover:text-nimbel-accent transition-colors"
+                  >
+                    <span class="shrink-0 w-6 text-nimbel-accent" aria-hidden="true">{i + 1}.</span>
+                    <span>{step.title}</span>
+                  </button>
+                </h3>
+                <div class="body">
+                  <p class="overflow-hidden pl-10 text-nimbel-muted text-base leading-relaxed">
+                    <span class="block pb-5">{step.description}</span>
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <button
+          type="button"
+          data-toggle
+          data-pause={demo.pause}
+          data-replay={demo.replay}
+          hidden
+          class="mt-4 py-2 text-nimbel-text underline underline-offset-4 cursor-pointer hover:text-nimbel-accent transition-colors"
+        >
+          {demo.replay}
+        </button>
+      </div>
+
+      <svg class="order-1 lg:order-2 w-full h-auto" viewBox="0 0 640 640" role="img" aria-label={art.label}>
+        <!-- Conversación -->
+        <rect x="10" y="10" width="620" height="212" rx="12" class="card"></rect>
+        {
+          chat.map((bubbles, i) => (
+            <g class={`on s${i + 1}`}>
+              {bubbles.map((b) => (
+                <g class="late" style={`--d:${b.delay}ms`}>
+                  <rect x={b.x} y={b.y} width={b.width} height={b.height} rx="8" class={b.me ? "me" : "ai"} />
+                  {b.lines.map((line, j) => (
+                    <text x={b.x + 20} y={b.y + 36 + j * 32}>{line}</text>
+                  ))}
+                </g>
+              ))}
+            </g>
+          ))
+        }
+
+        <!-- Segundo cerebro: hueco y, desde la escena 3, montado -->
+        <rect x="10" y="240" width="620" height="226" rx="12" class="ghost"></rect>
+        <g class="on s3 s4">
+          <rect x="10" y="240" width="620" height="226" rx="12" class="brain"></rect>
+          {
+            nodes.map((node, i) => (
+              <g class="late" style={`--d:${1500 + i * 350}ms`}>
+                <path d={`M${index[0]} ${index[1]}L${node.x} ${node.y}`} class="edge" />
+                <circle cx={node.x} cy={node.y} r="28" class="node" />
+                <path d={`M${node.x - 12} ${node.y - 9}h24m-24 9h17m-17 9h21`} class="lines" />
+                <text x={node.x + (node.x < 320 ? -40 : 40)} y={node.y + 8} text-anchor={node.x < 320 ? "end" : "start"}>
+                  {node.label}
+                </text>
+              </g>
+            ))
+          }
+          <circle cx={index[0]} cy={index[1]} r="42" class="accent"></circle>
+          <path d={`M${index[0] - 18} ${index[1] - 13}h36m-36 13h26m-26 13h32`} class="lines dark"></path>
+        </g>
+        <text x="320" y="280" text-anchor="middle" class="title">{art.brain}</text>
+
+        <!-- Documentos -->
+        {
+          docs.map((doc, i) => (
+            <g>
+              <g transform={`translate(${doc.x} 530)`}>
+                <path d={docPath} class="doc" />
+                <path d="M-15 -4h30m-30 12h22m-22 12h26" class="lines dark" />
+              </g>
+              <rect
+                x={doc.x - 38}
+                y="484"
+                width="76"
+                height="92"
+                rx="6"
+                class={`hot on s2${i === 2 ? " s4" : ""}`}
+                style={`--d:${900 + i * 400}ms`}
+              />
+              <text x={doc.x} y="612" text-anchor="middle">{doc.label}</text>
+            </g>
+          ))
+        }
+        <rect x="482" y="478" width="138" height="152" rx="10" class="ghost"></rect>
+        <g transform="translate(551 530)">
+          <path d={docPath} class="doc" opacity=".35"></path>
+          <path d="M-6 2v-7a6 6 0 0 1 12 0v7" class="lock"></path>
+          <rect x="-11" y="2" width="22" height="17" rx="3" class="light"></rect>
+        </g>
+        <text x="551" y="612" text-anchor="middle">{art.excluded}</text>
+
+        <!-- Lo que se mueve: documentos a la IA, piezas a la base y la consulta -->
+        {
+          docs.map((doc, i) => (
+            <path
+              d={docPath}
+              class="doc fly f2"
+              style={`--d:${1100 + i * 400}ms;--ax:${doc.x}px;--ay:530px;--bx:320px;--by:170px`}
+            />
+          ))
+        }
+        {
+          nodes.map((node, i) => (
+            <path
+              d={docPath}
+              class="doc fly f3"
+              style={`--d:${900 + i * 350}ms;--ax:320px;--ay:170px;--bx:${node.x}px;--by:${node.y}px`}
+            />
+          ))
+        }
+        {[0, 1, 2].map((i) => <circle r={10 - i * 2} class="accent dot" style={`--d:${900 + i * 110}ms`} />)}
+      </svg>
+    </div>
+
+    <p class="mt-8 text-nimbel-muted/70 text-sm">{demo.note}</p>
+  </div>
+</section>
+
+<style>
+  text {
+    fill: var(--color-nimbel-text);
+    font-size: 24px;
+    font-weight: 500;
+  }
+  .title { font-weight: 700; }
+  .card { fill: #172222; }
+  .me, .brain { fill: #164b54; }
+  .me { fill: var(--color-nimbel-stats); }
+  .ai { fill: #24393a; }
+  .ghost { fill: none; stroke: #33474a; stroke-width: 2; stroke-dasharray: 8 8; }
+  .edge { stroke: #7fb3bb; stroke-width: 3; }
+  .node, .light { fill: var(--color-nimbel-text); }
+  .accent { fill: var(--color-nimbel-accent); }
+  .doc { fill: #aac4c3; }
+  .hot { fill: none; stroke: var(--color-nimbel-accent); stroke-width: 5; }
+  .lines { fill: none; stroke: var(--color-nimbel-stats); stroke-width: 4; }
+  .lines.dark { stroke: var(--color-nimbel-bg); }
+  .lock { fill: none; stroke: var(--color-nimbel-text); stroke-width: 4; }
+
+  /* Cada grupo se ve solo en sus escenas */
+  .on { opacity: 0; transition: opacity 0.4s; }
+  [data-scene="1"] .s1,
+  [data-scene="2"] .s2,
+  [data-scene="3"] .s3,
+  [data-scene="4"] .s4 { opacity: 1; }
+  .fly, .dot { opacity: 0; }
+
+  /* En móvil solo se despliega el paso activo, para no perder de vista el dibujo */
+  .body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.3s; }
+  @media (max-width: 63.99rem) {
+    .step:not([data-active]) .body { grid-template-rows: 0fr; }
+    [data-scene="4"]:not([data-ready]) .body { grid-template-rows: 1fr; }
+  }
+  .step[data-active] button { color: var(--color-nimbel-accent); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-ready][data-scene="1"] .s1 .late,
+    [data-ready][data-scene="2"] .s2 .late,
+    [data-ready][data-scene="3"] .s3 .late,
+    [data-ready][data-scene="4"] .s4:not(.s3) .late { animation: appear 0.45s var(--d) both; }
+    [data-ready][data-scene="2"] .hot.s2,
+    [data-ready][data-scene="4"] .hot.s4 { animation: appear 0.3s var(--d) both; }
+    [data-ready][data-scene="4"] .hot.s4 { animation-delay: 2.7s; }
+    [data-ready][data-scene="2"] .f2 { animation: fly 1.1s var(--d) ease-in-out both; }
+    [data-ready][data-scene="3"] .f3 { animation: fly 0.9s var(--d) ease-in-out both; }
+    [data-ready][data-scene="4"] .dot { animation: lookup 3.4s var(--d) ease-in-out both; }
+  }
+  @keyframes appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fly {
+    0% { opacity: 0; transform: translate(var(--ax), var(--ay)); }
+    15%, 80% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--bx), var(--by)) scale(0.4); }
+  }
+  /* Pregunta → índice → Ventas → Tarifas y vuelta con la respuesta */
+  @keyframes lookup {
+    0% { opacity: 0; transform: translate(320px, 200px); }
+    5%, 95% { opacity: 1; }
+    20% { transform: translate(320px, 365px); }
+    38% { transform: translate(450px, 315px); }
+    58% { transform: translate(395px, 530px); }
+    78% { transform: translate(320px, 365px); }
+    100% { opacity: 0; transform: translate(320px, 200px); }
+  }
+</style>
+
+<script>
+  const SCENE_MS = 6000;
+
+  document.querySelectorAll<HTMLElement>("[data-demo]").forEach((root) => {
+    const steps = [...root.querySelectorAll<HTMLElement>("[data-step]")];
+    const toggle = root.querySelector<HTMLButtonElement>("[data-toggle]")!;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let scene = 1;
+    let timer = 0;
+
+    const show = (n: number) => {
+      scene = n;
+      root.dataset.scene = String(n);
+      steps.forEach((step, i) => {
+        step.toggleAttribute("data-active", i + 1 === n);
+        step.querySelector("button")!.toggleAttribute("aria-current", i + 1 === n);
+      });
+    };
+    const stop = () => {
+      window.clearTimeout(timer);
+      timer = 0;
+      toggle.textContent = toggle.dataset.replay!;
+    };
+    const queue = () => {
+      timer = window.setTimeout(() => {
+        if (scene < steps.length) show(scene + 1);
+        if (scene < steps.length) queue();
+        else stop();
+      }, SCENE_MS);
+    };
+    const play = () => {
+      // Vaciar la escena reinicia las animaciones si ya estaba en la primera
+      root.dataset.scene = "";
+      void root.offsetWidth;
+      show(1);
+      toggle.textContent = toggle.dataset.pause!;
+      queue();
+    };
+
+    steps.forEach((step, i) =>
+      step.querySelector("button")!.addEventListener("click", () => {
+        stop();
+        show(i + 1);
+      })
+    );
+    root.dataset.ready = "";
+    show(1);
+    if (calm) return;
+
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => (timer ? stop() : play()));
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        play();
+      },
+      { threshold: 0.5 }
+    );
+    observer.observe(root.querySelector("svg")!);
+  });
+</script>

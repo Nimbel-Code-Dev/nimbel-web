@@ -2,6 +2,10 @@
 
 Registro cronológico, la más reciente arriba. Formato: `### AAAA-MM-DD — título`, qué se decidió y por qué.
 
+### 2026-12-16 — Demo animada en /consultoria-ia/
+**Qué**: antes de «¿Para quién es?» se añade la sección «Míralo con un ejemplo»: un dibujo animado con cuatro escenas (la IA no conoce la empresa, lee solo lo que se elige, monta el segundo cerebro y responde con su fuente). Los textos están en el HTML. La empresa y los datos son inventados y la sección lo dice. Solo cuenta el piloto, no la incorporación del equipo. No cambian el title, la meta, el H1, la keyword ni el precio.
+**Por qué**: decisión de Rubén. Resume la presentación de ventas del segundo cerebro, porque la página explicaba el producto solo con texto. Se descartaron enseñar solo el antes y el después, que no cuenta cómo se llega, y enlazar la presentación entera, que es larga y saca a la gente de la página.
+
 ### 2026-12-15 — /consultoria-ia/formulario/ cuenta qué se lleva el cliente
 **Qué**: la columna izquierda de la solicitud deja de repetir los pasos de «Así funciona» y explica qué se lleva el cliente, el precio y que cada persona necesita un plan de pago de Claude. El paso a paso se cuenta en el correo que se manda tras la solicitud. `/consultoria-ia/preparacion/` mantiene los pasos. Sigue con `noindex`; no cambian el title, la meta ni el H1.
 **Por qué**: propuesta de Sol, aceptada por Rubén con ajustes. Los pasos ya están en `/consultoria-ia/`.

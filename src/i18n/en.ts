@@ -617,6 +617,60 @@ export const en = {
           "Not everyone on their own: the same information for everyone and clear rules, on Microsoft 365 or Google Workspace.",
       },
     ],
+    demo: {
+      headline: "See it with an example",
+      intro:
+        "The same question, before and after the AI knows your company. And what happens in between.",
+      note: "Luz Norte, a solar panel installer, is a made-up company. The documents, prices and conversations are examples.",
+      pause: "Pause",
+      replay: "Watch again",
+      steps: [
+        {
+          title: "Today your AI doesn't know your company",
+          description:
+            "The information exists, but it's scattered across documents, emails and people's heads.",
+          chat: [
+            { me: true, lines: ["What do we charge a client", "for 8 panels?"] },
+            { me: false, lines: ["I don't have that information."] },
+          ],
+        },
+        {
+          title: "It only reads what you choose",
+          description:
+            "You decide which documents it can use. Sensitive ones, like payroll, stay out.",
+          chat: [
+            { me: true, lines: ["Use these three documents.", "Not payroll."] },
+            { me: false, lines: ["I'll read only those three."] },
+          ],
+        },
+        {
+          title: "It builds your second brain",
+          description:
+            "It organises what matters by area, in your own folder. It creates nothing until you say yes.",
+          chat: [
+            { me: false, lines: ["I suggest four areas.", "Shall I set it up?"] },
+            { me: true, lines: ["Yes, go ahead."] },
+          ],
+        },
+        {
+          title: "The same question, now with an answer",
+          description:
+            "It searches the base, opens the original document and tells you where the figure comes from.",
+          chat: [
+            { me: true, lines: ["What do we charge a client", "for 8 panels?"] },
+            { me: false, lines: ["€6,400, installation included.", "Source: 2026 prices"] },
+          ],
+        },
+      ],
+      art: {
+        label:
+          "Animated diagram: a conversation with the AI, the company's second brain and the documents the information comes from.",
+        brain: "Second brain",
+        areas: ["Company", "Sales", "Brand", "Decisions"],
+        documents: ["Presentation", "Contract", "2026 prices"],
+        excluded: "Payroll",
+      },
+    },
     audience: {
       headline: "Who is it for?",
       intro:

@@ -3,6 +3,7 @@
 // bloques de la home: portada, Servicios, ¿Para quién es?, Cómo trabajamos y
 // Contacto, más las preguntas de «Sobre Nimbel Code». Texto en aiConsulting de es.ts.
 // Solo existe en español.
+import AiConsultingDemo from "@/components/AiConsultingDemo.astro";
 import Contact from "@/components/Contact.astro";
 import Footer from "@/components/Footer.astro";
 import Navbar from "@/components/Navbar.astro";
@@ -184,6 +185,8 @@ const arrowPath = "M7 17L17 7M17 7H7M17 7V17";
       }
     </div>
   </section>
+
+  <AiConsultingDemo locale={locale} />
 
   <!-- ¿Para quién es?: tarjetas con flecha y fila de autoridad, como en la home -->
   <section class="w-full bg-nimbel-bg py-16 sm:py-20 lg:py-24">
