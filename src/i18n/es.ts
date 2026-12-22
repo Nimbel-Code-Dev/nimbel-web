@@ -5,9 +5,13 @@ export const es = {
       "Desarrollamos software a medida para empresas: aplicaciones web, móvil e IA integrada. Tú te centras en tu negocio; nosotros en la tecnología.",
   },
   navbar: {
+    appDevelopment: "Desarrollo de apps",
+    projectRescue: "Rescate de proyectos",
+    pricing: "Precios",
+    cases: "Casos",
     about: "Sobre nosotros",
-    services: "Servicios",
-    cta: "AGENDA UNA CALL",
+    blog: "Blog",
+    cta: "RESERVA UNA LLAMADA",
   },
   hero: {
     eyebrow: "Sin subcontratas. Sin juniors de paso.",

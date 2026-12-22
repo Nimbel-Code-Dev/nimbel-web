@@ -1,5 +1,9 @@
 ---
 import { useTranslations, type Locale } from "@/i18n/utils";
+import { ctaHref, homeHref, navLinks as navLinkConfig } from "@/utils/navigation";
+import Button from "./ui/Button.astro";
+import HamburgerButton from "./ui/HamburgerButton.astro";
+import ThemeToggle from "./ui/ThemeToggle.astro";
 import MobileMenu from "./MobileMenu.astro";
 
 export type Props = {
@@ -11,20 +15,12 @@ export type Props = {
 const { currentPage, locale, alternateUrl: alternateUrlProp } = Astro.props;
 const t = useTranslations(locale);
 
-// Anclas de la home: con la ruta delante para que funcionen desde otras páginas
-const home = locale === "en" ? "/en/" : "/";
-
-const navLinks = [
-  { label: t("navbar", "about"), href: `${home}#team` },
-  { label: t("navbar", "services"), href: `${home}#services` },
-  // Desarrollo de apps y el blog solo existen en español por ahora
-  ...(locale === "es"
-    ? [
-        { label: "Desarrollo de apps", href: "/desarrollo-de-apps/" },
-        { label: "Blog", href: "/blog/" },
-      ]
-    : []),
-];
+const navLinks = navLinkConfig.map((link) => ({
+  label: t("navbar", link.id),
+  href: link.href[locale] ?? undefined,
+}));
+const home = homeHref[locale] ?? "/";
+const cta = ctaHref[locale] ?? home;
 
 const pathname = Astro.url.pathname;
 const alternateUrl =
@@ -34,62 +30,37 @@ const alternateUrl =
     : pathname.replace(/^\/en/, "") || "/");
 ---
 
-<nav class="flex items-center justify-between px-15 py-5 relative max-md:px-6">
-  <!-- Logo -->
-  <a href={locale === "en" ? "/en" : "/"} aria-label={locale === "en" ? "Nimbel Code — home" : "Nimbel Code — inicio"}>
-    <img src="/assets/Nimbel Logo.svg" alt="Nimbel Code" class="h-10 w-auto" width="40" height="40" />
+<nav class="page-container relative flex items-center justify-between gap-6 py-5 desktop:py-6">
+  <a href={home} class="shrink-0" aria-label={locale === "en" ? "Nimbel Code — home" : "Nimbel Code — inicio"}>
+    <img src="/assets/Nimbel Logo.svg" alt="Nimbel Code" class="h-10 w-auto" width="133" height="40" />
   </a>
 
-  <!-- Desktop: Links + CTA + Lang switcher -->
-  <div class="hidden lg:flex gap-4 items-center">
+  <ul class="hidden desktop:flex items-center gap-6 font-display text-base leading-6 font-medium text-primary whitespace-nowrap">
     {
       navLinks.map((link) => (
-        <a
-          href={link.href}
-          class="text-nimbel-muted text-base px-1 py-1 whitespace-nowrap"
-          aria-current={currentPage === link.href ? "page" : undefined}
-        >
-          {link.label}
-        </a>
+        <li>
+          <a
+            href={link.href}
+            class="transition-colors hover:text-accent"
+            aria-current={link.href && currentPage === link.href ? "page" : undefined}
+          >
+            {link.label}
+          </a>
+        </li>
       ))
     }
-    <a href={`${home}#contact`} class="btn-secondary">
-      {t("navbar", "cta")}
-    </a>
-    <!-- Language switcher -->
-    <div class="flex items-center gap-1 text-sm font-medium" aria-label={locale === "en" ? "Change language" : "Cambiar idioma"}>
-      {locale === "es" ? (
-        <span class="text-nimbel-text" aria-current="true">ES</span>
-      ) : (
-        <a href={alternateUrl} class="text-nimbel-muted hover:text-nimbel-text transition-colors">ES</a>
-      )}
-      <span class="text-nimbel-muted/40">/</span>
-      {locale === "en" ? (
-        <span class="text-nimbel-text" aria-current="true">EN</span>
-      ) : (
-        <a href={alternateUrl} class="text-nimbel-muted hover:text-nimbel-text transition-colors">EN</a>
-      )}
-    </div>
+  </ul>
+
+  <div class="hidden desktop:flex items-center gap-4">
+    <ThemeToggle />
+    <Button href={cta} variant="primary" size="lg">{t("navbar", "cta")}</Button>
   </div>
 
-  <!-- Mobile: Hamburger button -->
-  <button
-    id="menu-toggle"
-    class="lg:hidden flex flex-col gap-1.25 p-2 cursor-pointer"
-    aria-label={locale === "en" ? "Open menu" : "Abrir menú"}
-    aria-expanded="false"
-    aria-controls="mobile-menu"
-  >
-    <span
-      class="hamburger-line block w-6 h-0.5 bg-nimbel-muted transition-all duration-300"
-    ></span>
-    <span
-      class="hamburger-line block w-6 h-0.5 bg-nimbel-muted transition-all duration-300"
-    ></span>
-    <span
-      class="hamburger-line block w-6 h-0.5 bg-nimbel-muted transition-all duration-300"
-    ></span>
-  </button>
+  <HamburgerButton
+    label={locale === "en" ? "Open menu" : "Abrir menú"}
+    controls="mobile-menu"
+    class="desktop:hidden"
+  />
 </nav>
 
 <MobileMenu
@@ -97,4 +68,5 @@ const alternateUrl =
   locale={locale}
   currentPage={currentPage}
   alternateUrl={alternateUrl}
+  ctaHref={cta}
 />

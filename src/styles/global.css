@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @import "./colors.css";
+@import "./layout.css";
 
 @theme {
   --color-nimbel-bg: #0c1414;

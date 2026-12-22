@@ -5,9 +5,13 @@ export const en = {
       "We build custom software for businesses: web and mobile apps with integrated AI. You focus on your business; we take care of the technology. Barcelona.",
   },
   navbar: {
+    appDevelopment: "App development",
+    projectRescue: "Project rescue",
+    pricing: "Pricing",
+    cases: "Cases",
     about: "About us",
-    services: "Services",
-    cta: "SCHEDULE A CALL",
+    blog: "Blog",
+    cta: "BOOK A CALL",
   },
   hero: {
     eyebrow: "No subcontractors. No juniors passing through.",

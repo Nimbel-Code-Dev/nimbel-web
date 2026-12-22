@@ -1,0 +1,40 @@
+@theme {
+  --breakpoint-tablet: 48rem;
+  --breakpoint-desktop: 90rem;
+
+  --container-content: 82rem;
+
+  --spacing-grid-gutter: 1rem;
+  --spacing-grid-margin: 1.25rem;
+  --grid-columns: 4;
+}
+
+@layer base {
+  @variant tablet {
+    :root {
+      --spacing-grid-gutter: 2rem;
+      --spacing-grid-margin: 2rem;
+      --grid-columns: 8;
+    }
+  }
+
+  @variant desktop {
+    :root {
+      --spacing-grid-margin: 4rem;
+      --grid-columns: 12;
+    }
+  }
+}
+
+@utility page-container {
+  width: 100%;
+  max-width: calc(var(--container-content) + 2 * var(--spacing-grid-margin));
+  margin-inline: auto;
+  padding-inline: var(--spacing-grid-margin);
+}
+
+@utility page-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--spacing-grid-gutter);
+}
