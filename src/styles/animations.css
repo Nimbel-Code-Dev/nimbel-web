@@ -29,3 +29,34 @@
     }
   }
 }
+
+@keyframes autoplay-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@utility autoplay-progress {
+  transform: scaleX(0);
+  transform-origin: left;
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-active] > & {
+      animation: autoplay-progress 8s linear forwards paused;
+    }
+
+    [data-in-view] & {
+      animation-play-state: running;
+    }
+
+    @media (hover: hover) {
+      [data-in-view]:hover & {
+        animation-play-state: paused;
+      }
+    }
+
+    [data-in-view]:has(:focus-visible) & {
+      animation-play-state: paused;
+    }
+  }
+}
