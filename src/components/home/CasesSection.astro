@@ -1,1 +1,133 @@
-<section id="cases"></section>
+---
+import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
+import { useTranslations, type Locale } from "@/i18n/utils";
+import { getAsset } from "@/utils/images";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const items = t("testimonials", "items");
+
+const slide =
+  "invisible opacity-0 transition-[opacity,visibility] duration-300 motion-reduce:transition-none data-active:visible data-active:opacity-100";
+const focusRing =
+  "cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-accent)";
+const arrow = "inline-flex size-11 items-center justify-center rounded-full border transition-colors duration-200 [&_svg]:size-5";
+---
+
+<section id="cases" aria-labelledby="cases-title" class="overflow-x-clip bg-primary py-16 desktop:py-28">
+  <div class="page-container">
+    <div class="flex flex-col gap-6">
+      <p class="fade-in-left flex gap-2 font-display text-xs font-semibold uppercase">
+        <span class="text-accent">{t("cases", "eyebrowNumber")}</span>
+        <span class="text-secondary">{t("cases", "eyebrow")}</span>
+      </p>
+      <h2
+        id="cases-title"
+        class="fade-in-left font-mortend text-2xl leading-8 font-bold tracking-[0.01em] uppercase text-primary tablet:text-3xl tablet:leading-10 desktop:text-4xl desktop:leading-12"
+      >
+        <span class="block">{t("cases", "title")}</span>
+        <span class="block text-secondary">{t("cases", "titleHighlight")}</span>
+      </h2>
+    </div>
+
+    <div
+      role="group"
+      aria-roledescription="carousel"
+      aria-label={t("cases", "carouselLabel")}
+      data-cases-carousel
+      class="fade-in-up mt-12 grid overflow-hidden rounded-xl bg-elevated tablet:grid-cols-[8fr_17fr] desktop:mt-16"
+    >
+      <div class="relative aspect-square tablet:aspect-auto">
+        {
+          items.map(({ photo, photoAlt }, i) => (
+            <div data-case-photo data-active={i === 0 ? "" : undefined} class:list={["absolute inset-0", slide]}>
+              <Image
+                src={getAsset(photo)}
+                alt={photoAlt}
+                width={1000}
+                class="size-full object-cover grayscale"
+              />
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="flex flex-col px-6 pt-6 pb-6 tablet:px-8 desktop:min-h-115 desktop:pr-9 desktop:pl-14">
+        <svg viewBox="0 0 42 24" aria-hidden="true" class="h-6 w-auto self-start fill-(--text-color-accent)">
+          <path d="M9 0h12l-7 24H0zM30 0h12l-7 24H21z"></path>
+        </svg>
+
+        <div class="mt-8 grid flex-1 desktop:mt-14" aria-live="polite">
+          {
+            items.map(({ id, name, role, excerpt }, i) => (
+              <figure
+                id={`testimonial-card-${id}`}
+                data-case-slide
+                data-active={i === 0 ? "" : undefined}
+                class:list={["col-start-1 row-start-1 flex scroll-mt-32 flex-col justify-between gap-10", slide]}
+              >
+                <blockquote class="font-display text-xl leading-7 font-medium text-pretty text-primary desktop:text-3xl desktop:leading-10">
+                  {excerpt}
+                </blockquote>
+                <figcaption class="flex flex-col gap-1">
+                  <span class="font-display text-lg leading-6 font-semibold text-primary">{name}</span>
+                  <span class="text-sm text-secondary">{role}</span>
+                </figcaption>
+              </figure>
+            ))
+          }
+        </div>
+
+        {
+          items.length > 1 && (
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex flex-wrap items-center gap-3">
+                {items.map(({ name, photo }, i) => (
+                  <button
+                    type="button"
+                    data-case-thumb
+                    aria-label={t("cases", "selectLabel").replace("{name}", name)}
+                    aria-current={i === 0 ? "true" : "false"}
+                    class:list={[
+                      "size-9 overflow-hidden rounded-full border-2 border-transparent opacity-60 transition-opacity duration-200 hover:opacity-100 aria-[current=true]:border-accent aria-[current=true]:opacity-100",
+                      focusRing,
+                    ]}
+                  >
+                    <Image src={getAsset(photo)} alt="" width={160} class="size-full rounded-full object-cover grayscale" />
+                  </button>
+                ))}
+                <p class="font-display text-sm font-medium text-secondary">
+                  <span data-case-current>1</span> / {items.length}
+                </p>
+              </div>
+              <div class="flex gap-2">
+                <button
+                  type="button"
+                  data-case-previous
+                  aria-label={t("cases", "previousLabel")}
+                  class:list={[arrow, focusRing, "border-subtle text-primary hover:border-strong"]}
+                >
+                  <Icon name="material-symbols:arrow-left-alt" />
+                </button>
+                <button
+                  type="button"
+                  data-case-next
+                  aria-label={t("cases", "nextLabel")}
+                  class:list={[arrow, focusRing, "border-transparent bg-accent text-accent-foreground hover:bg-accent-hover"]}
+                >
+                  <Icon name="material-symbols:arrow-right-alt" />
+                </button>
+              </div>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initCasesCarousel } from "@/scripts/casesCarousel";
+  initCasesCarousel();
+</script>

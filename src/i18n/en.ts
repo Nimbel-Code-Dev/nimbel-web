@@ -134,6 +134,16 @@ export const en = {
       },
     ],
   },
+  cases: {
+    eyebrowNumber: "(06)",
+    eyebrow: "Real cases",
+    title: "What our clients",
+    titleHighlight: "achieve.",
+    carouselLabel: "Client testimonials",
+    selectLabel: "View {name}'s case",
+    previousLabel: "Previous case",
+    nextLabel: "Next case",
+  },
   services: {
     headline:
       "Custom software development, with AI where it adds value.",
@@ -327,6 +337,8 @@ export const en = {
         role: "Head of International Health Service, Hospital Clínic",
         quote:
           "Famba had gone years without working the way we needed. When Nimbel joined, within a few weeks we had a real tool. What I value most is that they never left us on our own: they explained every technical decision and helped the team adopt it. Today it's an asset we keep evolving.",
+        excerpt:
+          "Famba had gone years without working the way we needed. When Nimbel joined, within a few weeks we had a real tool.",
         photoAlt: "Photo of Jose Muñoz",
         photo: "people/Jose.jpg",
       },
@@ -336,6 +348,8 @@ export const en = {
         role: "Founder of NewsUp",
         quote:
           "We found someone who understood us. We know the communications industry, and Nimbel helped us turn those ideas into technology. On top of that, they leave you with something that's yours, not a black box.",
+        excerpt:
+          "We found someone who understood us. We know the communications industry, and Nimbel helped us turn those ideas into technology.",
         photoAlt: "Photo of Gerard Gil",
         photo: "people/Gerard.jpg",
       },
@@ -345,6 +359,8 @@ export const en = {
         role: "Founder of Analysta",
         quote:
           "What surprised us most was that they were always one step ahead. They didn't wait to be told what to do: they propose, anticipate problems and give us technical clarity when we need it most. Thanks to that we now have a product we control and can keep developing.",
+        excerpt:
+          "What surprised us most was that they were always one step ahead. They didn't wait to be told what to do: they propose, anticipate problems and give us technical clarity when we need it most.",
         photoAlt: "Photo of Pol Margaix",
         photo: "people/Pol.jpg",
       },

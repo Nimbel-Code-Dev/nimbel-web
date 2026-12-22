@@ -134,6 +134,16 @@ export const es = {
       },
     ],
   },
+  cases: {
+    eyebrowNumber: "(06)",
+    eyebrow: "Casos reales",
+    title: "Lo que consiguen",
+    titleHighlight: "nuestros clientes.",
+    carouselLabel: "Testimonios de clientes",
+    selectLabel: "Ver el caso de {name}",
+    previousLabel: "Caso anterior",
+    nextLabel: "Caso siguiente",
+  },
   services: {
     headline: "Desarrollo de software a medida, con IA donde aporta.",
     headlineHighlight1: "IA",
@@ -325,6 +335,8 @@ export const es = {
         role: "Jefe del Servicio de Salud Internacional, Hospital Clínic",
         quote:
           "Famba llevaba años sin funcionar como necesitábamos. Cuando entró Nimbel, en pocas semanas teníamos una herramienta real. Lo que más valoro es que en ningún momento nos dejaron solos: nos explicaron cada decisión técnica y nos ayudaron a que el equipo lo adoptara. Hoy es un activo que seguimos evolucionando.",
+        excerpt:
+          "Famba llevaba años sin funcionar como necesitábamos. Cuando entró Nimbel, en pocas semanas teníamos una herramienta real.",
         photoAlt: "Foto de Jose Muñoz",
         photo: "people/Jose.jpg",
       },
@@ -334,6 +346,8 @@ export const es = {
         role: "Fundador de NewsUp",
         quote:
           "Encontramos a alguien que nos entendía. Nosotros conocemos el sector de la comunicación, y Nimbel nos ayudó a convertir esas ideas en tecnología. Además, te dejan con algo tuyo, no con una caja negra.",
+        excerpt:
+          "Encontramos a alguien que nos entendía. Nosotros conocemos el sector de la comunicación, y Nimbel nos ayudó a convertir esas ideas en tecnología.",
         photoAlt: "Foto de Gerard Gil",
         photo: "people/Gerard.jpg",
       },
@@ -343,6 +357,8 @@ export const es = {
         role: "Fundador de Analysta",
         quote:
           "Lo que más nos sorprendió fue que siempre iban un paso por delante. No esperaban a que les dijeras qué hacer: proponen, anticipan problemas y nos dan claridad técnica cuando más la necesitamos. Gracias a eso hoy tenemos un producto que controlamos y podemos seguir desarrollando.",
+        excerpt:
+          "Lo que más nos sorprendió fue que siempre iban un paso por delante. No esperaban a que les dijeras qué hacer: proponen, anticipan problemas y nos dan claridad técnica cuando más la necesitamos.",
         photoAlt: "Foto de Pol Margaix",
         photo: "people/Pol.jpg",
       },
