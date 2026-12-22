@@ -2,6 +2,7 @@
 
 @import "./colors.css";
 @import "./layout.css";
+@import "./buttons.css";
 
 @theme {
   --color-nimbel-bg: #0c1414;
@@ -58,17 +59,10 @@
   font-display: swap;
 }
 
-/* Button styles shared across Button.astro and LinkButton.astro */
-.btn-primary {
+.btn-primary-legacy {
   @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg
          bg-nimbel-accent text-nimbel-bg font-medium
          transition-transform hover:scale-105 active:scale-95;
-}
-
-.btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded
-         border-2 border-nimbel-muted bg-nimbel-muted text-nimbel-bg font-semibold
-         transition-opacity hover:opacity-80 whitespace-nowrap;
 }
 
 @keyframes case-studies-progress {

@@ -24,34 +24,18 @@ const {
   ...rest
 } = Astro.props;
 
-const base =
-  "relative inline-flex items-center justify-center rounded font-display font-semibold uppercase whitespace-nowrap " +
-  "transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-accent) " +
-  "disabled:opacity-40 disabled:pointer-events-none aria-disabled:opacity-40 aria-disabled:pointer-events-none";
-
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-accent text-accent-foreground hover:bg-accent-hover",
-  secondary: "bg-accent-secondary text-accent-secondary-foreground hover:bg-accent-secondary-hover",
-  outline: "border-2 border-accent text-accent hover:bg-accent hover:text-accent-foreground",
-  text: "text-primary after:absolute after:h-0.5 after:bg-current after:opacity-0 hover:after:opacity-100",
+  primary: "btn-primary",
+  secondary: "btn-secondary",
+  outline: "btn-outline",
+  text: "btn-text",
 };
 
 const sizes: Record<ButtonSize, string> = {
-  lg: "gap-2 px-8 py-3 text-xl leading-8 [&_svg]:size-6",
-  md: "gap-2 px-6 py-3 text-base leading-6 [&_svg]:size-5",
-  sm: "gap-1 px-4 py-2 text-xs leading-5 [&_svg]:size-4",
+  lg: "btn-lg",
+  md: "btn-md",
+  sm: "btn-sm",
 };
-
-// Subrayado del hover de text: ancho del contenido, sin el padding.
-const underline: Record<ButtonSize, string> = {
-  lg: "after:inset-x-8 after:bottom-3",
-  md: "after:inset-x-6 after:bottom-3",
-  sm: "after:inset-x-4 after:bottom-2",
-};
-
-const classes = [base, variants[variant], sizes[size], variant === "text" && underline[size], className]
-  .filter(Boolean)
-  .join(" ");
 
 const hasIconStart = Astro.slots.has("icon-start");
 const hasIconEnd = Astro.slots.has("icon-end");
@@ -64,7 +48,7 @@ const tagAttrs =
 const attrs: Record<string, unknown> = { ...rest, ...tagAttrs };
 ---
 
-<Tag class={classes} {...attrs}>
+<Tag class:list={["btn", variants[variant], sizes[size], className]} {...attrs}>
   {hasIconStart && <span class="inline-flex shrink-0" aria-hidden="true"><slot name="icon-start" /></span>}
   <slot />
   {hasIconEnd && <span class="inline-flex shrink-0" aria-hidden="true"><slot name="icon-end" /></span>}

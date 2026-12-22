@@ -1,0 +1,51 @@
+@utility btn {
+  @apply relative inline-flex cursor-pointer items-center justify-center rounded
+         font-display font-semibold whitespace-nowrap uppercase
+         transition-colors duration-200
+         focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-accent)
+         disabled:pointer-events-none disabled:opacity-40
+         aria-disabled:pointer-events-none aria-disabled:opacity-40;
+}
+
+@utility btn-primary {
+  @apply bg-accent text-accent-foreground hover:bg-accent-hover;
+}
+
+@utility btn-secondary {
+  @apply bg-accent-secondary text-accent-secondary-foreground hover:bg-accent-secondary-hover;
+}
+
+@utility btn-outline {
+  @apply border-2 border-accent text-accent hover:bg-accent hover:text-accent-foreground;
+}
+
+@utility btn-text {
+  @apply text-primary after:absolute after:h-0.5 after:bg-current after:opacity-0 hover:after:opacity-100;
+}
+
+@utility btn-sm {
+  @apply gap-1 px-4 py-2 text-xs leading-5 [&_svg]:size-4;
+
+  &::after {
+    inset-inline: --spacing(4);
+    bottom: --spacing(2);
+  }
+}
+
+@utility btn-md {
+  @apply gap-2 px-6 py-3 text-base leading-6 [&_svg]:size-5;
+
+  &::after {
+    inset-inline: --spacing(6);
+    bottom: --spacing(3);
+  }
+}
+
+@utility btn-lg {
+  @apply gap-2 px-8 py-3 text-xl leading-8 [&_svg]:size-6;
+
+  &::after {
+    inset-inline: --spacing(8);
+    bottom: --spacing(3);
+  }
+}
