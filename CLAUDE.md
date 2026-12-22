@@ -9,6 +9,14 @@
 
 - Evita usar estilos de tailwind usando pixeles directamente, Ejemplo: `w-4` en lugar de `w-[16px]`, si no hay una clase de tailwind que se ajuste a lo que quieres, usa la que mas se acerque.
 
+### Componentes: buenas prácticas
+
+- Todo en inglés: props, valores de variantes (`primary`, `outline`, `sm`, `lg`…) y tokens.
+- Comentarios solo si aportan algo que el código no dice, y como mucho una línea corta. Nada de bloques de documentación.
+- Colores solo con los tokens de `src/styles/colors.css` (`bg-primary`, `text-accent-foreground`, `border-subtle`…), nunca hex.
+- Variantes y tamaños con objetos tipados (`Record<Variant, string>`) con las clases completas.
+- Iconos por slot (`icon-start`, `icon-end`) con `<Icon name="material-symbols:…" />`; el componente fija su tamaño.
+
 ## SEO
 
 - Las decisiones SEO viven en `docs/seo/` y son la fuente de verdad. Léela siempre del disco al empezar (tras un `git pull`), no asumas su contenido.

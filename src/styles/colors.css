@@ -1,21 +1,25 @@
 @theme {
-  /* Fondo */
-  --color-fondo-principal: light-dark(#f5f5f5, #0c1414);
-  --color-fondo-secundario: light-dark(#aac4c3, #277380);
-  --color-fondo-inverso: light-dark(#0c1414, #f5f5f5);
-  --color-fondo-acento: #fe4819;
+  /* Background */
+  --background-color-primary: light-dark(#f5f5f5, #0c1414);
+  --background-color-secondary: light-dark(#aac4c3, #277380);
+  --background-color-inverse: light-dark(#0c1414, #f5f5f5);
+  --background-color-accent: #fe4819;
+  --background-color-accent-hover: #ff6a43;
+  --background-color-accent-secondary: #277380;
+  --background-color-accent-secondary-hover: #1e5a64;
 
-  /* Texto */
-  --color-texto-principal: light-dark(#0c1414, #f5f5f5);
-  --color-texto-secundario: light-dark(#277380, #aac4c3);
-  --color-texto-acento: #fe4819;
-  --color-texto-inverso: light-dark(#f5f5f5, #0c1414);
-  --color-texto-sobre-acento: #0c1414;
+  /* Text */
+  --text-color-primary: light-dark(#0c1414, #f5f5f5);
+  --text-color-secondary: light-dark(#277380, #aac4c3);
+  --text-color-accent: #fe4819;
+  --text-color-inverse: light-dark(#f5f5f5, #0c1414);
+  --text-color-accent-foreground: #0c1414;
+  --text-color-accent-secondary-foreground: #f5f5f5;
 
-  /* Borde */
-  --color-borde-sutil: light-dark(#aac4c3, #277380);
-  --color-borde-fuerte: light-dark(#277380, #aac4c3);
-  --color-borde-acento: #fe4819;
+  /* Border */
+  --border-color-subtle: light-dark(#aac4c3, #277380);
+  --border-color-strong: light-dark(#277380, #aac4c3);
+  --border-color-accent: #fe4819;
 }
 
 :root {
