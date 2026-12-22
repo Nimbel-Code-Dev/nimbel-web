@@ -12,7 +12,8 @@ node_modules/
 !.env.example
 
 # Claude local config
-.claude/
+.claude/settings.local.json
+.claude/worktrees/
 
 # Editor local config
 .vscode/
