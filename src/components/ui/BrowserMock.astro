@@ -1,0 +1,160 @@
+---
+import { Icon } from "astro-icon/components";
+
+export type Props = {
+  title: string;
+  url: string;
+  class?: string;
+};
+
+const { title, url, class: className } = Astro.props;
+---
+
+<div class:list={["browser", className]}>
+  <div class="window">
+    <div class="tabs" aria-hidden="true">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="tab">
+        <span class="favicon">{title.charAt(0)}</span>
+        <span class="title">{title}</span>
+        <Icon name="material-symbols:close" />
+      </span>
+      <Icon name="material-symbols:add" />
+    </div>
+    <div class="toolbar" aria-hidden="true">
+      <Icon name="material-symbols:arrow-back" />
+      <Icon name="material-symbols:arrow-forward" class="disabled" />
+      <Icon name="material-symbols:refresh" />
+      <span class="address">
+        <span class="site"><Icon name="material-symbols:page-info" /></span>
+        {url}
+      </span>
+    </div>
+    <div class="page"><slot /></div>
+  </div>
+</div>
+
+<style>
+  .browser {
+    --ink: var(--text-color-accent-foreground);
+    --shine: var(--text-color-accent-secondary-foreground);
+    --bar: light-dark(color-mix(in oklab, var(--shine), var(--ink) 14%), color-mix(in oklab, var(--ink), var(--shine) 6%));
+    --surface: light-dark(var(--shine), color-mix(in oklab, var(--ink), var(--shine) 20%));
+    --field: light-dark(color-mix(in oklab, var(--shine), var(--ink) 7%), color-mix(in oklab, var(--ink), var(--shine) 10%));
+    container-type: inline-size;
+    width: 100%;
+  }
+
+  .window {
+    overflow: hidden;
+    border-radius: 2.4cqw;
+    background: var(--bar);
+    color: var(--text-color-primary);
+    font-size: 1.8cqw;
+    line-height: 1;
+  }
+
+  .window :global(svg) {
+    width: 2.4cqw;
+    height: 2.4cqw;
+    flex-shrink: 0;
+  }
+
+  .tabs,
+  .toolbar,
+  .tab,
+  .address,
+  .dots {
+    display: flex;
+    align-items: center;
+  }
+
+  .tabs {
+    height: 6cqw;
+    padding-left: 3cqw;
+    gap: 2cqw;
+  }
+
+  .dots {
+    gap: 1.2cqw;
+    margin-right: 1cqw;
+  }
+
+  .dots i {
+    width: 1.8cqw;
+    height: 1.8cqw;
+    border-radius: 9999px;
+    background: #ff5f57;
+  }
+
+  .dots i:nth-child(2) {
+    background: #febc2e;
+  }
+
+  .dots i:nth-child(3) {
+    background: #28c840;
+  }
+
+  .tab {
+    width: 34cqw;
+    height: 5cqw;
+    align-self: flex-end;
+    gap: 1.2cqw;
+    padding-inline: 1.4cqw;
+    border-radius: 1.4cqw 1.4cqw 0 0;
+    background: var(--surface);
+  }
+
+  .favicon {
+    display: grid;
+    place-items: center;
+    width: 2.2cqw;
+    height: 2.2cqw;
+    border-radius: 0.4cqw;
+    background: var(--background-color-accent);
+    color: var(--shine);
+    font-size: 1.5cqw;
+    font-weight: 700;
+  }
+
+  .title {
+    flex: 1;
+    overflow: hidden;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .toolbar {
+    height: 6.7cqw;
+    gap: 2.9cqw;
+    padding-inline: 1.9cqw 3.6cqw;
+    background: var(--surface);
+  }
+
+  .toolbar .disabled {
+    opacity: 0.5;
+  }
+
+  .address {
+    flex: 1;
+    height: 4.8cqw;
+    gap: 1.2cqw;
+    padding-inline: 0.8cqw;
+    border-radius: 9999px;
+    background: var(--field);
+  }
+
+  .site {
+    display: grid;
+    place-items: center;
+    width: 3.4cqw;
+    height: 3.4cqw;
+    border-radius: 9999px;
+    background: var(--surface);
+  }
+
+  .page {
+    background: var(--shine);
+  }
+</style>

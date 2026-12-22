@@ -95,6 +95,27 @@ export const es = {
     closing: "No necesitas aprender a programar ni contratar un CTO.",
     closingHighlight: "Necesitas a alguien que se haga cargo.",
   },
+  trust: {
+    eyebrowNumber: "(04)",
+    eyebrow: "Por qué confiar",
+    title: "Ya lo hemos hecho",
+    titleHighlight: "para negocios como el tuyo.",
+    subtitle:
+      "Sabemos lo que es tener el negocio claro y la tecnología en el aire: casi todos nuestros clientes llegaron así.",
+    famba: {
+      category: "Salud · con el Hospital Clínic de Barcelona",
+      title: "FAMBA, la plataforma de salud del viajero que usan 8.000 personas",
+      href: "https://web.fambaproject.com/",
+      imageAlt: "Dos pantallas de la app FAMBA: la ficha sanitaria de Brasil y el inicio",
+    },
+    newsup: {
+      category: "Comunicación · RRPP",
+      title: "NewsUp, la plataforma de comunicación y prensa para marcas y agencias",
+      href: "https://www.newsup.ai/es/",
+      tabTitle: "NewsUp · Noticias del motor",
+      imageAlt: "Portada de un sitio de noticias del motor creado con NewsUp",
+    },
+  },
   services: {
     headline: "Desarrollo de software a medida, con IA donde aporta.",
     headlineHighlight1: "IA",

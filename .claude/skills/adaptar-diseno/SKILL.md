@@ -34,7 +34,7 @@ Pregunta también si falta un asset que el usuario dice haber dejado, o si un te
 - **Medidas**: calcula la escala de la captura comparándola con el contenedor real (`--container-content`) y usa la clase de Tailwind más cercana.
 - **Coherencia entre secciones**: si el diseño choca con una sección ya hecha (por ejemplo, el tamaño del H2), sigue la existente y avisa al final.
 - **Textos**: literales del diseño, en `src/i18n/es.ts` y `en.ts` con las mismas claves. La traducción al inglés la haces tú: dilo.
-- **Assets**: renómbralos en inglés según su uso y muévelos a la carpeta de su página (`Pantalla.png` → `src/assets/home/benefits-app-screen.png`).
+- **Assets**: renómbralos en inglés según lo que muestran, no según la sección que los usa, y muévelos a la carpeta de su página (`Pantalla.png` → `src/assets/home/famba-home-screen.png`).
 
 ## 4. Comprobar en el navegador
 
