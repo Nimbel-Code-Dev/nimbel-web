@@ -424,19 +424,31 @@ export const es = {
     },
   },
   footer: {
-    description: "Construimos tu software.",
+    headline: "Lanza tu propia app sin montar un equipo técnico",
+    cta: "RESERVA UNA LLAMADA",
     nav: {
       title: "Navegación",
       about: "Sobre nosotros",
       services: "Servicios",
-      contact: "Contacto",
-      aboutNimbel: "Sobre Nimbel Code",
+      sectors: "Sectores",
+      resources: "Recursos gratuitos",
+    },
+    contact: {
+      title: "Contacto",
+      book: "Reserva una llamada",
+      write: "Escríbenos",
     },
     social: {
       title: "Síguenos",
     },
-    copyright:
-      "© {year} NIMBEL CODE LIMITED · Registrada en Irlanda · CRO 788569 · Domicilio social: Unit 2, 2 Bridge Street, Athlone, Co. Westmeath, N37 F1W4, Ireland. Todos los derechos reservados.",
+    legal: {
+      notice: "Aviso legal",
+      privacy: "Privacidad",
+      cookies: "Cookies",
+    },
+    copyright: "© {year} Nimbel Code",
+    company:
+      "NIMBEL CODE LIMITED · Registrada en Irlanda · CRO 788569 · Domicilio social: Unit 2, 2 Bridge Street, Athlone, Co. Westmeath, N37 F1W4, Ireland",
   },
   about: {
     title: "Sobre Nimbel Code",

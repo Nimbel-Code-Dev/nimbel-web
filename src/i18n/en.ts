@@ -426,19 +426,31 @@ export const en = {
     },
   },
   footer: {
-    description: "We build your software.",
+    headline: "Launch your own app without building a tech team",
+    cta: "BOOK A CALL",
     nav: {
       title: "Navigation",
       about: "About us",
       services: "Services",
-      contact: "Contact",
-      aboutNimbel: "About Nimbel Code",
+      sectors: "Industries",
+      resources: "Free resources",
+    },
+    contact: {
+      title: "Contact",
+      book: "Book a call",
+      write: "Write to us",
     },
     social: {
       title: "Follow us",
     },
-    copyright:
-      "© {year} NIMBEL CODE LIMITED · Registered in Ireland · CRO 788569 · Registered office: Unit 2, 2 Bridge Street, Athlone, Co. Westmeath, N37 F1W4, Ireland. All rights reserved.",
+    legal: {
+      notice: "Legal notice",
+      privacy: "Privacy",
+      cookies: "Cookies",
+    },
+    copyright: "© {year} Nimbel Code",
+    company:
+      "NIMBEL CODE LIMITED · Registered in Ireland · CRO 788569 · Registered office: Unit 2, 2 Bridge Street, Athlone, Co. Westmeath, N37 F1W4, Ireland",
   },
   about: {
     title: "About Nimbel Code",

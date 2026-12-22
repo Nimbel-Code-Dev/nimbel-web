@@ -39,6 +39,20 @@
 
 @font-face {
   font-family: "Clash Display";
+  src: url("/fonts/clash-display-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/clash-display-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Clash Display";
   src: url("/fonts/clash-display-semibold.woff2") format("woff2");
   font-weight: 600;
   font-display: swap;

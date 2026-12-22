@@ -1,189 +1,111 @@
 ---
-import SocialIcon from "@/components/ui/SocialIcon.astro";
+import { Icon } from "astro-icon/components";
+import Button from "@/components/ui/Button.astro";
+import Logo from "@/components/ui/Logo.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
+import { ctaHref, homeHref } from "@/utils/navigation";
 import { socialNetworks } from "@/utils/socialNetworks";
 
 const locale = (Astro.currentLocale ?? "es") as Locale;
 const t = useTranslations(locale);
+const nav = t("footer", "nav");
+const contact = t("footer", "contact");
+const legal = t("footer", "legal");
+const copyright = t("footer", "copyright").replace("{year}", String(new Date().getFullYear()));
 
-const description = t("footer", "description") as string;
-const nav = t("footer", "nav") as {
-  title: string;
-  about: string;
-  services: string;
-  contact: string;
-  aboutNimbel: string;
-};
-const social = t("footer", "social") as { title: string };
-const copyright = (t("footer", "copyright") as string).replace(
-  "{year}",
-  String(new Date().getFullYear()),
-);
+const isEn = locale === "en";
+const home = homeHref[locale] ?? "/";
+const cta = ctaHref[locale] ?? home;
+const privacy = isEn ? "/en/privacidad" : "/privacidad";
+const social = ["linkedin", "instagram", "tiktok"].map((id) => socialNetworks.find((network) => network.id === id)!);
 
-const privacyLink = locale === "en" ? "/en/privacidad" : "/privacidad";
-const aboutNimbelLink = locale === "en" ? "/en/about-nimbel-code" : "/sobre-nimbel-code";
-// Anclas de la home: con la ruta delante para que funcionen desde otras páginas
-const home = locale === "en" ? "/en/" : "/";
-const privacyLabel = locale === "en" ? "Privacy policy" : "Política de privacidad";
-const fambaCaseLink = locale === "en" ? "/en/cases/famba/" : "/casos/famba/";
-const fambaCaseLabel = locale === "en" ? "FAMBA case" : "Caso FAMBA";
+const columns = [
+  {
+    title: nav.title,
+    links: [
+      { label: nav.about, href: isEn ? "/en/about-nimbel-code/" : "/sobre-nimbel-code/" },
+      { label: nav.services, href: isEn ? undefined : "/desarrollo-de-apps/" },
+      { label: nav.sectors, href: undefined },
+      { label: nav.resources, href: undefined },
+    ],
+  },
+  {
+    title: contact.title,
+    links: [
+      { label: contact.book, href: cta },
+      { label: contact.write, href: "mailto:ruben@nimbel.net" },
+    ],
+  },
+  {
+    title: t("footer", "social").title,
+    links: [
+      ...social,
+      // TechBehemoths checks this link to keep the profile verified: it must stay follow
+      { label: "TechBehemoths", href: "https://techbehemoths.com/company/nimbel-code" },
+    ],
+  },
+];
 ---
 
-<footer class="w-full bg-nimbel-bg">
-  <!-- Main section -->
-  <div class="mx-auto w-full max-w-7xl px-6 sm:px-12 lg:px-16 py-12 lg:py-16">
-    <div
-      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-16"
-    >
-      <!-- Col 1: Logo + description -->
-      <div>
-        <img
-          src="/assets/Nimbel Logo.svg"
-          alt="Nimbel Code"
-          class="h-8 w-auto mb-4"
-        />
-        <p class="text-nimbel-muted text-sm leading-relaxed max-w-xs">
-          {description}
+<footer class="bg-elevated pt-16 pb-10 desktop:pt-20">
+  <div class="page-container">
+    <div class="flex flex-col gap-12 pb-12 desktop:flex-row desktop:justify-between desktop:pb-16">
+      <div class="flex max-w-2xl flex-col items-start gap-6">
+        <a href={home} aria-label={isEn ? "Nimbel Code — home" : "Nimbel Code — inicio"}>
+          <Logo class="h-10 w-auto text-secondary dark:text-primary" />
+        </a>
+        <p class="font-display text-2xl leading-8 font-semibold uppercase text-primary tablet:text-3xl tablet:leading-10">
+          {t("footer", "headline")}
         </p>
+        <Button href={cta} size="md">
+          {t("footer", "cta")}
+          <Icon slot="icon-end" name="material-symbols:arrow-outward" />
+        </Button>
       </div>
 
-      <!-- Col 2: Navigation -->
-      <div>
-        <p
-          class="font-mortend uppercase text-xs tracking-widest text-nimbel-muted mb-4"
-        >
-          {nav.title}
-        </p>
-        <ul class="flex flex-col gap-3">
-          <li>
-            <a
-              href={`${home}#team`}
-              class="text-nimbel-text text-sm hover:text-nimbel-accent transition-colors"
-            >
-              {nav.about}
-            </a>
-          </li>
-          <li>
-            <a
-              href={`${home}#services`}
-              class="text-nimbel-text text-sm hover:text-nimbel-accent transition-colors"
-            >
-              {nav.services}
-            </a>
-          </li>
-          <li>
-            <a
-              href={`${home}#contact`}
-              class="text-nimbel-text text-sm hover:text-nimbel-accent transition-colors"
-            >
-              {nav.contact}
-            </a>
-          </li>
-          <li>
-            <a
-              href={privacyLink}
-              class="text-nimbel-text text-sm hover:text-nimbel-accent transition-colors"
-            >
-              {privacyLabel}
-            </a>
-          </li>
-          <li>
-            <a
-              href={aboutNimbelLink}
-              class="text-nimbel-text text-sm hover:text-nimbel-accent transition-colors"
-            >
-              {nav.aboutNimbel}
-            </a>
-          </li>
-          {
-            // Desarrollo de apps solo existe en español por ahora
-            locale === "es" && (
-              <li>
-                <a
-                  href="/desarrollo-de-apps/"
-                  class="text-nimbel-text text-sm hover:text-nimbel-accent transition-colors"
-                >
-                  Desarrollo de apps
-                </a>
-              </li>
-            )
-          }
-          {
-            // El blog solo existe en español por ahora
-            locale === "es" && (
-              <li>
-                <a
-                  href="/blog/"
-                  class="text-nimbel-text text-sm hover:text-nimbel-accent transition-colors"
-                >
-                  Blog
-                </a>
-              </li>
-            )
-          }
-          {
-            fambaCaseLink && (
-              <li>
-                <a
-                  href={fambaCaseLink}
-                  class="text-nimbel-text text-sm hover:text-nimbel-accent transition-colors"
-                >
-                  {fambaCaseLabel}
-                </a>
-              </li>
-            )
-          }
-        </ul>
-      </div>
-
-      <!-- Col 3: Social -->
-      <div>
-        <p
-          class="font-mortend uppercase text-xs tracking-widest text-nimbel-muted mb-4"
-        >
-          {social.title}
-        </p>
-        <ul class="flex flex-col gap-3">
-          {
-            socialNetworks.map((network) => (
-              <li>
-                <a
-                  href={network.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="group inline-flex items-center gap-2 text-nimbel-text text-sm hover:text-nimbel-accent transition-colors"
-                >
-                  <SocialIcon
-                    name={network.id}
-                    class="w-4 h-4 text-nimbel-muted group-hover:text-nimbel-accent transition-colors shrink-0"
-                  />
-                  {network.label}
-                </a>
-              </li>
-            ))
-          }
-          <li>
-            <!-- Enlace de verificación de TechBehemoths: tiene que ser follow (sin nofollow) -->
-            <a
-              href="https://techbehemoths.com/company/nimbel-code"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-nimbel-text text-sm hover:text-nimbel-accent transition-colors"
-            >
-              TechBehemoths
-            </a>
-          </li>
-        </ul>
+      <div class="grid grid-cols-2 gap-x-4 gap-y-10 tablet:grid-cols-3 desktop:flex desktop:gap-20">
+        {
+          columns.map((column) => (
+            <div class="flex flex-col gap-5">
+              <p class="font-mortend text-sm leading-6 font-bold uppercase text-primary">
+                {column.title}
+              </p>
+              <ul class="flex flex-col gap-3 font-display text-base leading-6 font-normal text-secondary">
+                {column.links.filter((link) => link.href).map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      target={link.href?.startsWith("https") ? "_blank" : undefined}
+                      rel={link.href?.startsWith("https") ? "noopener noreferrer" : undefined}
+                      class="transition-colors hover:text-accent"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
       </div>
     </div>
-  </div>
 
-  <!-- Separator -->
-  <div class="border-t border-white/10">
-    <div class="mx-auto w-full max-w-7xl px-6 sm:px-12 lg:px-16 py-6">
-      <p class="text-center text-sm text-nimbel-muted">
-        {copyright}
-      </p>
+    <div class="flex flex-col gap-6 border-t border-subtle pt-10 font-display text-xs leading-5 font-semibold text-secondary tablet:flex-row tablet:items-start tablet:justify-between">
+      <div class="flex max-w-xl flex-col gap-2">
+        <p>{copyright}</p>
+        <p class="font-normal">{t("footer", "company")}</p>
+      </div>
+      <ul class="flex shrink-0 flex-wrap gap-6">
+        {
+          [legal.notice, legal.privacy, legal.cookies].map((label) => (
+            <li>
+              <a href={privacy} class="transition-colors hover:text-accent">
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </div>
 </footer>

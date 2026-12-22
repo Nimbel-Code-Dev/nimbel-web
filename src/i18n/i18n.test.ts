@@ -142,12 +142,14 @@ describe('useTranslations hook — integration', () => {
 
   it('works with footer section — es', () => {
     const t = useTranslations('es');
-    expect(t('footer', 'copyright')).toBe('© {year} NIMBEL CODE LIMITED · Registrada en Irlanda · CRO 788569 · Domicilio social: Unit 2, 2 Bridge Street, Athlone, Co. Westmeath, N37 F1W4, Ireland. Todos los derechos reservados.');
+    expect(t('footer', 'copyright')).toBe('© {year} Nimbel Code');
+    expect(t('footer', 'company')).toBe('NIMBEL CODE LIMITED · Registrada en Irlanda · CRO 788569 · Domicilio social: Unit 2, 2 Bridge Street, Athlone, Co. Westmeath, N37 F1W4, Ireland');
   });
 
   it('works with footer section — en', () => {
     const t = useTranslations('en');
-    expect(t('footer', 'copyright')).toBe('© {year} NIMBEL CODE LIMITED · Registered in Ireland · CRO 788569 · Registered office: Unit 2, 2 Bridge Street, Athlone, Co. Westmeath, N37 F1W4, Ireland. All rights reserved.');
+    expect(t('footer', 'copyright')).toBe('© {year} Nimbel Code');
+    expect(t('footer', 'company')).toBe('NIMBEL CODE LIMITED · Registered in Ireland · CRO 788569 · Registered office: Unit 2, 2 Bridge Street, Athlone, Co. Westmeath, N37 F1W4, Ireland');
   });
 
   it('works with testimonials section — es', () => {
