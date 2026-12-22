@@ -116,6 +116,24 @@ export const en = {
       imageAlt: "Front page of a motorsport news site built with NewsUp",
     },
   },
+  steps: {
+    title: "How you start:",
+    titleHighlight: "Three steps.",
+    items: [
+      {
+        title: "Tell us about your business",
+        description: "A call to understand what you need, not which technology to use.",
+      },
+      {
+        title: "Get your first phase",
+        description: "What it includes and what it costs, fixed before we start.",
+      },
+      {
+        title: "Your app, up and running",
+        description: "We build it with you and stay by your side after launch.",
+      },
+    ],
+  },
   services: {
     headline:
       "Custom software development, with AI where it adds value.",

@@ -116,6 +116,24 @@ export const es = {
       imageAlt: "Portada de un sitio de noticias del motor creado con NewsUp",
     },
   },
+  steps: {
+    title: "Así empiezas:",
+    titleHighlight: "Tres pasos.",
+    items: [
+      {
+        title: "Cuéntanos tu negocio",
+        description: "Una llamada para entender qué necesitas, no qué tecnología usar.",
+      },
+      {
+        title: "Recibe tu primera fase",
+        description: "Qué incluye y cuánto cuesta, cerrado antes de empezar.",
+      },
+      {
+        title: "Tu app, funcionando",
+        description: "La construimos contigo y seguimos a tu lado después del lanzamiento.",
+      },
+    ],
+  },
   services: {
     headline: "Desarrollo de software a medida, con IA donde aporta.",
     headlineHighlight1: "IA",
