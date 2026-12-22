@@ -3,6 +3,7 @@
 @import "./colors.css";
 @import "./layout.css";
 @import "./buttons.css";
+@import "./animations.css";
 
 @theme {
   --color-nimbel-bg: #0c1414;

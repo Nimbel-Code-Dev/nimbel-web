@@ -1,0 +1,31 @@
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: var(--fade-in-from);
+  }
+}
+
+@utility fade-in-left {
+  --fade-in-from: translateX(--spacing(-16));
+}
+
+@utility fade-in-right {
+  --fade-in-from: translateX(--spacing(16));
+}
+
+@utility fade-in-up {
+  --fade-in-from: translateY(--spacing(16));
+}
+
+/* Sin JS, al imprimir o con movimiento reducido, el contenido se ve sin animar */
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .fade-in-left,
+  .fade-in-right,
+  .fade-in-up {
+    animation: fade-in 700ms ease-out backwards paused;
+
+    &.is-in-view {
+      animation-play-state: running;
+    }
+  }
+}
