@@ -22,7 +22,7 @@ const files = [
   { name: "README.md", icon: "material-symbols:notes" },
 ];
 
-const card = "flex flex-col overflow-hidden rounded-xl border border-subtle bg-primary";
+const card = "fade-in-up flex flex-col overflow-hidden rounded-xl border border-subtle bg-primary";
 const number = "font-display text-sm font-semibold text-accent";
 const cardTitle = "font-display text-xl leading-8 font-semibold text-primary";
 ---
@@ -34,13 +34,13 @@ const cardTitle = "font-display text-xl leading-8 font-semibold text-primary";
 >
   <div class="page-container">
     <div class="flex flex-col gap-6">
-      <p class="flex gap-2 font-display text-xs font-semibold uppercase">
+      <p class="fade-in-left flex gap-2 font-display text-xs font-semibold uppercase">
         <span class="text-accent">{t("benefits", "eyebrowNumber")}</span>
         <span class="text-secondary">{t("benefits", "eyebrow")}</span>
       </p>
       <h2
         id="benefits-title"
-        class="font-mortend text-2xl leading-8 font-bold tracking-[0.01em] uppercase text-primary tablet:text-3xl tablet:leading-10 desktop:text-4xl desktop:leading-12"
+        class="fade-in-left font-mortend text-2xl leading-8 font-bold tracking-[0.01em] uppercase text-primary tablet:text-3xl tablet:leading-10 desktop:text-4xl desktop:leading-12"
       >
         <span class="block">{t("benefits", "title")}</span>
         <span class="block text-secondary">{t("benefits", "titleHighlight")}</span>
@@ -180,7 +180,7 @@ const cardTitle = "font-display text-xl leading-8 font-semibold text-primary";
     </ol>
 
     <p
-      class="mt-12 max-w-5xl font-mortend text-lg leading-7 font-bold tracking-[0.01em] uppercase text-primary tablet:text-2xl tablet:leading-10 desktop:mt-16 desktop:text-3xl desktop:leading-10"
+      class="fade-in-left mt-12 max-w-5xl font-mortend text-lg leading-7 font-bold tracking-[0.01em] uppercase text-primary tablet:text-2xl tablet:leading-10 desktop:mt-16 desktop:text-3xl desktop:leading-10"
     >
       <span class="block">{t("benefits", "closing")}</span>
       <span class="block text-accent">{t("benefits", "closingHighlight")}</span>
