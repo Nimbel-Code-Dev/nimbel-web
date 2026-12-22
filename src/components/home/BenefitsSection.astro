@@ -1,1 +1,189 @@
-<section id="benefits"></section>
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import appScreen from "@/assets/home/benefits-app-screen.png";
+import PhoneMock from "@/components/ui/PhoneMock.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const ownership = t("benefits", "ownership");
+const phases = t("benefits", "phases");
+const clarity = t("benefits", "clarity");
+const growth = t("benefits", "growth");
+const handover = t("benefits", "handover");
+
+const pillOffsets = ["mr-2 tablet:mr-4", "mr-5 tablet:mr-22", "mr-3 tablet:mr-8"];
+
+const files = [
+  { name: "app/", icon: "material-symbols:arrow-right" },
+  { name: "backend/", icon: "material-symbols:arrow-right" },
+  { name: "docs/", icon: "material-symbols:arrow-right", note: handover.docsNote },
+  { name: "README.md", icon: "material-symbols:notes" },
+];
+
+const card = "flex flex-col overflow-hidden rounded-xl border border-subtle bg-primary";
+const number = "font-display text-sm font-semibold text-accent";
+const cardTitle = "font-display text-xl leading-8 font-semibold text-primary";
+---
+
+<section
+  id="benefits"
+  aria-labelledby="benefits-title"
+  class="border-b border-subtle bg-elevated py-16 desktop:py-28"
+>
+  <div class="page-container">
+    <div class="flex flex-col gap-6">
+      <p class="flex gap-2 font-display text-xs font-semibold uppercase">
+        <span class="text-accent">{t("benefits", "eyebrowNumber")}</span>
+        <span class="text-secondary">{t("benefits", "eyebrow")}</span>
+      </p>
+      <h2
+        id="benefits-title"
+        class="font-mortend text-2xl leading-8 font-bold tracking-[0.01em] uppercase text-primary tablet:text-3xl tablet:leading-10 desktop:text-4xl desktop:leading-12"
+      >
+        <span class="block">{t("benefits", "title")}</span>
+        <span class="block text-secondary">{t("benefits", "titleHighlight")}</span>
+      </h2>
+    </div>
+
+    <ol class="mt-12 grid gap-4 tablet:grid-cols-2 desktop:mt-18 desktop:grid-cols-12">
+      <li class:list={[card, "tablet:col-span-2 desktop:col-span-7"]}>
+        <div class="flex flex-col gap-3 px-6 pt-6 tablet:px-8 tablet:pt-8">
+          <span class={number}>01</span>
+          <h3 class:list={[cardTitle, "max-w-108"]}>{ownership.title}</h3>
+        </div>
+        <div class="mt-auto flex justify-end pt-8 tablet:pt-0">
+          <ul class="flex flex-col items-end gap-4 pt-12 tablet:gap-9.5 tablet:pt-22">
+            {
+              ownership.pills.map((pill, i) => (
+                <li
+                  class:list={[
+                    "inline-flex h-9 items-center rounded-full border border-subtle bg-elevated px-3 text-xs font-medium whitespace-nowrap text-primary shadow-lg tablet:h-11 tablet:px-4.5 tablet:text-sm dark:bg-primary dark:shadow-none",
+                    pillOffsets[i],
+                  ]}
+                >
+                  {pill}
+                </li>
+              ))
+            }
+          </ul>
+          <div class="h-56 w-44 shrink-0 overflow-hidden tablet:h-102 tablet:w-80">
+            <PhoneMock>
+              <Image src={appScreen} alt={ownership.screenAlt} class="block h-auto w-full" />
+            </PhoneMock>
+          </div>
+        </div>
+      </li>
+
+      <li class:list={[card, "p-6 tablet:p-8 desktop:col-span-5"]}>
+        <div class="flex flex-col gap-3">
+          <span class={number}>02</span>
+          <h3 class={cardTitle}>{phases.title}</h3>
+        </div>
+        <ol class="mt-auto flex flex-col gap-3 pt-10">
+          {
+            phases.items.map((phase, i) => (
+              <li class="flex items-center justify-between gap-3 rounded-lg bg-elevated px-4 py-2.5">
+                <div class="flex flex-col font-display font-semibold">
+                  <span class="text-xs text-secondary">{phases.label.replace("{n}", String(i + 1))}</span>
+                  <span class="text-base text-primary">{phase}</span>
+                </div>
+                <span class="inline-flex h-8 shrink-0 items-center gap-1 rounded-full border border-subtle bg-primary px-2.5 text-xs font-medium text-primary">
+                  <Icon name="material-symbols:check" class="size-4 text-accent" aria-hidden="true" />
+                  {phases.badge}
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+      </li>
+
+      <li class:list={[card, "p-6 tablet:p-8 desktop:col-span-4 desktop:min-h-118"]}>
+        <div class="flex flex-col gap-3">
+          <span class={number}>03</span>
+          <h3 class={cardTitle}>{clarity.title}</h3>
+        </div>
+        <div class="mt-auto flex flex-col gap-4 pt-10 desktop:pb-8">
+          <div class="mr-6 flex flex-col gap-3 rounded-xl rounded-bl-sm bg-elevated p-4">
+            <p class="flex items-center gap-2 font-display text-sm font-semibold text-primary">
+              <span
+                aria-hidden="true"
+                class="inline-flex size-7 items-center justify-center rounded-full bg-accent text-xs text-accent-foreground"
+                >N</span
+              >
+              Nimbel Code
+            </p>
+            <p class="text-base leading-6 text-primary">{clarity.message}</p>
+          </div>
+          <p class="self-end rounded-xl rounded-br-sm bg-accent px-4 py-2.5 text-sm font-medium text-accent-foreground">
+            {clarity.reply}
+          </p>
+        </div>
+      </li>
+
+      <li class:list={[card, "p-6 tablet:p-8 desktop:col-span-4 desktop:min-h-118"]}>
+        <div class="flex flex-col gap-3">
+          <span class={number}>04</span>
+          <h3 class={cardTitle}>{growth.title}</h3>
+        </div>
+        <ol class="mt-auto pt-10">
+          {
+            growth.releases.map(({ version, name }, i) => {
+              const isLast = i === growth.releases.length - 1;
+              return (
+                <li class:list={["relative flex flex-col pl-8 font-display font-semibold", !isLast && "pb-5"]}>
+                  {!isLast && (
+                    <span aria-hidden="true" class="absolute top-5 -bottom-1 left-2 border-l border-strong" />
+                  )}
+                  <span
+                    aria-hidden="true"
+                    class:list={[
+                      "absolute top-1 left-0 size-4 rounded-full border",
+                      isLast ? "border-accent bg-accent" : "border-strong",
+                    ]}
+                  />
+                  <span class="text-sm text-secondary">{version}</span>
+                  <span class="text-base text-primary">{name}</span>
+                </li>
+              );
+            })
+          }
+        </ol>
+      </li>
+
+      <li class:list={[card, "p-6 tablet:p-8 desktop:col-span-4 desktop:min-h-118"]}>
+        <div class="flex flex-col gap-3">
+          <span class={number}>05</span>
+          <h3 class={cardTitle}>{handover.title}</h3>
+        </div>
+        <div class="mt-auto pt-10">
+          <div class="rounded-xl bg-elevated pb-3 text-sm text-primary">
+            <div class="flex flex-col items-start gap-2 px-4 py-3">
+              <p class="font-semibold">{handover.repo}</p>
+              <p class="rounded-full border border-subtle px-2.5 py-1 text-xs text-secondary">{handover.owner}</p>
+            </div>
+            <ul>
+              {
+                files.map(({ name, icon, note }) => (
+                  <li class="flex items-center gap-2 border-t border-subtle px-4 py-2">
+                    <Icon name={icon} class="size-4 shrink-0" aria-hidden="true" />
+                    {name}
+                    {note && <span class="ml-auto text-xs text-secondary">{note}</span>}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+    <p
+      class="mt-12 max-w-5xl font-mortend text-lg leading-7 font-bold tracking-[0.01em] uppercase text-primary tablet:text-2xl tablet:leading-10 desktop:mt-16 desktop:text-3xl desktop:leading-10"
+    >
+      <span class="block">{t("benefits", "closing")}</span>
+      <span class="block text-accent">{t("benefits", "closingHighlight")}</span>
+    </p>
+  </div>
+</section>

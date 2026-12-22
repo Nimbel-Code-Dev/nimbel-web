@@ -55,6 +55,46 @@ export const en = {
       caption: "Three vendors, three different answers.",
     },
   },
+  benefits: {
+    eyebrowNumber: "(03)",
+    eyebrow: "What you get",
+    title: "This is what having",
+    titleHighlight: "your own app is like.",
+    ownership: {
+      title: "Your customers use something that's yours, not a rented tool.",
+      pills: ["Your brand", "Your data", "Your customers"],
+      screenAlt: "Home screen of a health app for travellers",
+    },
+    phases: {
+      title: "You know what each phase costs before it starts.",
+      label: "Phase {n}",
+      items: ["Validation and scope", "Design", "MVP", "Launch"],
+      badge: "Fixed price",
+    },
+    clarity: {
+      title: "You understand what you have: every decision, jargon-free.",
+      message:
+        "We've kept payments separate from the rest of the app. If you switch banks tomorrow, nothing has to be rebuilt.",
+      reply: "Got it, thanks.",
+    },
+    growth: {
+      title: "Every improvement adds up, without breaking what already works.",
+      releases: [
+        { version: "v1.0", name: "First version" },
+        { version: "v1.1", name: "Online bookings" },
+        { version: "v1.2", name: "Built-in payments" },
+        { version: "v2.0", name: "Dashboard for your team" },
+      ],
+    },
+    handover: {
+      title: "If you ever want to, another team can take it over.",
+      repo: "your-company / app",
+      owner: "Owner: your company",
+      docsNote: "Docs up to date",
+    },
+    closing: "You don't need to learn to code or hire a CTO.",
+    closingHighlight: "You need someone to take charge.",
+  },
   services: {
     headline:
       "Custom software development, with AI where it adds value.",

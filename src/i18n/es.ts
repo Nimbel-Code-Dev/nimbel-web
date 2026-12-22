@@ -55,6 +55,46 @@ export const es = {
       caption: "Tres proveedores, tres respuestas distintas.",
     },
   },
+  benefits: {
+    eyebrowNumber: "(03)",
+    eyebrow: "Lo que consigues",
+    title: "Así es tener",
+    titleHighlight: "tu propia app.",
+    ownership: {
+      title: "Tus clientes usan algo que es tuyo, no una herramienta alquilada.",
+      pills: ["Con tu marca", "Tus datos", "Tus clientes"],
+      screenAlt: "Pantalla de inicio de una app de salud para viajeros",
+    },
+    phases: {
+      title: "Sabes lo que cuesta cada fase antes de empezar.",
+      label: "Fase {n}",
+      items: ["Validación y alcance", "Diseño", "MVP", "Lanzamiento"],
+      badge: "Precio cerrado",
+    },
+    clarity: {
+      title: "Entiendes lo que tienes: cada decisión, sin tecnicismos.",
+      message:
+        "Hemos separado los pagos del resto de la app. Si mañana cambias de banco, no hay que rehacer nada.",
+      reply: "Entendido, gracias.",
+    },
+    growth: {
+      title: "Cada mejora suma, sin romper lo que ya funciona.",
+      releases: [
+        { version: "v1.0", name: "Primera versión" },
+        { version: "v1.1", name: "Reservas online" },
+        { version: "v1.2", name: "Pagos integrados" },
+        { version: "v2.0", name: "Panel para tu equipo" },
+      ],
+    },
+    handover: {
+      title: "Si un día quieres, otro equipo puede seguir con ella.",
+      repo: "tu-empresa / app",
+      owner: "Propietario: tu empresa",
+      docsNote: "Documentación al día",
+    },
+    closing: "No necesitas aprender a programar ni contratar un CTO.",
+    closingHighlight: "Necesitas a alguien que se haga cargo.",
+  },
   services: {
     headline: "Desarrollo de software a medida, con IA donde aporta.",
     headlineHighlight1: "IA",

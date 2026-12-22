@@ -1,0 +1,67 @@
+---
+export type Props = {
+  class?: string;
+};
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={["phone", className]}>
+  <div class="frame">
+    <div class="bezel">
+      <div class="screen">
+        <slot />
+        <span class="island" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .phone {
+    --ink: var(--text-color-accent-foreground);
+    --shine: var(--text-color-accent-secondary-foreground);
+    container-type: inline-size;
+    width: 100%;
+  }
+
+  .frame {
+    aspect-ratio: 9 / 19.5;
+    padding: 1cqw;
+    border-radius: 17.8cqw;
+    background: linear-gradient(
+      115deg,
+      color-mix(in oklab, var(--ink), var(--shine) 70%) 0%,
+      color-mix(in oklab, var(--ink), var(--shine) 25%) 12%,
+      color-mix(in oklab, var(--ink), var(--shine) 45%) 35%,
+      color-mix(in oklab, var(--ink), var(--shine) 20%) 60%,
+      color-mix(in oklab, var(--ink), var(--shine) 60%) 85%,
+      color-mix(in oklab, var(--ink), var(--shine) 30%) 100%
+    );
+  }
+
+  .bezel {
+    height: 100%;
+    padding: 1.8cqw;
+    border-radius: 16.8cqw;
+    background: var(--ink);
+  }
+
+  .screen {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 15cqw;
+  }
+
+  .island {
+    position: absolute;
+    top: 2.4cqw;
+    left: 50%;
+    width: 30cqw;
+    height: 8.5cqw;
+    translate: -50% 0;
+    border-radius: 9999px;
+    background: var(--ink);
+  }
+</style>
