@@ -64,13 +64,9 @@
 
 /* Base styles */
 html {
-  @apply bg-nimbel-bg text-nimbel-text;
+  @apply bg-primary text-nimbel-text;
 }
 
 body {
   @apply font-clash;
-  background-size: cover;
-  background-position: center top;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
 }

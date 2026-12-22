@@ -1,6 +1,4 @@
 ---
-import { getImage } from "astro:assets";
-import backgroundSrc from "@/assets/background.png";
 import Footer from "@/components/Footer.astro";
 import Navbar from "@/components/Navbar.astro";
 import "@/styles/global.css";
@@ -24,24 +22,6 @@ const {
   alternates,
   graph = [],
 } = Astro.props;
-
-const backgroundDesktop = await getImage({
-  src: backgroundSrc,
-  format: "avif",
-  quality: 65,
-  width: 1440,
-  // Aplana la transparencia sobre nimbel-bg: el canal alfa multiplicaba el peso.
-  // Sin alfa, por debajo de ~65 aparecen bloques en los degradados.
-  background: "#0c1414",
-});
-
-const backgroundMobile = await getImage({
-  src: backgroundSrc,
-  format: "avif",
-  quality: 65,
-  width: 640,
-  background: "#0c1414",
-});
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL("/og-image.jpg", Astro.site);
@@ -277,20 +257,6 @@ const hreflangEn = alternates
     <!-- Preload critical assets -->
     <link
       rel="preload"
-      as="image"
-      href={backgroundDesktop.src}
-      fetchpriority="high"
-      media="(min-width: 768px)"
-    />
-    <link
-      rel="preload"
-      as="image"
-      href={backgroundMobile.src}
-      fetchpriority="high"
-      media="(max-width: 767px)"
-    />
-    <link
-      rel="preload"
       as="font"
       type="font/woff2"
       href="/fonts/mortend-mortend-regular-400.woff2"
@@ -303,24 +269,6 @@ const hreflangEn = alternates
       href="/fonts/clash-display-semibold.woff2"
       crossorigin
     />
-
-    <style
-      define:vars={{
-        backgroundDesktop: `url(${backgroundDesktop.src})`,
-        backgroundMobile: `url(${backgroundMobile.src})`,
-      }}
-    >
-      @media (max-width: 767px) {
-        body {
-          background-image: var(--backgroundMobile);
-        }
-      }
-      @media (min-width: 768px) {
-        body {
-          background-image: var(--backgroundDesktop);
-        }
-      }
-    </style>
 
     <link
       rel="stylesheet"
