@@ -2,7 +2,8 @@
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import Button from "@/components/ui/Button.astro";
-import heroImage from "@/assets/home/hero-keys.png";
+import heroDark from "@/assets/home/hero-keys-dark.png";
+import heroLight from "@/assets/home/hero-keys-light.png";
 import { useTranslations, type Locale } from "@/i18n/utils";
 import { ctaHref, homeHref } from "@/utils/navigation";
 
@@ -12,23 +13,30 @@ const cta = ctaHref[locale] ?? "/";
 const pricing = `${homeHref[locale] ?? "/"}#pricing`;
 ---
 
-<!-- dark: the artwork is dark in both themes, so the tokens resolve to their dark values -->
 <section
   id="hero"
-  class="dark relative isolate -mt-20 flex min-h-svh flex-col justify-end overflow-hidden bg-primary pt-40 pb-16 desktop:-mt-26 desktop:pb-24"
+  class="relative isolate -mt-20 flex min-h-svh flex-col justify-end overflow-hidden bg-primary pt-40 pb-16 desktop:-mt-26 desktop:pb-24"
 >
+  <!-- lazy: the hidden theme's image is never downloaded -->
   <Image
-    src={heroImage}
+    src={heroLight}
     alt=""
-    loading="eager"
-    fetchpriority="high"
-    widths={[768, 1440, 2160]}
+    loading="lazy"
+    widths={[768, 1280]}
     sizes="100vw"
-    class="absolute inset-0 -z-10 size-full object-cover"
+    class="absolute inset-0 -z-10 size-full object-cover dark:hidden"
+  />
+  <Image
+    src={heroDark}
+    alt=""
+    loading="lazy"
+    widths={[768, 1440]}
+    sizes="100vw"
+    class="absolute inset-0 -z-10 hidden size-full object-cover dark:block"
   />
   <div
     aria-hidden="true"
-    class="absolute inset-0 -z-10 bg-linear-to-b from-transparent from-28% via-primary/82 via-50% to-primary opacity-32"
+    class="absolute inset-0 -z-10 bg-linear-to-b from-transparent from-28% via-primary/46 via-50% to-primary/56 dark:via-primary/82 dark:to-primary dark:opacity-32"
   ></div>
 
   <div class="page-container flex flex-col items-start gap-6">
