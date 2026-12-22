@@ -14,14 +14,13 @@ export const en = {
     cta: "BOOK A CALL",
   },
   hero: {
-    eyebrow: "No subcontractors. No juniors passing through.",
     headline: "Custom software development for businesses",
+    title: "The app your business needs doesn't exist yet.",
+    titleHighlight: "Let's build it.",
     subtitle:
-      "We transform your ideas into your own digital assets. No licenses, no dependencies.",
-    description:
-      "AI integrated with your systems, custom and proprietary development. With our technical support at every step.",
-    cta: "SCHEDULE A CONSULTATION",
-    imgAlt: "Repsol Toyota Rally Team and Famba apps built by Nimbel",
+      "We support you from the idea until it works, in phases and with a fixed budget.",
+    cta: "BOOK A CALL",
+    pricingLink: "See how much it costs",
   },
   clients: {
     headline: "Trusted by",

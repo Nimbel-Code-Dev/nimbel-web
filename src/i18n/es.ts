@@ -14,14 +14,13 @@ export const es = {
     cta: "RESERVA UNA LLAMADA",
   },
   hero: {
-    eyebrow: "Sin subcontratas. Sin juniors de paso.",
     headline: "Desarrollo de software a medida para empresas",
+    title: "La app que tu negocio necesita todavía no existe.",
+    titleHighlight: "Vamos a construirla.",
     subtitle:
-      "Transformamos tus ideas en activos digitales propios. Sin licencias, sin dependencias.",
-    description:
-      "IA integrada con tus sistemas, desarrollo propio y a medida. Con nuestro respaldo técnico en cada paso.",
-    cta: "AGENDAR ASESORAMIENTO",
-    imgAlt: "Apps de Repsol Toyota Rally Team y Famba desarrolladas por Nimbel",
+      "Te acompañamos desde la idea hasta que funciona, por fases y con presupuesto cerrado.",
+    cta: "RESERVA UNA LLAMADA",
+    pricingLink: "Mira cuánto cuesta",
   },
   clients: {
     headline: "Confían en nosotros",

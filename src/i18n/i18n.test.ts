@@ -112,12 +112,12 @@ describe('i18n — services section', () => {
 describe('useTranslations hook — integration', () => {
   it('returns correct string for es locale (hero section)', () => {
     const t = useTranslations('es');
-    expect(t('hero', 'cta')).toBe('AGENDAR ASESORAMIENTO');
+    expect(t('hero', 'cta')).toBe('RESERVA UNA LLAMADA');
   });
 
   it('returns correct string for en locale (hero section)', () => {
     const t = useTranslations('en');
-    expect(t('hero', 'cta')).toBe('SCHEDULE A CONSULTATION');
+    expect(t('hero', 'cta')).toBe('BOOK A CALL');
   });
 
   it('works with services section — es', () => {
