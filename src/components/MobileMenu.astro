@@ -1,4 +1,5 @@
 ---
+import Button from "@/components/ui/Button.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 
 export type Props = {
@@ -15,35 +16,48 @@ const t = useTranslations(locale);
 
 <div
   id="mobile-menu"
-  class="hidden desktop:hidden flex-col items-start gap-2 bg-nimbel-bg px-grid-margin pb-6 border-t border-nimbel-muted/10"
+  class="hidden desktop:hidden max-h-[calc(100dvh-5rem)] flex-col items-start gap-6 overflow-y-auto border-t border-subtle bg-primary px-grid-margin pt-2 pb-6 font-display"
 >
-  {
-    navLinks.map((link) => (
-      <a
-        href={link.href}
-        class="text-nimbel-muted text-base py-3 w-full border-b border-nimbel-muted/10"
-        aria-current={link.href && currentPage === link.href ? "page" : undefined}
-      >
-        {link.label}
-      </a>
-    ))
-  }
-  <a href={ctaHref} class="btn-secondary mt-2">
-    {t("navbar", "cta")}
-  </a>
-  <!-- Language switcher -->
-  <div class="flex items-center gap-2 pt-2 text-sm font-medium" aria-label={locale === "en" ? "Change language" : "Cambiar idioma"}>
-    {locale === "es" ? (
-      <span class="text-nimbel-text" aria-current="true">ES</span>
-    ) : (
-      <a href={alternateUrl} class="text-nimbel-muted hover:text-nimbel-text transition-colors">ES</a>
-    )}
-    <span class="text-nimbel-muted/40">/</span>
-    {locale === "en" ? (
-      <span class="text-nimbel-text" aria-current="true">EN</span>
-    ) : (
-      <a href={alternateUrl} class="text-nimbel-muted hover:text-nimbel-text transition-colors">EN</a>
-    )}
+  <ul class="w-full">
+    {
+      navLinks.map((link) => (
+        <li class="border-b border-subtle">
+          <a
+            href={link.href}
+            class="block py-4 text-lg leading-6 font-medium text-primary transition-colors hover:text-accent aria-[current=page]:text-accent"
+            aria-current={link.href && currentPage === link.href ? "page" : undefined}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="w-full tablet:hidden">
+    <Button href={ctaHref} size="md" class="w-full">
+      {t("navbar", "cta")}
+    </Button>
+  </div>
+  <div
+    role="group"
+    class="flex items-center gap-2 text-base leading-6 font-medium text-secondary"
+    aria-label={locale === "en" ? "Change language" : "Cambiar idioma"}
+  >
+    {
+      locale === "es" ? (
+        <span class="text-primary" aria-current="true">ES</span>
+      ) : (
+        <a href={alternateUrl} class="transition-colors hover:text-accent">ES</a>
+      )
+    }
+    <span aria-hidden="true">/</span>
+    {
+      locale === "en" ? (
+        <span class="text-primary" aria-current="true">EN</span>
+      ) : (
+        <a href={alternateUrl} class="transition-colors hover:text-accent">EN</a>
+      )
+    }
   </div>
 </div>
 

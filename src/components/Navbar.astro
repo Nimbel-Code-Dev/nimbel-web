@@ -69,11 +69,9 @@ const alternateUrl = alternates
 
     <div class="flex items-center gap-4">
       <ThemeToggle />
-      <div class="hidden desktop:block">
-        <Button href={cta} variant="primary" size="lg">
-          {t("navbar", "cta")}
-        </Button>
-      </div>
+      <Button href={cta} size="sm" class="max-tablet:hidden desktop:btn-lg">
+        {t("navbar", "cta")}
+      </Button>
       <HamburgerButton
         label={locale === "en" ? "Open menu" : "Abrir menú"}
         controls="mobile-menu"
