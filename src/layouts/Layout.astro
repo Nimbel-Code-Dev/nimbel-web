@@ -239,6 +239,14 @@ const hreflangEn = alternates
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
+    <!-- Aplica el tema guardado antes de pintar para evitar el parpadeo -->
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") document.documentElement.classList.add(theme);
+      } catch {}
+    </script>
+
     <!-- JSON-LD -->
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
