@@ -26,6 +26,35 @@ export const en = {
     headline: "Trusted by",
     logoAlt: "{name} logo",
   },
+  problem: {
+    eyebrowNumber: "(02)",
+    eyebrow: "The problem",
+    title: "You have the idea.",
+    titleHighlight: "You need someone to build it.",
+    subtitle:
+      "Your clients are asking for something you can't give them today. And a good idea shouldn't end up in a drawer for lack of a tech team.",
+    paths: {
+      title: "Where do I start?",
+      start: "Your idea",
+      design: "Design?",
+      code: "Coding?",
+      platform: "Web or app?",
+    },
+    budget: {
+      title: "How much will it cost?",
+      label: "Quote {n}",
+      prices: ["€12,000", "€31,000", "€20,000"],
+    },
+    trust: {
+      title: "Who can I trust with it?",
+      answers: [
+        "We'll build it in two weeks.",
+        "Hire a CTO first.",
+        "Do it yourself with a no-code tool.",
+      ],
+      caption: "Three vendors, three different answers.",
+    },
+  },
   services: {
     headline:
       "Custom software development, with AI where it adds value.",

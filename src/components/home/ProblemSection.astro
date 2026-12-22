@@ -1,1 +1,117 @@
-<section id="problem"></section>
+---
+import paths from "@/assets/home/problem-paths.svg";
+import { useTranslations, type Locale } from "@/i18n/utils";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const pathsCopy = t("problem", "paths");
+const budget = t("problem", "budget");
+const trust = t("problem", "trust");
+
+const pills = [
+  { label: pathsCopy.design, left: "47.72%", top: "21.39%" },
+  { label: pathsCopy.code, left: "37.98%", top: "52.02%" },
+  { label: pathsCopy.platform, left: "70.91%", top: "64.74%" },
+  { label: pathsCopy.start, left: "18.15%", top: "89.02%" },
+];
+
+const budgets = ["w-1/3", "w-6/7", "w-5/9"];
+---
+
+<section id="problem" aria-labelledby="problem-title" class="bg-primary py-16 desktop:pt-28 desktop:pb-14">
+  <div class="page-container">
+    <div class="flex flex-col gap-6">
+      <p class="flex gap-2 font-display text-xs font-semibold uppercase">
+        <span class="text-accent">{t("problem", "eyebrowNumber")}</span>
+        <span class="text-secondary">{t("problem", "eyebrow")}</span>
+      </p>
+      <div class="flex flex-col gap-6 desktop:flex-row desktop:items-start desktop:justify-between">
+        <h2
+          id="problem-title"
+          class="max-w-xl font-mortend text-2xl leading-8 font-bold tracking-[0.01em] uppercase text-primary tablet:text-3xl tablet:leading-10 desktop:text-4xl desktop:leading-12"
+        >
+          <span class="block">{t("problem", "title")}</span>
+          <span class="block text-secondary">{t("problem", "titleHighlight")}</span>
+        </h2>
+        <p class="max-w-104 text-base/relaxed text-secondary desktop:mr-16">
+          {t("problem", "subtitle")}
+        </p>
+      </div>
+    </div>
+
+    <ol class="mt-16 grid gap-grid-gutter desktop:mt-22 desktop:grid-cols-3">
+      <li class="flex min-h-125 flex-col rounded-xl bg-elevated pb-8">
+        <div class="relative mx-auto w-full max-w-104">
+          <img src={paths.src} width={paths.width} height={paths.height} alt="" class="block h-auto w-full" />
+          <ul>
+            {
+              pills.map(({ label, left, top }) => (
+                <li
+                  class="absolute inline-flex h-9 -translate-1/2 items-center rounded-full border border-subtle bg-primary px-4.5 text-sm whitespace-nowrap text-primary"
+                  style={`left: ${left}; top: ${top}`}
+                >
+                  {label}
+                </li>
+              ))
+            }
+          </ul>
+          <span
+            aria-hidden="true"
+            class="absolute inline-flex h-13.5 w-11 -translate-1/2 items-center justify-center rounded-full border border-subtle bg-primary text-lg font-bold text-primary"
+            style="left: 84.13%; top: 36.71%">?</span
+          >
+        </div>
+        <div class="flex flex-col gap-3 px-7">
+          <span class="font-display text-sm font-semibold text-accent">01</span>
+          <h3 class="font-display text-2xl leading-8 font-semibold text-primary">{pathsCopy.title}</h3>
+        </div>
+      </li>
+
+      <li class="flex min-h-125 flex-col rounded-xl bg-elevated pb-8">
+        <ul class="flex h-86.5 flex-col justify-center gap-8 px-7">
+          {
+            budgets.map((width, i) => (
+              <li class="flex flex-col gap-2">
+                <div class="flex items-center justify-between text-sm">
+                  <span class="text-secondary">{budget.label.replace("{n}", String(i + 1))}</span>
+                  <span class="font-display font-semibold text-primary">{budget.prices[i]}</span>
+                </div>
+                <div class="h-2.5 overflow-hidden rounded-full bg-primary">
+                  <div class:list={["h-full rounded-full bg-muted", width]} />
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="flex flex-col gap-3 px-7">
+          <span class="font-display text-sm font-semibold text-accent">02</span>
+          <h3 class="font-display text-2xl leading-8 font-semibold text-primary">{budget.title}</h3>
+        </div>
+      </li>
+
+      <li class="flex min-h-125 flex-col rounded-xl bg-elevated pb-8">
+        <div class="flex h-86.5 flex-col justify-center px-7">
+          <ul class="flex flex-col gap-6">
+            {
+              trust.answers.map((answer, i) => (
+                <li
+                  class:list={[
+                    "w-fit rounded-xl border border-subtle bg-primary px-4 py-2.5 text-sm text-primary",
+                    i === 1 ? "self-end rounded-br-sm" : "rounded-bl-sm",
+                  ]}
+                >
+                  {answer}
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-10 text-xs text-secondary">{trust.caption}</p>
+        </div>
+        <div class="flex flex-col gap-3 px-7">
+          <span class="font-display text-sm font-semibold text-accent">03</span>
+          <h3 class="font-display text-2xl leading-8 font-semibold text-primary">{trust.title}</h3>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>

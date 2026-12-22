@@ -3,6 +3,8 @@
   --background-color-primary: light-dark(#f5f5f5, #0c1414);
   --background-color-secondary: light-dark(#aac4c3, #277380);
   --background-color-inverse: light-dark(#0c1414, #f5f5f5);
+  --background-color-elevated: light-dark(#eaefef, #172222);
+  --background-color-muted: #80a3a38c;
   --background-color-accent: #fe4819;
   --background-color-accent-hover: #ff6a43;
   --background-color-accent-secondary: #277380;

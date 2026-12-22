@@ -26,6 +26,35 @@ export const es = {
     headline: "Confían en nosotros",
     logoAlt: "Logo de {name}",
   },
+  problem: {
+    eyebrowNumber: "(02)",
+    eyebrow: "El problema",
+    title: "Tienes la idea.",
+    titleHighlight: "Te falta quien la construya.",
+    subtitle:
+      "Tus clientes te piden algo que hoy no les puedes dar. Y una buena idea no debería quedarse en un cajón por no tener equipo técnico.",
+    paths: {
+      title: "¿Por dónde empiezo?",
+      start: "Tu idea",
+      design: "¿Diseño?",
+      code: "¿Programar?",
+      platform: "¿Web o app?",
+    },
+    budget: {
+      title: "¿Cuánto me va a costar?",
+      label: "Presupuesto {n}",
+      prices: ["12.000 €", "31.000 €", "20.000 €"],
+    },
+    trust: {
+      title: "¿A quién se lo confío?",
+      answers: [
+        "Te lo hacemos en dos semanas.",
+        "Primero contrata un CTO.",
+        "Hazlo tú con una herramienta sin código.",
+      ],
+      caption: "Tres proveedores, tres respuestas distintas.",
+    },
+  },
   services: {
     headline: "Desarrollo de software a medida, con IA donde aporta.",
     headlineHighlight1: "IA",
