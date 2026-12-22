@@ -1,6 +1,7 @@
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
+import icon from "astro-icon";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import path from "node:path";
@@ -21,6 +22,8 @@ export default defineConfig({
         !page.includes("/consultoria-ia/preparacion"),
     }),
     react(),
+    // Iconos del design system: Material Symbols (Iconify) + SVG locales de src/assets/icons
+    icon({ iconDir: "src/assets/icons" }),
   ],
   i18n: {
     defaultLocale: "es",
