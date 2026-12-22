@@ -7,6 +7,7 @@ import {
 } from "@/utils/navigation";
 import Button from "./ui/Button.astro";
 import HamburgerButton from "./ui/HamburgerButton.astro";
+import Logo from "./ui/Logo.astro";
 import ThemeToggle from "./ui/ThemeToggle.astro";
 import MobileMenu from "./MobileMenu.astro";
 
@@ -38,7 +39,7 @@ const alternateUrl = alternates
     : pathname.replace(/^\/en/, "") || "/";
 ---
 
-<div class="navbar fixed inset-x-0 top-0 z-50">
+<div class="navbar fixed inset-x-0 top-0 z-50 border-b border-subtle bg-primary desktop:border-0 desktop:bg-transparent">
   <nav class="page-container relative flex h-20 items-center justify-between gap-6 desktop:h-26">
     <a
       href={home}
@@ -47,13 +48,7 @@ const alternateUrl = alternates
         locale === "en" ? "Nimbel Code — home" : "Nimbel Code — inicio"
       }
     >
-      <img
-        src="/assets/Nimbel Logo.svg"
-        alt="Nimbel Code"
-        class="h-10 w-auto"
-        width="133"
-        height="40"
-      />
+      <Logo class="h-10 w-auto text-secondary dark:text-primary" />
     </a>
 
     <ul class="hidden desktop:flex items-center gap-6 font-display text-base leading-6 font-medium text-primary whitespace-nowrap">
@@ -72,18 +67,19 @@ const alternateUrl = alternates
       ))}
     </ul>
 
-    <div class="hidden desktop:flex items-center gap-4">
+    <div class="flex items-center gap-4">
       <ThemeToggle />
-      <Button href={cta} variant="primary" size="lg">
-        {t("navbar", "cta")}
-      </Button>
+      <div class="hidden desktop:block">
+        <Button href={cta} variant="primary" size="lg">
+          {t("navbar", "cta")}
+        </Button>
+      </div>
+      <HamburgerButton
+        label={locale === "en" ? "Open menu" : "Abrir menú"}
+        controls="mobile-menu"
+        class="desktop:hidden"
+      />
     </div>
-
-    <HamburgerButton
-      label={locale === "en" ? "Open menu" : "Abrir menú"}
-      controls="mobile-menu"
-      class="desktop:hidden"
-    />
   </nav>
 
   <MobileMenu

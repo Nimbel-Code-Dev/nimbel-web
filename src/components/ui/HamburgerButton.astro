@@ -8,13 +8,13 @@ export type Props = {
 const { label, controls, class: className } = Astro.props;
 
 // id y .hamburger-line los usa scripts/mobileMenu.ts para abrir el menú y animar la X
-const line = "hamburger-line block w-6 h-0.5 bg-nimbel-muted transition-all duration-300";
+const line = "hamburger-line block w-4.5 h-0.5 bg-inverse transition-all duration-300";
 ---
 
 <button
   id="menu-toggle"
   type="button"
-  class:list={["flex flex-col gap-1.25 p-2 cursor-pointer", className]}
+  class:list={["flex size-11 flex-col items-center justify-center gap-1 cursor-pointer", className]}
   aria-label={label}
   aria-expanded="false"
   aria-controls={controls}

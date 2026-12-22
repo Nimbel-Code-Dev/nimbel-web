@@ -97,10 +97,10 @@ describe("Mobile Menu", () => {
     toggle.click(); // Open
 
     expect(lines[0].classList.contains("rotate-45")).toBe(true);
-    expect(lines[0].classList.contains("translate-y-[7px]")).toBe(true);
+    expect(lines[0].classList.contains("translate-y-1.5")).toBe(true);
     expect(lines[1].classList.contains("opacity-0")).toBe(true);
     expect(lines[2].classList.contains("-rotate-45")).toBe(true);
-    expect(lines[2].classList.contains("-translate-y-[7px]")).toBe(true);
+    expect(lines[2].classList.contains("-translate-y-1.5")).toBe(true);
 
     toggle.click(); // Close
 

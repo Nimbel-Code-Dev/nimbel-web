@@ -51,13 +51,13 @@ function animateHamburger(lines: NodeListOf<Element>, isOpen: boolean): void {
 
   if (isOpen) {
     // Transform to X
-    line1.classList.add("translate-y-[7px]", "rotate-45");
+    line1.classList.add("translate-y-1.5", "rotate-45");
     line2.classList.add("opacity-0");
-    line3.classList.add("-translate-y-[7px]", "-rotate-45");
+    line3.classList.add("-translate-y-1.5", "-rotate-45");
   } else {
     // Transform back to hamburger
-    line1.classList.remove("translate-y-[7px]", "rotate-45");
+    line1.classList.remove("translate-y-1.5", "rotate-45");
     line2.classList.remove("opacity-0");
-    line3.classList.remove("-translate-y-[7px]", "-rotate-45");
+    line3.classList.remove("-translate-y-1.5", "-rotate-45");
   }
 }
