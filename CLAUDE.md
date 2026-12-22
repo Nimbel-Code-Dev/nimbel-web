@@ -4,6 +4,7 @@
 
 - Nunca usar `npm install` ni `yarn`. Solo `pnpm`
 - El `pnpm-lock.yaml` debe commitearse siempre
+- Comentarios (JS, CSS y HTML/`<!-- -->`): por defecto ninguno. Solo si explican algo no obvio que el código no puede decir (un bug de navegador, una restricción externa), y en una línea. Nunca para describir lo que hace el código ni para rellenar.
 
 ### estilos
 
@@ -12,7 +13,6 @@
 ### Componentes: buenas prácticas
 
 - Todo en inglés: props, valores de variantes (`primary`, `outline`, `sm`, `lg`…) y tokens.
-- Comentarios solo si aportan algo que el código no dice, y como mucho una línea corta. Nada de bloques de documentación.
 - Colores solo con los tokens de `src/styles/colors.css` (`bg-primary`, `text-accent-foreground`, `border-subtle`…), nunca hex.
 - Variantes y tamaños con objetos tipados (`Record<Variant, string>`) con las clases completas.
 - Iconos por slot (`icon-start`, `icon-end`) con `<Icon name="material-symbols:…" />`; el componente fija su tamaño.

@@ -24,7 +24,6 @@ export const es = {
   },
   clients: {
     headline: "Confían en nosotros",
-    ariaLabel: "Carrusel de logos de clientes",
     logoAlt: "Logo de {name}",
   },
   services: {

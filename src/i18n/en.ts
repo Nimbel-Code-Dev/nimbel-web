@@ -24,7 +24,6 @@ export const en = {
   },
   clients: {
     headline: "Trusted by",
-    ariaLabel: "Client logos carousel",
     logoAlt: "{name} logo",
   },
   services: {
