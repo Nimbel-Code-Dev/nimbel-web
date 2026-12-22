@@ -1,6 +1,4 @@
 ---
-import Footer from "@/components/Footer.astro";
-import Navbar from "@/components/Navbar.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 import Layout from "@/layouts/Layout.astro";
 
@@ -57,14 +55,6 @@ const graph = [
   alternates={alternates}
   graph={graph}
 >
-  <header>
-    <Navbar
-      currentPage={alternates[locale]}
-      locale={locale}
-      alternateUrl={locale === "en" ? alternates.es : alternates.en}
-    />
-  </header>
-
   <section class="w-full bg-nimbel-text">
     <div class="max-w-3xl mx-auto px-6 py-16">
       <h1 class="font-mortend uppercase text-3xl text-nimbel-bg mb-10">
@@ -97,6 +87,4 @@ const graph = [
       </div>
     </div>
   </section>
-
-  <Footer locale={locale} />
 </Layout>

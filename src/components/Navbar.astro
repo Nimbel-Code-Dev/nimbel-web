@@ -11,13 +11,17 @@ import ThemeToggle from "./ui/ThemeToggle.astro";
 import MobileMenu from "./MobileMenu.astro";
 
 export type Props = {
-  currentPage?: string;
-  locale: Locale;
-  alternateUrl?: string;
+  // Same as the Layout's: needed when the other language has a different slug
+  alternates?: { es: string; en?: string };
 };
 
-const { currentPage, locale, alternateUrl: alternateUrlProp } = Astro.props;
+const { alternates } = Astro.props;
+const locale = (Astro.currentLocale ?? "es") as Locale;
 const t = useTranslations(locale);
+const otherLocale: Locale = locale === "es" ? "en" : "es";
+const pathname = Astro.url.pathname;
+const withSlash = (path: string) => (path.endsWith("/") ? path : `${path}/`);
+const currentPage = withSlash(pathname);
 
 const navLinks = navLinkConfig.map((link) => ({
   label: t("navbar", link.id),
@@ -26,12 +30,12 @@ const navLinks = navLinkConfig.map((link) => ({
 const home = homeHref[locale] ?? "/";
 const cta = ctaHref[locale] ?? home;
 
-const pathname = Astro.url.pathname;
-const alternateUrl =
-  alternateUrlProp ??
-  (locale === "es"
+// Without a translated version, the language switch goes to the other home
+const alternateUrl = alternates
+  ? (alternates[otherLocale] ?? homeHref[otherLocale] ?? "/")
+  : locale === "es"
     ? `/en${pathname === "/" ? "" : pathname}`
-    : pathname.replace(/^\/en/, "") || "/");
+    : pathname.replace(/^\/en/, "") || "/";
 ---
 
 <div class="navbar fixed inset-x-0 top-0 z-50">

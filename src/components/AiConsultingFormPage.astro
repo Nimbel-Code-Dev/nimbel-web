@@ -4,8 +4,6 @@
 // la propia página (solicitud: qué te llevas) o, si no tiene, los pasos de «Así funciona».
 // La usan /consultoria-ia/formulario/ (solicitud) y /consultoria-ia/preparacion/
 // (formulario largo, tras el pago). Noindex y fuera del sitemap (decisiones.md, 2026-12-14).
-import Footer from "@/components/Footer.astro";
-import Navbar from "@/components/Navbar.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 import Layout from "@/layouts/Layout.astro";
 
@@ -30,12 +28,7 @@ const intro = page.intro ?? journey.intro;
 const steps = page.steps ?? journey.steps;
 ---
 
-
-<Layout title={page.title} description={page.description} lang={locale} robots="noindex, follow">
-  <header>
-    <Navbar currentPage="/consultoria-ia/" locale={locale} alternateUrl="/en/" />
-  </header>
-
+<Layout title={page.title} description={page.description} lang={locale} robots="noindex, follow" alternates={{ es: Astro.url.pathname }}>
   <!-- Dos columnas: a la izquierda la portada y la lista
        (fijas al bajar), a la derecha el formulario -->
   <section class="relative w-full">
@@ -99,8 +92,6 @@ const steps = page.steps ?? journey.steps;
       </div>
     </div>
   </section>
-
-  <Footer locale={locale} />
 </Layout>
 
 <script is:inline src="https://js.hsforms.net/forms/embed/51196399.js" defer></script>

@@ -1,6 +1,8 @@
 ---
 import { getImage } from "astro:assets";
 import backgroundSrc from "@/assets/background.png";
+import Footer from "@/components/Footer.astro";
+import Navbar from "@/components/Navbar.astro";
 import "@/styles/global.css";
 
 export type Props = {
@@ -340,8 +342,12 @@ const hreflangEn = alternates
     >
       {lang === "en" ? "Skip to main content" : "Ir al contenido principal"}
     </a>
+    <header>
+      <Navbar alternates={alternates} />
+    </header>
     <main id="main-content">
       <slot />
     </main>
+    <Footer />
   </body>
 </html>

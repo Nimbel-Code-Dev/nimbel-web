@@ -3,11 +3,7 @@ import SocialIcon from "@/components/ui/SocialIcon.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 import { socialNetworks } from "@/utils/socialNetworks";
 
-interface Props {
-  locale: Locale;
-}
-
-const { locale } = Astro.props;
+const locale = (Astro.currentLocale ?? "es") as Locale;
 const t = useTranslations(locale);
 
 const description = t("footer", "description") as string;
