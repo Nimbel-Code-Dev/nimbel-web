@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@import "./colors.css";
+
 @theme {
   --color-nimbel-bg: #0c1414;
   --color-nimbel-accent: #fe4819;

@@ -1,0 +1,43 @@
+@theme {
+  /* Fondo */
+  --color-fondo-principal: light-dark(#f5f5f5, #0c1414);
+  --color-fondo-secundario: light-dark(#aac4c3, #277380);
+  --color-fondo-inverso: light-dark(#0c1414, #f5f5f5);
+  --color-fondo-acento: #fe4819;
+
+  /* Texto */
+  --color-texto-principal: light-dark(#0c1414, #f5f5f5);
+  --color-texto-secundario: light-dark(#277380, #aac4c3);
+  --color-texto-acento: #fe4819;
+  --color-texto-inverso: light-dark(#f5f5f5, #0c1414);
+  --color-texto-sobre-acento: #0c1414;
+
+  /* Borde */
+  --color-borde-sutil: light-dark(#aac4c3, #277380);
+  --color-borde-fuerte: light-dark(#277380, #aac4c3);
+  --color-borde-acento: #fe4819;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+.light {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:not(:where(.light, .light *)) {
+      @slot;
+    }
+  }
+}
