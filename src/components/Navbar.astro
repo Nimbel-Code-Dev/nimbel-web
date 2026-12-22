@@ -1,6 +1,10 @@
 ---
 import { useTranslations, type Locale } from "@/i18n/utils";
-import { ctaHref, homeHref, navLinks as navLinkConfig } from "@/utils/navigation";
+import {
+  ctaHref,
+  homeHref,
+  navLinks as navLinkConfig,
+} from "@/utils/navigation";
 import Button from "./ui/Button.astro";
 import HamburgerButton from "./ui/HamburgerButton.astro";
 import ThemeToggle from "./ui/ThemeToggle.astro";
@@ -30,43 +34,103 @@ const alternateUrl =
     : pathname.replace(/^\/en/, "") || "/");
 ---
 
-<nav class="page-container relative flex items-center justify-between gap-6 py-5 desktop:py-6">
-  <a href={home} class="shrink-0" aria-label={locale === "en" ? "Nimbel Code — home" : "Nimbel Code — inicio"}>
-    <img src="/assets/Nimbel Logo.svg" alt="Nimbel Code" class="h-10 w-auto" width="133" height="40" />
-  </a>
+<div class="navbar fixed inset-x-0 top-0 z-50">
+  <nav class="page-container relative flex h-20 items-center justify-between gap-6 desktop:h-26">
+    <a
+      href={home}
+      class="shrink-0"
+      aria-label={
+        locale === "en" ? "Nimbel Code — home" : "Nimbel Code — inicio"
+      }
+    >
+      <img
+        src="/assets/Nimbel Logo.svg"
+        alt="Nimbel Code"
+        class="h-10 w-auto"
+        width="133"
+        height="40"
+      />
+    </a>
 
-  <ul class="hidden desktop:flex items-center gap-6 font-display text-base leading-6 font-medium text-primary whitespace-nowrap">
-    {
-      navLinks.map((link) => (
+    <ul class="hidden desktop:flex items-center gap-6 font-display text-base leading-6 font-medium text-primary whitespace-nowrap">
+      {navLinks.map((link) => (
         <li>
           <a
             href={link.href}
             class="transition-colors hover:text-accent"
-            aria-current={link.href && currentPage === link.href ? "page" : undefined}
+            aria-current={
+              link.href && currentPage === link.href ? "page" : undefined
+            }
           >
             {link.label}
           </a>
         </li>
-      ))
-    }
-  </ul>
+      ))}
+    </ul>
 
-  <div class="hidden desktop:flex items-center gap-4">
-    <ThemeToggle />
-    <Button href={cta} variant="primary" size="lg">{t("navbar", "cta")}</Button>
-  </div>
+    <div class="hidden desktop:flex items-center gap-4">
+      <ThemeToggle />
+      <Button href={cta} variant="primary" size="lg">
+        {t("navbar", "cta")}
+      </Button>
+    </div>
 
-  <HamburgerButton
-    label={locale === "en" ? "Open menu" : "Abrir menú"}
-    controls="mobile-menu"
-    class="desktop:hidden"
+    <HamburgerButton
+      label={locale === "en" ? "Open menu" : "Abrir menú"}
+      controls="mobile-menu"
+      class="desktop:hidden"
+    />
+  </nav>
+
+  <MobileMenu
+    navLinks={navLinks}
+    locale={locale}
+    currentPage={currentPage}
+    alternateUrl={alternateUrl}
+    ctaHref={cta}
   />
-</nav>
+</div>
 
-<MobileMenu
-  navLinks={navLinks}
-  locale={locale}
-  currentPage={currentPage}
-  alternateUrl={alternateUrl}
-  ctaHref={cta}
-/>
+<div aria-hidden="true" class="h-20 desktop:h-26"></div>
+
+<style>
+  .navbar {
+    --navbar-fade-start: 8rem;
+    --navbar-fade-end: 32rem;
+    --navbar-blur: 0.75rem;
+    --navbar-transparency-top: 30%;
+  }
+
+  .navbar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      color-mix(
+        in oklab,
+        var(--background-color-primary),
+        transparent var(--navbar-transparency-top)
+      ),
+      transparent
+    );
+    backdrop-filter: blur(var(--navbar-blur));
+    opacity: 0;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .navbar::before {
+      animation: navbar-solidify linear both;
+      animation-timeline: scroll(root);
+      animation-range: var(--navbar-fade-start) var(--navbar-fade-end);
+    }
+  }
+
+  @keyframes navbar-solidify {
+    to {
+      opacity: 1;
+    }
+  }
+</style>
