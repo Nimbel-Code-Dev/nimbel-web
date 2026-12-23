@@ -2,6 +2,10 @@
 
 Registro cronológico, la más reciente arriba. Formato: `### AAAA-MM-DD — título`, qué se decidió y por qué.
 
+### 2026-12-23 — llms.txt sin enlace en el pie
+**Qué**: el `llms.txt` se publica sin el enlace discreto en el pie que pedía la entrada del 2026-11-11. El resto de esa entrada sigue igual.
+**Por qué**: decisión de Albert. El enlace quedaba raro en el pie y no se veía claro para qué servía.
+
 ### 2026-12-16 — Demo animada en /consultoria-ia/
 **Qué**: antes de «¿Para quién es?» se añade la sección «Míralo con un ejemplo»: un dibujo animado con cuatro escenas (la IA no conoce la empresa, lee solo lo que se elige, monta el segundo cerebro y responde con su fuente). Los textos están en el HTML. La empresa y los datos son inventados y la sección lo dice. Solo cuenta el piloto, no la incorporación del equipo. No cambian el title, la meta, el H1, la keyword ni el precio.
 **Por qué**: decisión de Rubén. Resume la presentación de ventas del segundo cerebro, porque la página explicaba el producto solo con texto. Se descartaron enseñar solo el antes y el después, que no cuenta cómo se llega, y enlazar la presentación entera, que es larga y saca a la gente de la página.
