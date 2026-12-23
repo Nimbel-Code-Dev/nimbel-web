@@ -1,6 +1,6 @@
 ---
 name: adaptar-diseno
-description: Adapta un diseño a código en nimbel-web (páginas, secciones o componentes), ciñéndose al design system. Úsala cuando el usuario pase capturas o un Figma para maquetar, pida una sección de la Home o de otra página, o pida un componente de UI nuevo.
+description: Adapta un diseño a código en nimbel-web (páginas, secciones o componentes), ciñéndose al design system. Úsala cuando el usuario pase capturas o un Figma para maquetar, o pida una sección de la Home o de otra página.
 ---
 
 # Adaptar un diseño
@@ -11,7 +11,7 @@ El diseño manda en la composición; el **design system** manda en los valores. 
 
 - `git status`: el usuario suele dejar los assets del diseño sin comitear. Abre cada uno y apunta sus medidas.
 - `src/styles/` completo: tokens de color, fuentes, breakpoints y utilidades de layout.
-- `src/components/ui/` y la sección ya hecha más parecida (`src/components/home/ProblemSection.astro` es buena referencia): copia sus patrones de cabecera, tarjetas, grid y textos.
+- `src/components/ui/` y la sección ya hecha más parecida (`src/components/home/ProblemSection.astro` es buena referencia): copia sus patrones de cabecera, grid y textos.
 - Si hay textos nuevos, las reglas de SEO de `CLAUDE.md`.
 
 Hecho cuando cada color, fuente, icono y asset del diseño, en claro y en oscuro, tiene asignado un token o archivo existente, o está en la lista de lo que falta.
@@ -29,8 +29,7 @@ Pregunta también si falta un asset que el usuario dice haber dejado, o si un te
 
 ## 3. Construir
 
-- **Componente de UI**: solo las piezas genéricas del design system (botón, logo, mockup…) o lo que el usuario pida expresamente como componente de UI. Va a `src/components/ui/` con props en inglés, `class` y slot para el contenido. La sección lo usa y lo coloca; el componente no sabe nada de la sección. Ejemplo: `PhoneMock.astro`, hecho solo con CSS y con medidas en `cqw` para escalar con su ancho.
-- **Sección**: en `src/components/home/<Nombre>Section.astro`, o donde vivan las de esa página. Las piezas propias de una sección van en su misma carpeta (`src/components/home/FaqList.astro`), aunque puedan servir más adelante en otra página.
+- **Componentes**: usa la skill `create-component` antes de escribir marcado. Decide qué piezas se extraen, dónde viven y qué props llevan. Los mockups se hacen solo con CSS y medidas en `cqw`, para escalar con su ancho (`PhoneMock.astro`).
 - **Medidas**: calcula la escala de la captura comparándola con el contenedor real (`--container-content`) y usa la clase de Tailwind más cercana.
 - **Coherencia entre secciones**: si el diseño choca con una sección ya hecha (por ejemplo, el tamaño del H2), sigue la existente y avisa al final.
 - **Textos**: literales del diseño, en `src/i18n/es.ts` y `en.ts` con las mismas claves. La traducción al inglés la haces tú: dilo.
