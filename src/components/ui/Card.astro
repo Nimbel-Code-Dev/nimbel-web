@@ -1,6 +1,6 @@
 ---
 export type CardTag = "div" | "li";
-export type CardVariant = "elevated" | "outlined";
+export type CardVariant = "elevated" | "primary" | "outlined";
 
 export type Props = {
   as?: CardTag;
@@ -12,6 +12,7 @@ const { as: Tag = "div", variant = "elevated", class: className } = Astro.props;
 
 const variants: Record<CardVariant, string> = {
   elevated: "bg-elevated",
+  primary: "bg-primary",
   outlined: "border border-subtle bg-primary",
 };
 ---

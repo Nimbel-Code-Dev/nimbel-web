@@ -1,0 +1,44 @@
+---
+export type ProcessStepLayout = "inline" | "stacked";
+export type ProcessStepConnector = "accent" | "neutral";
+
+export type Props = {
+  number: string;
+  title: string;
+  text: string;
+  layout?: ProcessStepLayout;
+  connector?: ProcessStepConnector;
+  labelClass?: string;
+};
+
+const { number, title, text, layout = "inline", connector, labelClass } = Astro.props;
+
+const layouts: Record<ProcessStepLayout, string> = {
+  inline: "lg:min-h-20",
+  stacked: "lg:flex-col-reverse lg:gap-2",
+};
+
+const connectors: Record<ProcessStepConnector, string> = {
+  accent: "bg-accent",
+  neutral: "bg-inverse/50",
+};
+---
+
+<li class:list={["relative flex gap-4 pb-7 last:pb-0 tablet:pb-6 lg:pb-4 lg:last:pb-4 desktop:pb-0 desktop:last:pb-0", layouts[layout]]}>
+  {
+    connector && (
+      <span
+        aria-hidden="true"
+        class:list={["absolute top-5.5 bottom-0 left-1.5 w-0.5 lg:hidden", connectors[connector]]}
+      />
+    )
+  }
+  <slot />
+  <div class:list={["flex flex-col gap-1", labelClass]}>
+    <div class="flex items-baseline gap-2 font-display font-semibold lg:items-start">
+      <span class="text-xs leading-5 text-accent">{number}</span>
+      <h3 class="text-base leading-6 text-primary">{title}</h3>
+    </div>
+    <p class="paragraph paragraph-sm">{text}</p>
+  </div>
+</li>

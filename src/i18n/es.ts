@@ -692,6 +692,25 @@ export const es = {
         growth: "Evolución",
       },
     },
+    process: {
+      eyebrowNumber: "(03)",
+      eyebrow: "Cómo trabajamos",
+      title: "De la idea a la app",
+      titleHighlight: "en el mercado.",
+      duration: "≈ 3 meses",
+      durationText: "hasta tu primera versión (MVP)",
+      steps: {
+        idea: { title: "Idea", text: "Nos cuentas qué quieres lanzar y para quién." },
+        scope: {
+          title: "Validación y alcance",
+          text: "Decidimos qué entra en la primera versión. Presupuesto cerrado.",
+        },
+        mvp: { title: "MVP", text: "La primera versión, con entregas frecuentes." },
+        launch: { title: "Lanzamiento", text: "Tu producto en producción y en las tiendas." },
+        evolution: { title: "Evolución", text: "Mantenemos, mejoramos y estamos cuando algo falla." },
+      },
+      axis: { start: "Inicio", firstVersion: "Primera versión", later: "Después" },
+    },
     barcelona: {
       title: "Desarrollo de apps en Barcelona",
       paragraphs: [

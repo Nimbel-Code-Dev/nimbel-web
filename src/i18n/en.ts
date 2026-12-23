@@ -694,6 +694,25 @@ export const en = {
         growth: "Evolution",
       },
     },
+    process: {
+      eyebrowNumber: "(03)",
+      eyebrow: "How we work",
+      title: "From idea to app",
+      titleHighlight: "on the market.",
+      duration: "≈ 3 months",
+      durationText: "to your first version (MVP)",
+      steps: {
+        idea: { title: "Idea", text: "You tell us what you want to launch and who it's for." },
+        scope: {
+          title: "Validation and scope",
+          text: "We decide what goes into the first version. Fixed budget.",
+        },
+        mvp: { title: "MVP", text: "The first version, with frequent deliveries." },
+        launch: { title: "Launch", text: "Your product in production and in the app stores." },
+        evolution: { title: "Evolution", text: "We maintain, improve and fix it when it breaks." },
+      },
+      axis: { start: "Start", firstVersion: "First version", later: "Afterwards" },
+    },
     barcelona: {
       title: "App development in Barcelona",
       paragraphs: [

@@ -1,0 +1,17 @@
+---
+import PhaseBar, { type PhaseBarVariant } from "@/components/ui/PhaseBar.astro";
+
+export type Props = {
+  variant: PhaseBarVariant;
+  class?: string;
+};
+
+const { variant, class: className } = Astro.props;
+---
+
+<PhaseBar
+  variant={variant}
+  class={["mt-1 size-3.5 shrink-0 lg:mt-0 lg:h-7", className].filter(Boolean).join(" ")}
+>
+  <slot />
+</PhaseBar>

@@ -1,0 +1,16 @@
+---
+export type Props = {
+  start: string;
+  firstVersion: string;
+  later: string;
+  class?: string;
+};
+
+const { start, firstVersion, later, class: className } = Astro.props;
+---
+
+<div class:list={["flex justify-between px-[3%] font-display text-xs text-secondary", className]}>
+  <span>{start}</span>
+  <span class="absolute left-[58%] pl-3 font-semibold text-accent">{firstVersion}</span>
+  <span>{later}</span>
+</div>

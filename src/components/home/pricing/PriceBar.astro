@@ -1,4 +1,6 @@
 ---
+import PhaseBar from "@/components/ui/PhaseBar.astro";
+
 export type PriceBarVariant = "secondary" | "accent" | "open";
 
 export type Props = {
@@ -15,13 +17,16 @@ const tracks: Record<PriceBarVariant, string> = {
 };
 
 const bars: Record<PriceBarVariant, string> = {
-  secondary: "inset-y-0 rounded-full bg-(--text-color-secondary)",
-  accent: "inset-y-0 rounded-full bg-accent",
-  open: "inset-y-2.5 bg-[radial-gradient(circle_closest-side,var(--text-color-secondary)_90%,transparent)] bg-size-[--spacing(3)_100%] bg-repeat-round",
+  secondary: "inset-y-0",
+  accent: "inset-y-0",
+  open: "inset-y-2.5 text-secondary",
 };
 ---
 
 <div aria-hidden="true" class:list={["relative flex h-2 items-center tablet:h-6", tracks[variant]]}>
   <div class="h-0.5 w-full rounded-full bg-(--border-color-subtle) tablet:hidden"></div>
-  <div class:list={["absolute tablet:left-0 tablet:w-full", bars[variant], className]}></div>
+  <PhaseBar
+    variant={variant === "open" ? "dotted" : variant}
+    class={["absolute tablet:left-0 tablet:w-full", bars[variant], className].filter(Boolean).join(" ")}
+  />
 </div>

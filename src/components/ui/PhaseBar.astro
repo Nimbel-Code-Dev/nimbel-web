@@ -1,0 +1,21 @@
+---
+export type PhaseBarVariant = "secondary" | "accent" | "inverse" | "outline" | "dotted";
+
+export type Props = {
+  variant: PhaseBarVariant;
+  class?: string;
+};
+
+const { variant, class: className } = Astro.props;
+
+const variants: Record<PhaseBarVariant, string> = {
+  secondary: "rounded-full bg-(--text-color-secondary)",
+  accent: "rounded-full bg-accent",
+  inverse: "rounded-full bg-inverse",
+  outline: "rounded-full border-2 border-dotted border-(--background-color-inverse)",
+  dotted:
+    "bg-[radial-gradient(circle_closest-side,currentColor_90%,transparent)] bg-size-[--spacing(3)_100%] bg-repeat-round",
+};
+---
+
+<div aria-hidden="true" class:list={[variants[variant], className]}><slot /></div>
