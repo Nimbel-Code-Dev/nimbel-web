@@ -5,6 +5,10 @@
   }
 }
 
+@utility fade-in {
+  --fade-in-from: none;
+}
+
 @utility fade-in-left {
   --fade-in-from: translateX(--spacing(-16));
 }
@@ -19,6 +23,7 @@
 
 /* Sin JS, al imprimir o con movimiento reducido, el contenido se ve sin animar */
 @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .fade-in,
   .fade-in-left,
   .fade-in-right,
   .fade-in-up {

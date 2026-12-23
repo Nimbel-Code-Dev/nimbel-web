@@ -1,10 +1,9 @@
 ---
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import Button from "@/components/ui/Button.astro";
 import DisplayTitle from "@/components/ui/DisplayTitle.astro";
-import heroDark from "@/assets/home/hero-keys-dark.png";
-import heroLight from "@/assets/home/hero-keys-light.png";
+import heroKeys from "@/assets/home/hero-keys.png";
 import { useTranslations, type Locale } from "@/i18n/utils";
 import { homeHref } from "@/utils/navigation";
 
@@ -15,24 +14,18 @@ const pricing = `${homeHref[locale] ?? "/"}#pricing`;
 
 <section
   id="hero"
-  class="relative isolate -mt-20 flex min-h-svh flex-col justify-end overflow-hidden bg-primary pt-40 pb-16 desktop:-mt-26 desktop:pb-24"
+  class="relative isolate -mt-20 flex min-h-svh flex-col justify-end overflow-hidden bg-primary bg-linear-to-b pt-40 pb-16 desktop:-mt-26 desktop:pb-24 dark:from-shade dark:to-elevated"
 >
-  <!-- lazy: the hidden theme's image is never downloaded -->
-  <Image
-    src={heroLight}
+  <Picture
+    src={heroKeys}
     alt=""
-    loading="lazy"
-    widths={[768, 1280]}
-    sizes="100vw"
-    class="absolute inset-0 -z-10 size-full object-cover dark:hidden"
-  />
-  <Image
-    src={heroDark}
-    alt=""
-    loading="lazy"
-    widths={[768, 1440]}
-    sizes="100vw"
-    class="absolute inset-0 -z-10 hidden size-full object-cover dark:block"
+    priority
+    formats={["avif"]}
+    fallbackFormat="webp"
+    quality={70}
+    widths={[768, 1280, 1920, 2560, 2880]}
+    sizes="(min-width: 48rem) max(100vw, 134svh), 67svh"
+    class="fade-in absolute inset-0 -z-10 size-full object-cover"
   />
   <div
     aria-hidden="true"
