@@ -6,21 +6,21 @@ import HeroKey from "@/components/home/hero/HeroKey.astro";
 ---
 
 <div aria-hidden="true" class="pointer-events-none @container-[size] absolute inset-0 -z-10">
-  <div class="absolute top-1/2 left-1/2 aspect-4/3 w-[max(100cqw,133.34cqh)] -translate-1/2">
+  <div class="absolute top-1/2 left-1/2 h-[calc(var(--keys-size)*0.75)] w-[max(100cqw,var(--keys-size))] -translate-1/2 [--keys-size:clamp(133.34cqh,100cqw,178cqh)]">
     <HeroKey
       src={keyN}
-      sizes="max(33vw, 44svh)"
-      class="fade-in-left top-0 left-0 w-[32.7%]"
+      sizes="clamp(44svh, 33vw, 59svh)"
+      class="fade-in-left top-0 left-0 w-[calc(var(--keys-size)*0.327)]"
     />
     <HeroKey
       src={keyLogo}
-      sizes="max(40vw, 54svh)"
-      class="fade-in top-[25.05%] left-[31.5%] w-[39.97%]"
+      sizes="clamp(54svh, 40vw, 72svh)"
+      class="fade-in top-[25.05%] left-1/2 w-[calc(var(--keys-size)*0.4)] -translate-x-[46.3%]"
     />
     <HeroKey
       src={keyC}
-      sizes="max(30vw, 40svh)"
-      class="fade-in-right right-0 bottom-0 w-[29.38%]"
+      sizes="clamp(40svh, 30vw, 53svh)"
+      class="fade-in-right right-0 bottom-0 w-[calc(var(--keys-size)*0.294)]"
     />
   </div>
 </div>
