@@ -1045,7 +1045,18 @@ export const en = {
       },
     },
     audit: {
-      title: "Software audit",
+      eyebrowNumber: "(06)",
+      eyebrow: "Software audit",
+      price: "€200",
+      terms: "excl. VAT · within a week",
+      discount: "We deduct it if you hire us for the first phase within the following month.",
+      cta: "Request your audit",
+      items: [
+        "Review of access and code",
+        "A test of the app",
+        "Report with our recommendation and the fixed price of the first phase",
+        "30-minute call to walk you through it",
+      ],
     },
     cases: {
       title: "We've done it before",

@@ -1043,7 +1043,18 @@ export const es = {
       },
     },
     audit: {
-      title: "Auditoría de software",
+      eyebrowNumber: "(06)",
+      eyebrow: "Auditoría de software",
+      price: "200 €",
+      terms: "sin IVA · en una semana",
+      discount: "Te los descontamos si contratas la primera fase en el mes siguiente.",
+      cta: "Pide tu auditoría",
+      items: [
+        "Revisión de los accesos y del código",
+        "Una prueba de la app",
+        "Informe con nuestra recomendación y el precio cerrado de la primera fase",
+        "Llamada de 30 minutos para explicártelo",
+      ],
     },
     cases: {
       title: "Ya lo hemos hecho",

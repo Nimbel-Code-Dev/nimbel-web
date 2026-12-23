@@ -1,7 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 
-export type CheckItemVariant = "badge" | "box";
+export type CheckItemVariant = "badge" | "box" | "plain";
 
 export type Props = {
   variant?: CheckItemVariant;
@@ -14,11 +14,19 @@ const { variant = "badge", checked = true, class: className } = Astro.props;
 const items: Record<CheckItemVariant, string> = {
   badge: "items-center gap-3 text-base leading-6",
   box: "items-start gap-4 text-base leading-7 tablet:gap-5 tablet:text-lg",
+  plain: "items-start gap-3 text-lg leading-7",
 };
 
 const marks: Record<CheckItemVariant, string> = {
   badge: "size-6 rounded-full",
   box: "size-7 rounded-lg",
+  plain: "h-7",
+};
+
+const checkedMarks: Record<CheckItemVariant, string> = {
+  badge: "bg-accent text-accent-foreground",
+  box: "bg-accent text-accent-foreground",
+  plain: "text-accent",
 };
 ---
 
@@ -28,7 +36,7 @@ const marks: Record<CheckItemVariant, string> = {
     class:list={[
       "flex shrink-0 items-center justify-center",
       marks[variant],
-      checked ? "bg-accent text-accent-foreground" : "border-2 border-strong",
+      checked ? checkedMarks[variant] : "border-2 border-strong",
     ]}
   >
     {checked && <Icon name="material-symbols:check" class="size-4" />}

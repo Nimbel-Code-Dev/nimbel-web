@@ -1,4 +1,7 @@
 ---
+import Button from "@/components/ui/Button.astro";
+import CheckItem from "@/components/ui/CheckItem.astro";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
 import Section from "@/components/ui/Section.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 
@@ -7,6 +10,17 @@ const t = useTranslations(locale);
 const audit = t("projectRescue", "audit");
 ---
 
-<Section id="audit">
-  <h2 id="audit-title" class="sr-only">{audit.title}</h2>
+<Section id="audit" divider="bottom" containerClass="grid items-start gap-x-grid-gutter gap-y-9 lg:grid-cols-[5fr_7fr]">
+  <div class="fade-in-left flex flex-col items-start">
+    <Eyebrow as="h2" id="audit-title" number={audit.eyebrowNumber} label={audit.eyebrow} />
+    <p class="mt-4 font-mortend text-4xl leading-none font-bold text-primary tablet:text-6xl desktop:text-8xl">
+      {audit.price}
+    </p>
+    <p class="mt-6 font-display text-lg leading-7 font-semibold text-secondary">{audit.terms}</p>
+    <p class="paragraph paragraph-md mt-4 max-w-md">{audit.discount}</p>
+    <Button href="#booking" class="mt-8">{audit.cta}</Button>
+  </div>
+  <ul class="fade-in-right divide-y divide-subtle border-y border-subtle">
+    {audit.items.map((item) => <CheckItem variant="plain" class="py-6">{item}</CheckItem>)}
+  </ul>
 </Section>
