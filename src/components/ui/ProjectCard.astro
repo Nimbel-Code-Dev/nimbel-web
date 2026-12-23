@@ -1,0 +1,83 @@
+---
+import { Icon } from "astro-icon/components";
+import TextLink from "@/components/ui/TextLink.astro";
+
+export type ProjectCardBackground = "elevated" | "primary";
+
+export type Props = {
+  category: string;
+  title: string;
+  href: string;
+  imageAlt: string;
+  linkLabel?: string;
+  linkAriaLabel?: string;
+  external?: boolean;
+  background?: ProjectCardBackground;
+  frameClass?: string;
+};
+
+const {
+  category,
+  title,
+  href,
+  imageAlt,
+  linkLabel,
+  linkAriaLabel,
+  external = false,
+  background = "elevated",
+  frameClass,
+} = Astro.props;
+
+const backgrounds: Record<ProjectCardBackground, string> = {
+  elevated: "bg-elevated",
+  primary: "bg-primary",
+};
+
+const linkTarget = external ? { target: "_blank", rel: "noopener" } : {};
+---
+
+<li class="fade-in-up group relative flex flex-col gap-5">
+  <div
+    role="img"
+    aria-label={imageAlt}
+    class:list={[
+      "relative flex items-center justify-center overflow-hidden rounded-lg border border-subtle transition-colors duration-200 group-hover:border-strong",
+      backgrounds[background],
+      frameClass,
+    ]}
+  >
+    <slot />
+  </div>
+  <div class="flex flex-col items-start gap-1">
+    <p class="paragraph paragraph-sm">{category}</p>
+    <h3 class="font-display text-xl leading-8 font-semibold text-primary">
+      {
+        linkLabel ? (
+          title
+        ) : (
+          <a
+            href={href}
+            {...linkTarget}
+            class="underline-offset-4 group-hover:underline after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-(--border-color-accent)"
+          >
+            {title}
+          </a>
+        )
+      }
+    </h3>
+    {
+      linkLabel && (
+        <TextLink
+          href={href}
+          underline="hover"
+          aria-label={linkAriaLabel}
+          class="group-hover:underline after:absolute after:inset-0"
+          {...linkTarget}
+        >
+          {linkLabel}
+          <Icon slot="icon-end" name="material-symbols:arrow-right-alt" />
+        </TextLink>
+      )
+    }
+  </div>
+</li>

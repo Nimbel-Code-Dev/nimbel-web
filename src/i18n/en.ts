@@ -778,6 +778,26 @@ export const en = {
       ],
     },
     cases: {
+      eyebrowNumber: "(06)",
+      eyebrow: "Cases",
+      title: "Apps we've built",
+      titleHighlight: "and rescued.",
+      link: "See the case",
+      famba: {
+        category: "Rescue · Healthcare",
+        title: "Mobile app, console for doctors and data analysis. 8,000 users in 4 EU countries.",
+        href: "/en/cases/famba/",
+        linkAriaLabel: "See the case: FAMBA",
+        imageAlt: "Two screens of the FAMBA app: choosing the dates of a trip to Brazil and the trip list",
+      },
+      newsup: {
+        category: "Rescue · Communications",
+        title: "It went through two providers until we took it into production.",
+        href: "/en/cases/newsup/",
+        linkAriaLabel: "See the case: NewsUp",
+        tabTitle: "NewsUp · Motorsport news",
+        imageAlt: "Front page of a motorsport news site built with NewsUp",
+      },
       headline: "Apps we've built and rescued",
       groups: [
         {

@@ -1,1 +1,67 @@
-<section id="cases"></section>
+---
+import { Image } from "astro:assets";
+import createTripScreen from "@/assets/app-development/famba-create-trip-screen.png";
+import tripsScreen from "@/assets/app-development/famba-trips-screen.png";
+import newsupPage from "@/assets/home/newsup-news-page.png";
+import BrowserMock from "@/components/ui/BrowserMock.astro";
+import FloatingPhone from "@/components/ui/FloatingPhone.astro";
+import ProjectCard from "@/components/ui/ProjectCard.astro";
+import Section from "@/components/ui/Section.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const cases = t("appDevelopment", "cases");
+const { famba, newsup } = cases;
+---
+
+<Section id="cases" background="elevated" divider="top">
+  <SectionHeading
+    id="cases-title"
+    number={cases.eyebrowNumber}
+    label={cases.eyebrow}
+    title={cases.title}
+    highlight={cases.titleHighlight}
+  />
+
+  <ul class="mt-12 grid gap-x-4 gap-y-6 lg:grid-cols-2 desktop:mt-18">
+    <ProjectCard
+      category={famba.category}
+      title={famba.title}
+      href={famba.href}
+      imageAlt={famba.imageAlt}
+      linkLabel={cases.link}
+      linkAriaLabel={famba.linkAriaLabel}
+      background="primary"
+      frameClass="aspect-9/10 tablet:aspect-8/7 lg:aspect-3/2"
+    >
+      <FloatingPhone
+        class="top-[11%] left-[7.5%] w-2/5 tablet:top-[6.5%] tablet:left-[12.5%] tablet:w-[35%] lg:top-[10%] lg:left-[23%] lg:w-[28%]"
+      >
+        <Image src={createTripScreen} alt="" widths={[240, 480, 720]} sizes="(min-width: 64rem) 13rem, 35vw" class="block size-full object-cover" />
+      </FloatingPhone>
+      <FloatingPhone
+        class="top-[11%] left-[52.5%] w-2/5 tablet:top-[6.5%] tablet:left-[52.5%] tablet:w-[35%] lg:top-[18%] lg:left-[55%] lg:w-[28%]"
+      >
+        <Image src={tripsScreen} alt="" widths={[240, 480, 720]} sizes="(min-width: 64rem) 13rem, 35vw" class="block size-full object-cover" />
+      </FloatingPhone>
+    </ProjectCard>
+    <ProjectCard
+      category={newsup.category}
+      title={newsup.title}
+      href={newsup.href}
+      imageAlt={newsup.imageAlt}
+      linkLabel={cases.link}
+      linkAriaLabel={newsup.linkAriaLabel}
+      background="primary"
+      frameClass="aspect-11/8 lg:aspect-3/2"
+    >
+      <div class="w-9/10 drop-shadow-2xl lg:w-4/5">
+        <BrowserMock title={newsup.tabTitle} url="newsup.ai">
+          <Image src={newsupPage} alt="" class="block aspect-9/5 w-full object-cover" />
+        </BrowserMock>
+      </div>
+    </ProjectCard>
+  </ul>
+</Section>

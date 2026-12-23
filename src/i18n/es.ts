@@ -776,6 +776,26 @@ export const es = {
       ],
     },
     cases: {
+      eyebrowNumber: "(06)",
+      eyebrow: "Casos",
+      title: "Apps que hemos creado",
+      titleHighlight: "y rescatado.",
+      link: "Ver el caso",
+      famba: {
+        category: "Rescate · Salud",
+        title: "App móvil, consola para doctores y análisis de datos. 8.000 usuarios en 4 países de la UE.",
+        href: "/casos/famba/",
+        linkAriaLabel: "Ver el caso de FAMBA",
+        imageAlt: "Dos pantallas de la app FAMBA: elegir las fechas de un viaje a Brasil y la lista de viajes",
+      },
+      newsup: {
+        category: "Rescate · Comunicación",
+        title: "Pasó por dos proveedores hasta que la llevamos a producción.",
+        href: "/casos/newsup/",
+        linkAriaLabel: "Ver el caso de NewsUp",
+        tabTitle: "NewsUp · Noticias del motor",
+        imageAlt: "Portada de un sitio de noticias del motor creado con NewsUp",
+      },
       headline: "Apps que hemos creado y rescatado",
       groups: [
         {

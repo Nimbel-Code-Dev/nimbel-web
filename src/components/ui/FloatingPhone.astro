@@ -8,6 +8,6 @@ export type Props = {
 const { class: className } = Astro.props;
 ---
 
-<div class:list={["absolute w-1/3 drop-shadow-2xl", className]}>
+<div class:list={["absolute drop-shadow-2xl", className]}>
   <PhoneMock><slot /></PhoneMock>
 </div>

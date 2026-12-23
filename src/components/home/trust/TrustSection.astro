@@ -3,9 +3,9 @@ import { Image } from "astro:assets";
 import homeScreen from "@/assets/home/famba-home-screen.png";
 import countryScreen from "@/assets/home/famba-country-screen.png";
 import newsupPage from "@/assets/home/newsup-news-page.png";
-import FloatingPhone from "@/components/home/trust/FloatingPhone.astro";
-import ProjectCard from "@/components/home/trust/ProjectCard.astro";
 import BrowserMock from "@/components/ui/BrowserMock.astro";
+import FloatingPhone from "@/components/ui/FloatingPhone.astro";
+import ProjectCard from "@/components/ui/ProjectCard.astro";
 import Section from "@/components/ui/Section.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
@@ -30,15 +30,29 @@ const newsup = t("trust", "newsup");
   />
 
   <ul class="mt-12 grid gap-x-4 gap-y-12 tablet:grid-cols-2 desktop:mt-18">
-    <ProjectCard category={famba.category} title={famba.title} href={famba.href} imageAlt={famba.imageAlt}>
-      <FloatingPhone class="top-[23.5%] left-[19%]">
+    <ProjectCard
+      category={famba.category}
+      title={famba.title}
+      href={famba.href}
+      imageAlt={famba.imageAlt}
+      external
+      frameClass="aspect-5/4"
+    >
+      <FloatingPhone class="w-1/3 top-[23.5%] left-[19%]">
         <Image src={countryScreen} alt="" class="block h-auto w-full -translate-y-[1.5%]" />
       </FloatingPhone>
-      <FloatingPhone class="top-[27.5%] left-[55%]">
+      <FloatingPhone class="w-1/3 top-[27.5%] left-[55%]">
         <Image src={homeScreen} alt="" class="block h-auto w-full" />
       </FloatingPhone>
     </ProjectCard>
-    <ProjectCard category={newsup.category} title={newsup.title} href={newsup.href} imageAlt={newsup.imageAlt}>
+    <ProjectCard
+      category={newsup.category}
+      title={newsup.title}
+      href={newsup.href}
+      imageAlt={newsup.imageAlt}
+      external
+      frameClass="aspect-5/4"
+    >
       <div class="w-4/5 drop-shadow-2xl">
         <BrowserMock title={newsup.tabTitle} url="newsup.ai">
           <Image src={newsupPage} alt="" class="block h-auto w-full" />
