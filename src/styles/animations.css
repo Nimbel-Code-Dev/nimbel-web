@@ -89,6 +89,22 @@
   }
 }
 
+@keyframes parallax {
+  to {
+    transform: translateY(var(--parallax-shift, 60%));
+  }
+}
+
+@utility parallax {
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: parallax linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+  }
+}
+
 @utility details-animated {
   &::details-content {
     display: grid;
