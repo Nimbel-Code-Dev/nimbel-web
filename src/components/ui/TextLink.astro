@@ -1,0 +1,35 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type TextLinkUnderline = "always" | "hover";
+
+type BaseProps = {
+  underline?: TextLinkUnderline;
+  class?: string;
+};
+type AsButton = Omit<HTMLAttributes<"button">, "class"> & { href?: undefined };
+type AsLink = Omit<HTMLAttributes<"a">, "class"> & { href: string };
+
+export type Props = BaseProps & (AsButton | AsLink);
+
+const { underline = "always", href, class: className, ...rest } = Astro.props;
+
+const underlines: Record<TextLinkUnderline, string> = {
+  always: "underline",
+  hover: "hover:underline",
+};
+
+const Tag = href === undefined ? "button" : "a";
+const attrs: Record<string, unknown> = href === undefined ? { type: "button", ...rest } : { href, ...rest };
+---
+
+<Tag
+  class:list={[
+    "focus-ring cursor-pointer font-display text-base font-semibold text-primary underline-offset-4",
+    underlines[underline],
+    className,
+  ]}
+  {...attrs}
+>
+  <slot />
+</Tag>

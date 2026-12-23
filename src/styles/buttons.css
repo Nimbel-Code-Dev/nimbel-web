@@ -1,8 +1,12 @@
+@utility focus-ring {
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-accent);
+}
+
 @utility btn {
   @apply relative inline-flex cursor-pointer items-center justify-center rounded
          font-display font-semibold whitespace-nowrap uppercase
          transition-colors duration-200
-         focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-accent)
+         focus-ring
          disabled:pointer-events-none disabled:opacity-40
          aria-disabled:pointer-events-none aria-disabled:opacity-40;
 }

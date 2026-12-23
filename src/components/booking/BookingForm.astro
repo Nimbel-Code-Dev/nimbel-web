@@ -1,0 +1,25 @@
+---
+import Button from "@/components/ui/Button.astro";
+import TextField from "@/components/ui/TextField.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const privacy = locale === "en" ? "/en/privacidad/" : "/privacidad/";
+---
+
+<form data-booking-view="details" data-booking-form hidden class="flex flex-col gap-6">
+  <div class="flex items-start justify-between gap-4">
+    <p data-booking-summary class="font-display text-lg font-semibold text-primary first-letter:uppercase"></p>
+    <TextLink data-booking-back>{t("booking", "changeSlot")}</TextLink>
+  </div>
+  <TextField label={t("booking", "nameLabel")} name="name" type="text" autocomplete="name" maxlength={100} required />
+  <TextField label={t("booking", "emailLabel")} name="email" type="email" autocomplete="email" maxlength={254} required />
+  <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+  <Button size="lg" type="submit" class="w-full" data-booking-submit>{t("booking", "confirm")}</Button>
+  <p class="text-sm text-secondary">
+    {t("booking", "privacyNote")}
+    <a href={privacy} class="underline underline-offset-4">{t("booking", "privacyLink")}</a>
+  </p>
+</form>

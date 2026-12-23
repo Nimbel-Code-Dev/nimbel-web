@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import keys from "@/assets/home/hero-keys-dark.png";
+import BookingCard from "@/components/booking/BookingCard.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+import { homeHref } from "@/utils/navigation";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const pricing = `${homeHref[locale] ?? "/"}#pricing`;
+---
+
+<section
+  id="booking"
+  aria-labelledby="booking-title"
+  class="dark scroll-mt-20 overflow-x-clip border-t border-subtle bg-primary py-16 desktop:scroll-mt-0 desktop:py-44"
+>
+  <div class="page-container grid items-start gap-x-grid-gutter gap-y-12 lg:grid-cols-2 desktop:grid-cols-[minmax(0,1fr)_35rem]">
+    <div class="flex min-w-0 flex-col items-start">
+      <Image
+        src={keys}
+        alt=""
+        widths={[576, 1152]}
+        sizes="(min-width: 40rem) 36rem, 100vw"
+        class="fade-in-left aspect-7/3 h-auto w-full max-w-xl object-cover object-center mix-blend-lighten mask-t-from-85% mask-t-to-96% mask-r-from-65% mask-r-to-86% mask-b-from-90% mask-b-to-100% mask-l-from-65% mask-l-to-95%"
+      />
+      <h2
+        id="booking-title"
+        class="fade-in-left mt-8 font-mortend text-2xl leading-8 font-bold tracking-[0.01em] uppercase text-primary tablet:text-3xl tablet:leading-10 desktop:mt-12 desktop:text-4xl desktop:leading-12"
+      >
+        <span class="block">{t("booking", "title")}</span>
+        <span class="block text-secondary">{t("booking", "titleHighlight")}</span>
+      </h2>
+      <p class="fade-in-left mt-6 max-w-140 text-lg/relaxed text-secondary">{t("booking", "subtitle")}</p>
+      <TextLink href={pricing} underline="hover" class="fade-in-left mt-6">
+        {t("booking", "pricingLink")}&nbsp;<Icon name="material-symbols:arrow-right-alt" class="ml-1 inline-block size-5" />
+      </TextLink>
+    </div>
+
+    <BookingCard />
+  </div>
+</section>

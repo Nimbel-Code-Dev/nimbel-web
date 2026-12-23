@@ -1,0 +1,9 @@
+---
+export type Props = {
+  class?: string;
+};
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={["rounded-md bg-elevated motion-safe:animate-pulse", className]}></div>

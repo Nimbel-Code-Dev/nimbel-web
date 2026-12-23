@@ -1,0 +1,24 @@
+---
+export type SlotButtonVariant = "day" | "time";
+
+export type Props = {
+  variant: SlotButtonVariant;
+};
+
+const { variant } = Astro.props;
+
+const variants: Record<SlotButtonVariant, string> = {
+  day: "flex h-16 flex-col items-center justify-center",
+  time: "h-11 text-base font-medium",
+};
+---
+
+<button
+  type="button"
+  class:list={[
+    "focus-ring cursor-pointer rounded-md border border-subtle font-display text-primary transition-colors duration-200 hover:border-strong aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-foreground",
+    variants[variant],
+  ]}
+>
+  <slot />
+</button>

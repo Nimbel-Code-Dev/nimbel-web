@@ -43,7 +43,7 @@ const hasIconEnd = Astro.slots.has("icon-end");
 const Tag = href === undefined ? "button" : "a";
 const tagAttrs =
   href === undefined
-    ? { type: "button", disabled }
+    ? { type: rest.type ?? "button", disabled }
     : { href: disabled ? undefined : href, "aria-disabled": disabled || undefined, tabindex: disabled ? -1 : undefined };
 const attrs: Record<string, unknown> = { ...rest, ...tagAttrs };
 ---

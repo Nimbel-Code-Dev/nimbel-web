@@ -3,7 +3,7 @@ import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
 import icon from "astro-icon";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig } from "astro/config";
+import { defineConfig, envField } from "astro/config";
 import path from "node:path";
 
 export default defineConfig({
@@ -13,6 +13,12 @@ export default defineConfig({
   // Estático: con output "server" las imágenes van por /_image y dan 404 en Vercel
   // Sin Vercel Web Analytics: la analítica es Umami (decisiones.md, 2026-11-15)
   adapter: vercel(),
+  env: {
+    schema: {
+      CALENDLY_API_TOKEN: envField.string({ context: "server", access: "secret" }),
+      CALENDLY_EVENT_TYPE_URI: envField.string({ context: "server", access: "secret" }),
+    },
+  },
   integrations: [
     // privacidad y los formularios de consultoría IA son noindex: fuera del sitemap
     sitemap({

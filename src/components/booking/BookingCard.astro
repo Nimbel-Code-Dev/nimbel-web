@@ -1,0 +1,55 @@
+---
+import { Image } from "astro:assets";
+import ruben from "@/assets/people/Ruben.jpg";
+import BookingConfirmation from "@/components/booking/BookingConfirmation.astro";
+import BookingForm from "@/components/booking/BookingForm.astro";
+import BookingPicker from "@/components/booking/BookingPicker.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const calendlyUrl = "https://calendly.com/ruben-nimbel/meeting";
+const messages = ["empty", "error", "taken"] as const;
+---
+
+<div
+  data-booking
+  data-locale={locale}
+  aria-busy="true"
+  class="fade-in-right flex w-full min-w-0 flex-col gap-8 rounded-xl border border-subtle p-5 tablet:p-9"
+>
+  <div class="flex items-center gap-4 border-b border-subtle pb-6 tablet:gap-5 tablet:pb-7">
+    <Image
+      src={ruben}
+      alt=""
+      width={80}
+      height={80}
+      densities={[1, 2]}
+      class="size-16 shrink-0 rounded-full object-cover grayscale tablet:size-20"
+    />
+    <div class="flex min-w-0 flex-col gap-1">
+      <p class="font-display text-lg leading-6 font-semibold text-primary tablet:text-xl tablet:leading-7">
+        {t("booking", "hostName")}
+      </p>
+      <p class="text-base text-secondary">{t("booking", "hostRole")}</p>
+    </div>
+  </div>
+
+  <BookingPicker />
+  <BookingForm />
+  <BookingConfirmation />
+
+  <div role="status" class="contents">
+    {messages.map((id) => <p data-booking-message={id} hidden class="text-base text-primary">{t("booking", id)}</p>)}
+  </div>
+  <TextLink data-booking-fallback hidden href={calendlyUrl} target="_blank" rel="noopener noreferrer">
+    {t("booking", "fallback")}
+  </TextLink>
+</div>
+
+<script>
+  import { initBooking } from "@/scripts/booking";
+
+  initBooking();
+</script>
