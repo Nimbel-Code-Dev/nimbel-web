@@ -1,8 +1,8 @@
 ---
 import { Icon } from "astro-icon/components";
-import CasePhoto from "@/components/home/cases/CasePhoto.astro";
-import CaseQuote from "@/components/home/cases/CaseQuote.astro";
-import CaseThumb from "@/components/home/cases/CaseThumb.astro";
+import TestimonialPhoto from "@/components/home/testimonials/TestimonialPhoto.astro";
+import TestimonialQuote from "@/components/home/testimonials/TestimonialQuote.astro";
+import TestimonialThumb from "@/components/home/testimonials/TestimonialThumb.astro";
 import IconButton from "@/components/ui/IconButton.astro";
 import Section from "@/components/ui/Section.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
@@ -13,26 +13,26 @@ const t = useTranslations(locale);
 const items = t("testimonials", "items");
 ---
 
-<Section id="cases">
+<Section id="testimonials">
   <SectionHeading
-    id="cases-title"
-    number={t("cases", "eyebrowNumber")}
-    label={t("cases", "eyebrow")}
-    title={t("cases", "title")}
-    highlight={t("cases", "titleHighlight")}
+    id="testimonials-title"
+    number={t("testimonials", "eyebrowNumber")}
+    label={t("testimonials", "eyebrow")}
+    title={t("testimonials", "title")}
+    highlight={t("testimonials", "titleHighlight")}
   />
 
   <div
     role="group"
     aria-roledescription="carousel"
-    aria-label={t("cases", "carouselLabel")}
-    data-cases-carousel
+    aria-label={t("testimonials", "carouselLabel")}
+    data-testimonials-carousel
     class="fade-in-up mt-12 grid overflow-hidden rounded-xl bg-elevated tablet:grid-cols-[8fr_17fr] desktop:mt-16"
   >
     <div class="relative aspect-square tablet:aspect-auto">
       {
         items.map(({ photo, photoAlt }, i) => (
-          <CasePhoto photo={photo} alt={photoAlt} active={i === 0} showProgress={items.length > 1} />
+          <TestimonialPhoto photo={photo} alt={photoAlt} active={i === 0} showProgress={items.length > 1} />
         ))
       }
     </div>
@@ -42,10 +42,10 @@ const items = t("testimonials", "items");
         <path d="M9 0h12l-7 24H0zM30 0h12l-7 24H21z"></path>
       </svg>
 
-      <div class="mt-8 grid flex-1 desktop:mt-14" data-case-live aria-live="off">
+      <div class="mt-8 grid flex-1 desktop:mt-14" data-testimonial-live aria-live="off">
         {
           items.map(({ id, name, role, excerpt }, i) => (
-            <CaseQuote id={id} name={name} role={role} excerpt={excerpt} active={i === 0} />
+            <TestimonialQuote id={id} name={name} role={role} excerpt={excerpt} active={i === 0} />
           ))
         }
       </div>
@@ -55,17 +55,17 @@ const items = t("testimonials", "items");
           <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
             <div class="flex flex-wrap items-center gap-3">
               {items.map(({ name, photo }, i) => (
-                <CaseThumb photo={photo} label={t("cases", "selectLabel").replace("{name}", name)} active={i === 0} />
+                <TestimonialThumb photo={photo} label={t("testimonials", "selectLabel").replace("{name}", name)} active={i === 0} />
               ))}
               <p class="font-display text-sm font-medium text-secondary">
-                <span data-case-current>1</span> / {items.length}
+                <span data-testimonial-current>1</span> / {items.length}
               </p>
             </div>
             <div class="flex gap-2">
-              <IconButton data-case-previous label={t("cases", "previousLabel")}>
+              <IconButton data-testimonial-previous label={t("testimonials", "previousLabel")}>
                 <Icon name="material-symbols:arrow-left-alt" />
               </IconButton>
-              <IconButton data-case-next variant="primary" label={t("cases", "nextLabel")}>
+              <IconButton data-testimonial-next variant="primary" label={t("testimonials", "nextLabel")}>
                 <Icon name="material-symbols:arrow-right-alt" />
               </IconButton>
             </div>
@@ -77,6 +77,6 @@ const items = t("testimonials", "items");
 </Section>
 
 <script>
-  import { initCasesCarousel } from "@/scripts/casesCarousel";
-  document.addEventListener("astro:page-load", initCasesCarousel);
+  import { initTestimonialsCarousel } from "@/scripts/testimonialsCarousel";
+  document.addEventListener("astro:page-load", initTestimonialsCarousel);
 </script>

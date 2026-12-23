@@ -2,6 +2,10 @@
 
 Registro cronológico, la más reciente arriba. Formato: `### AAAA-MM-DD — título`, qué se decidió y por qué.
 
+### 2026-12-23 — Las migas de pan de los casos apuntan a `#cases`
+**Qué**: en las páginas de caso (ES y EN), el segundo nivel del BreadcrumbList pasa de `/#casos` a `/#cases`, el ancla de la sección de casos de la home. El carrusel de testimonios, que usaba `#cases`, pasa a `#testimonials`.
+**Por qué**: `#casos` ya no existía en la home del rediseño, así que el enlace de los datos estructurados no llevaba a ninguna sección.
+
 ### 2026-12-16 — Demo animada en /consultoria-ia/
 **Qué**: antes de «¿Para quién es?» se añade la sección «Míralo con un ejemplo»: un dibujo animado con cuatro escenas (la IA no conoce la empresa, lee solo lo que se elige, monta el segundo cerebro y responde con su fuente). Los textos están en el HTML. La empresa y los datos son inventados y la sección lo dice. Solo cuenta el piloto, no la incorporación del equipo. No cambian el title, la meta, el H1, la keyword ni el precio.
 **Por qué**: decisión de Rubén. Resume la presentación de ventas del segundo cerebro, porque la página explicaba el producto solo con texto. Se descartaron enseñar solo el antes y el después, que no cuenta cómo se llega, y enlazar la presentación entera, que es larga y saca a la gente de la página.

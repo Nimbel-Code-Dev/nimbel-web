@@ -99,7 +99,7 @@ export const es = {
     closing: "No necesitas aprender a programar ni contratar un CTO.",
     closingHighlight: "Necesitas a alguien que se haga cargo.",
   },
-  trust: {
+  cases: {
     eyebrowNumber: "(04)",
     eyebrow: "Por qué confiar",
     title: "Ya lo hemos hecho",
@@ -137,16 +137,6 @@ export const es = {
         description: "La construimos contigo y seguimos a tu lado después del lanzamiento.",
       },
     ],
-  },
-  cases: {
-    eyebrowNumber: "(06)",
-    eyebrow: "Casos reales",
-    title: "Lo que consiguen",
-    titleHighlight: "nuestros clientes.",
-    carouselLabel: "Testimonios de clientes",
-    selectLabel: "Ver el caso de {name}",
-    previousLabel: "Caso anterior",
-    nextLabel: "Caso siguiente",
   },
   pricing: {
     eyebrowNumber: "(07)",
@@ -399,6 +389,14 @@ export const es = {
     ],
   },
   testimonials: {
+    eyebrowNumber: "(06)",
+    eyebrow: "Casos reales",
+    title: "Lo que consiguen",
+    titleHighlight: "nuestros clientes.",
+    carouselLabel: "Testimonios de clientes",
+    selectLabel: "Ver el caso de {name}",
+    previousLabel: "Caso anterior",
+    nextLabel: "Caso siguiente",
     headline: "Lo que dicen nuestros clientes",
     ariaLabel: "Carrusel de testimonios",
     starsAriaLabel: "5 de 5 estrellas",
@@ -1057,7 +1055,26 @@ export const es = {
       ],
     },
     cases: {
-      title: "Ya lo hemos hecho",
+      eyebrowNumber: "(07)",
+      eyebrow: "Ya lo hemos hecho",
+      title: "Proyectos que",
+      titleHighlight: "llegaron a medias.",
+      link: "Ver el caso",
+      famba: {
+        category: "Salud · Hospital Clínic",
+        title: "Casi dos años con otro proveedor. En tres meses, la primera versión.",
+        href: "/casos/famba/",
+        linkAriaLabel: "Ver el caso de FAMBA",
+        imageAlt: "Pantalla de la app FAMBA con la ficha sanitaria de Brasil",
+      },
+      newsup: {
+        category: "Comunicación · RRPP",
+        title: "Dos proveedores después, en producción y creciendo.",
+        href: "/casos/newsup/",
+        linkAriaLabel: "Ver el caso de NewsUp",
+        tabTitle: "NewsUp · Noticias del motor",
+        imageAlt: "Portada de un sitio de noticias del motor creado con NewsUp",
+      },
     },
     faq: {
       eyebrowNumber: "(08)",

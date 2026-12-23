@@ -1,0 +1,123 @@
+---
+import { Image } from "astro:assets";
+import newsupPage from "@/assets/home/newsup-news-page.png";
+import BrowserMock from "@/components/ui/BrowserMock.astro";
+import ProjectCard, { type ProjectCardBackground } from "@/components/ui/ProjectCard.astro";
+import Section, { type SectionBackground, type SectionDivider } from "@/components/ui/Section.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+
+export type CasesLayout = "tall" | "wide";
+
+export type CaseText = {
+  category: string;
+  title: string;
+  href: string;
+  imageAlt: string;
+  linkAriaLabel?: string;
+};
+
+export type Props = {
+  number: string;
+  label: string;
+  title: string;
+  highlight: string;
+  subtitle?: string;
+  famba: CaseText;
+  newsup: CaseText & { tabTitle: string };
+  linkLabel?: string;
+  background?: Extract<SectionBackground, "primary" | "elevated">;
+  divider?: SectionDivider;
+  layout?: CasesLayout;
+};
+
+const {
+  number,
+  label,
+  title,
+  highlight,
+  subtitle,
+  famba,
+  newsup,
+  linkLabel,
+  background = "elevated",
+  divider,
+  layout = "wide",
+} = Astro.props;
+
+const cardBackgrounds: Record<NonNullable<Props["background"]>, ProjectCardBackground> = {
+  primary: "elevated",
+  elevated: "primary",
+};
+
+const grids: Record<CasesLayout, string> = {
+  tall: "gap-y-12 tablet:grid-cols-2",
+  wide: "gap-y-6 lg:grid-cols-2",
+};
+
+const phoneFrames: Record<CasesLayout, string> = {
+  tall: "aspect-5/4",
+  wide: "aspect-9/10 tablet:aspect-8/7 lg:aspect-3/2",
+};
+
+const browserFrames: Record<CasesLayout, string> = {
+  tall: "aspect-5/4",
+  wide: "aspect-11/8 lg:aspect-3/2",
+};
+
+const browsers: Record<CasesLayout, string> = {
+  tall: "w-4/5",
+  wide: "w-9/10 lg:w-4/5",
+};
+
+const pages: Record<CasesLayout, string> = {
+  tall: "h-auto",
+  wide: "aspect-9/5 object-cover",
+};
+---
+
+<Section id="cases" background={background} divider={divider}>
+  <SectionHeading
+    id="cases-title"
+    number={number}
+    label={label}
+    title={title}
+    highlight={highlight}
+    subtitle={subtitle}
+    layout={subtitle ? "split-end" : "stacked"}
+    titleClass={subtitle && "max-w-3xl"}
+    subtitleClass="max-w-104 desktop:mr-10"
+  />
+
+  <ul class:list={["mt-12 grid gap-x-4 desktop:mt-18", grids[layout]]}>
+    <ProjectCard
+      category={famba.category}
+      title={famba.title}
+      href={famba.href}
+      imageAlt={famba.imageAlt}
+      linkLabel={linkLabel}
+      linkAriaLabel={famba.linkAriaLabel}
+      external={famba.href.startsWith("http")}
+      background={cardBackgrounds[background]}
+      frameClass={phoneFrames[layout]}
+    >
+      <slot name="phones" />
+    </ProjectCard>
+    <ProjectCard
+      category={newsup.category}
+      title={newsup.title}
+      href={newsup.href}
+      imageAlt={newsup.imageAlt}
+      linkLabel={linkLabel}
+      linkAriaLabel={newsup.linkAriaLabel}
+      external={newsup.href.startsWith("http")}
+      background={cardBackgrounds[background]}
+      frameClass={browserFrames[layout]}
+    >
+      <div class:list={["drop-shadow-2xl", browsers[layout]]}>
+        <BrowserMock title={newsup.tabTitle} url="newsup.ai">
+          <Image src={newsupPage} alt="" class:list={["block w-full", pages[layout]]} />
+        </BrowserMock>
+      </div>
+    </ProjectCard>
+  </ul>
+</Section>

@@ -1,14 +1,14 @@
 ---
 import BenefitsSection from "@/components/home/benefits/BenefitsSection.astro";
 import BookingSection from "@/components/booking/BookingSection.astro";
-import CasesSection from "@/components/home/cases/CasesSection.astro";
 import ClientsSection from "@/components/home/ClientsSection.astro";
 import FaqSection from "@/components/faq/FaqSection.astro";
 import HeroSection from "@/components/home/hero/HeroSection.astro";
+import HomeCasesSection from "@/components/home/HomeCasesSection.astro";
 import PricingSection from "@/components/home/pricing/PricingSection.astro";
 import ProblemSection from "@/components/home/problem/ProblemSection.astro";
 import StepsSection from "@/components/home/steps/StepsSection.astro";
-import TrustSection from "@/components/home/trust/TrustSection.astro";
+import TestimonialsSection from "@/components/home/testimonials/TestimonialsSection.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 import Layout from "@/layouts/Layout.astro";
 import { buildFaqPage } from "@/utils/faq";
@@ -38,9 +38,9 @@ const graph = [buildFaqPage(pageUrl, locale, faqItems)];
   <ClientsSection />
   <ProblemSection />
   <BenefitsSection />
-  <TrustSection />
+  <HomeCasesSection />
   <StepsSection />
-  <CasesSection />
+  <TestimonialsSection />
   <PricingSection />
   <FaqSection number={t("faq", "eyebrowNumber")} items={faqItems} />
   <BookingSection slot="booking" />

@@ -99,7 +99,7 @@ export const en = {
     closing: "You don't need to learn to code or hire a CTO.",
     closingHighlight: "You need someone to take charge.",
   },
-  trust: {
+  cases: {
     eyebrowNumber: "(04)",
     eyebrow: "Why trust us",
     title: "We've already done it",
@@ -137,16 +137,6 @@ export const en = {
         description: "We build it with you and stay by your side after launch.",
       },
     ],
-  },
-  cases: {
-    eyebrowNumber: "(06)",
-    eyebrow: "Real cases",
-    title: "What our clients",
-    titleHighlight: "achieve.",
-    carouselLabel: "Client testimonials",
-    selectLabel: "View {name}'s case",
-    previousLabel: "Previous case",
-    nextLabel: "Next case",
   },
   pricing: {
     eyebrowNumber: "(07)",
@@ -402,6 +392,14 @@ export const en = {
     ],
   },
   testimonials: {
+    eyebrowNumber: "(06)",
+    eyebrow: "Real cases",
+    title: "What our clients",
+    titleHighlight: "achieve.",
+    carouselLabel: "Client testimonials",
+    selectLabel: "View {name}'s case",
+    previousLabel: "Previous case",
+    nextLabel: "Next case",
     headline: "What our clients say",
     ariaLabel: "Testimonials carousel",
     starsAriaLabel: "5 out of 5 stars",
@@ -1059,7 +1057,26 @@ export const en = {
       ],
     },
     cases: {
-      title: "We've done it before",
+      eyebrowNumber: "(07)",
+      eyebrow: "We've done it before",
+      title: "Projects that came to us",
+      titleHighlight: "half-finished.",
+      link: "See the case",
+      famba: {
+        category: "Healthcare · Hospital Clínic",
+        title: "Almost two years with another provider. In three months, the first version.",
+        href: "/en/cases/famba/",
+        linkAriaLabel: "See the case: FAMBA",
+        imageAlt: "FAMBA app screen showing the health profile for Brazil",
+      },
+      newsup: {
+        category: "Communications · PR",
+        title: "Two providers later, in production and growing.",
+        href: "/en/cases/newsup/",
+        linkAriaLabel: "See the case: NewsUp",
+        tabTitle: "NewsUp · Motorsport news",
+        imageAlt: "Front page of a motorsport news site built with NewsUp",
+      },
     },
     faq: {
       eyebrowNumber: "(08)",

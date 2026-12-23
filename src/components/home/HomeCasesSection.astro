@@ -1,0 +1,32 @@
+---
+import { Image } from "astro:assets";
+import countryScreen from "@/assets/home/famba-country-screen.png";
+import homeScreen from "@/assets/home/famba-home-screen.png";
+import CasesSection from "@/components/cases/CasesSection.astro";
+import FloatingPhone from "@/components/ui/FloatingPhone.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+---
+
+<CasesSection
+  number={t("cases", "eyebrowNumber")}
+  label={t("cases", "eyebrow")}
+  title={t("cases", "title")}
+  highlight={t("cases", "titleHighlight")}
+  subtitle={t("cases", "subtitle")}
+  famba={t("cases", "famba")}
+  newsup={t("cases", "newsup")}
+  background="primary"
+  layout="tall"
+>
+  <Fragment slot="phones">
+    <FloatingPhone class="top-[23.5%] left-[19%] w-1/3">
+      <Image src={countryScreen} alt="" class="block h-auto w-full -translate-y-[1.5%]" />
+    </FloatingPhone>
+    <FloatingPhone class="top-[27.5%] left-[55%] w-1/3">
+      <Image src={homeScreen} alt="" class="block h-auto w-full" />
+    </FloatingPhone>
+  </Fragment>
+</CasesSection>

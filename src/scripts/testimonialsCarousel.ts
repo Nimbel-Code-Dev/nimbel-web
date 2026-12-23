@@ -1,10 +1,10 @@
-export function initCasesCarousel(): void {
-  document.querySelectorAll<HTMLElement>("[data-cases-carousel]").forEach((root) => {
-    const slides = [...root.querySelectorAll<HTMLElement>("[data-case-slide]")];
-    const photos = [...root.querySelectorAll<HTMLElement>("[data-case-photo]")];
-    const thumbs = [...root.querySelectorAll<HTMLButtonElement>("[data-case-thumb]")];
-    const current = root.querySelector<HTMLElement>("[data-case-current]");
-    const live = root.querySelector<HTMLElement>("[data-case-live]");
+export function initTestimonialsCarousel(): void {
+  document.querySelectorAll<HTMLElement>("[data-testimonials-carousel]").forEach((root) => {
+    const slides = [...root.querySelectorAll<HTMLElement>("[data-testimonial-slide]")];
+    const photos = [...root.querySelectorAll<HTMLElement>("[data-testimonial-photo]")];
+    const thumbs = [...root.querySelectorAll<HTMLButtonElement>("[data-testimonial-thumb]")];
+    const current = root.querySelector<HTMLElement>("[data-testimonial-current]");
+    const live = root.querySelector<HTMLElement>("[data-testimonial-live]");
     let index = 0;
 
     const show = (next: number) => {
@@ -27,10 +27,10 @@ export function initCasesCarousel(): void {
     };
 
     thumbs.forEach((thumb, i) => thumb.addEventListener("click", () => showByUser(i)));
-    root.querySelector("[data-case-previous]")?.addEventListener("click", () => showByUser(index - 1));
-    root.querySelector("[data-case-next]")?.addEventListener("click", () => showByUser(index + 1));
+    root.querySelector("[data-testimonial-previous]")?.addEventListener("click", () => showByUser(index - 1));
+    root.querySelector("[data-testimonial-next]")?.addEventListener("click", () => showByUser(index + 1));
     root.addEventListener("animationend", ({ target }) => {
-      if (!(target as HTMLElement).matches("[data-case-progress]")) return;
+      if (!(target as HTMLElement).matches("[data-testimonial-progress]")) return;
       live?.setAttribute("aria-live", "off");
       show(index + 1);
     });

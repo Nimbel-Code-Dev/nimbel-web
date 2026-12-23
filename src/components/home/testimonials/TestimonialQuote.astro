@@ -1,5 +1,5 @@
 ---
-import CaseSlide from "@/components/home/cases/CaseSlide.astro";
+import TestimonialSlide from "@/components/home/testimonials/TestimonialSlide.astro";
 
 export type Props = {
   id: string;
@@ -12,10 +12,10 @@ export type Props = {
 const { id, name, role, excerpt, active } = Astro.props;
 ---
 
-<CaseSlide
+<TestimonialSlide
   as="figure"
   id={`testimonial-card-${id}`}
-  data-case-slide
+  data-testimonial-slide
   active={active}
   class="col-start-1 row-start-1 flex scroll-mt-32 flex-col justify-between gap-10"
 >
@@ -28,4 +28,4 @@ const { id, name, role, excerpt, active } = Astro.props;
     <span class="font-display text-lg leading-6 font-semibold text-primary">{name}</span>
     <span class="paragraph paragraph-sm">{role}</span>
   </figcaption>
-</CaseSlide>
+</TestimonialSlide>

@@ -1,0 +1,36 @@
+---
+import { Image } from "astro:assets";
+import createTripScreen from "@/assets/app-development/famba-create-trip-screen.png";
+import tripsScreen from "@/assets/app-development/famba-trips-screen.png";
+import CasesSection from "@/components/cases/CasesSection.astro";
+import FloatingPhone from "@/components/ui/FloatingPhone.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const cases = t("appDevelopment", "cases");
+---
+
+<CasesSection
+  number={cases.eyebrowNumber}
+  label={cases.eyebrow}
+  title={cases.title}
+  highlight={cases.titleHighlight}
+  famba={cases.famba}
+  newsup={cases.newsup}
+  linkLabel={cases.link}
+  divider="top"
+>
+  <Fragment slot="phones">
+    <FloatingPhone
+      class="top-[11%] left-[7.5%] w-2/5 tablet:top-[6.5%] tablet:left-[12.5%] tablet:w-[35%] lg:top-[10%] lg:left-[23%] lg:w-[28%]"
+    >
+      <Image src={createTripScreen} alt="" widths={[240, 480, 720]} sizes="(min-width: 64rem) 13rem, 35vw" class="block size-full object-cover" />
+    </FloatingPhone>
+    <FloatingPhone
+      class="top-[11%] left-[52.5%] w-2/5 tablet:top-[6.5%] tablet:left-[52.5%] tablet:w-[35%] lg:top-[18%] lg:left-[55%] lg:w-[28%]"
+    >
+      <Image src={tripsScreen} alt="" widths={[240, 480, 720]} sizes="(min-width: 64rem) 13rem, 35vw" class="block size-full object-cover" />
+    </FloatingPhone>
+  </Fragment>
+</CasesSection>
