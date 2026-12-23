@@ -1,10 +1,6 @@
 ---
 import { useTranslations, type Locale } from "@/i18n/utils";
-import {
-  ctaHref,
-  homeHref,
-  navLinks as navLinkConfig,
-} from "@/utils/navigation";
+import { homeHref, navLinks as navLinkConfig } from "@/utils/navigation";
 import Button from "./ui/Button.astro";
 import HamburgerButton from "./ui/HamburgerButton.astro";
 import Logo from "./ui/Logo.astro";
@@ -14,9 +10,10 @@ import MobileMenu from "./MobileMenu.astro";
 export type Props = {
   // Same as the Layout's: needed when the other language has a different slug
   alternates?: { es: string; en?: string };
+  ctaHref: string;
 };
 
-const { alternates } = Astro.props;
+const { alternates, ctaHref } = Astro.props;
 const locale = (Astro.currentLocale ?? "es") as Locale;
 const t = useTranslations(locale);
 const otherLocale: Locale = locale === "es" ? "en" : "es";
@@ -29,7 +26,6 @@ const navLinks = navLinkConfig.map((link) => ({
   href: link.href[locale] ?? undefined,
 }));
 const home = homeHref[locale] ?? "/";
-const cta = ctaHref[locale] ?? home;
 
 // Without a translated version, the language switch goes to the other home
 const alternateUrl = alternates
@@ -69,7 +65,7 @@ const alternateUrl = alternates
 
     <div class="flex items-center gap-4">
       <ThemeToggle />
-      <Button href={cta} size="sm" class="max-tablet:hidden desktop:btn-lg">
+      <Button href={ctaHref} size="sm" class="max-tablet:hidden desktop:btn-lg">
         {t("navbar", "cta")}
       </Button>
       <HamburgerButton
@@ -85,7 +81,7 @@ const alternateUrl = alternates
     locale={locale}
     currentPage={currentPage}
     alternateUrl={alternateUrl}
-    ctaHref={cta}
+    ctaHref={ctaHref}
   />
 </div>
 

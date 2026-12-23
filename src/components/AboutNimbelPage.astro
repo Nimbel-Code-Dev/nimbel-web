@@ -1,4 +1,5 @@
 ---
+import BookingSection from "@/components/BookingSection.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 import Layout from "@/layouts/Layout.astro";
 
@@ -87,4 +88,5 @@ const graph = [
       </div>
     </div>
   </section>
+  <BookingSection slot="booking" />
 </Layout>

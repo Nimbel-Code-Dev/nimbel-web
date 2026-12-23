@@ -41,8 +41,8 @@ const highlightedHeadline = highlightText(
 ---
 
 <section
-  id="contact"
-  class="w-full bg-nimbel-text py-16 sm:py-20 lg:py-24"
+  id="booking"
+  class="scroll-mt-20 desktop:scroll-mt-8 w-full bg-nimbel-text py-16 sm:py-20 lg:py-24"
 >
   <div class="mx-auto w-full max-w-7xl px-6 sm:px-12 lg:px-16">
     <!-- Headline -->
@@ -132,7 +132,7 @@ const highlightedHeadline = highlightText(
         observer.disconnect();
       }
     }, { threshold: 0.1 });
-    var target = document.getElementById('contact');
+    var target = document.getElementById('booking');
     if (target) observer.observe(target);
 
     // Cuando Calendly confirma una reserva, se cuenta como evento en Umami

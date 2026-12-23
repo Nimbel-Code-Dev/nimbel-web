@@ -5,11 +5,10 @@ import Button from "@/components/ui/Button.astro";
 import heroDark from "@/assets/home/hero-keys-dark.png";
 import heroLight from "@/assets/home/hero-keys-light.png";
 import { useTranslations, type Locale } from "@/i18n/utils";
-import { ctaHref, homeHref } from "@/utils/navigation";
+import { homeHref } from "@/utils/navigation";
 
 const locale = (Astro.currentLocale ?? "es") as Locale;
 const t = useTranslations(locale);
-const cta = ctaHref[locale] ?? "/";
 const pricing = `${homeHref[locale] ?? "/"}#pricing`;
 ---
 
@@ -51,7 +50,7 @@ const pricing = `${homeHref[locale] ?? "/"}#pricing`;
       {t("hero", "subtitle")}
     </p>
     <div class="flex flex-wrap items-center">
-      <Button href={cta} variant="primary" size="lg">{t("hero", "cta")}</Button>
+      <Button href="#booking" variant="primary" size="lg">{t("hero", "cta")}</Button>
       <Button href={pricing} variant="text" size="md" class="normal-case!">
         {t("hero", "pricingLink")}
         <Icon slot="icon-end" name="material-symbols:arrow-forward" />

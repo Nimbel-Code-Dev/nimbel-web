@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import BookingSection from "@/components/BookingSection.astro";
 import Layout from "@/layouts/Layout.astro";
 
 // /blog/: listado de artículos en español. Sin keyword principal, como las páginas de caso (decisiones.md, 2026-11-07)
@@ -71,4 +72,5 @@ const graph = [
       </ul>
     </div>
   </section>
+  <BookingSection slot="booking" />
 </Layout>

@@ -82,7 +82,7 @@
 
 /* Base styles */
 html {
-  @apply bg-primary text-nimbel-text;
+  @apply bg-primary text-nimbel-text motion-safe:scroll-smooth;
 }
 
 body {

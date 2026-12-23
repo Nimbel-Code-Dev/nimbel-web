@@ -3,9 +3,14 @@ import { Icon } from "astro-icon/components";
 import Button from "@/components/ui/Button.astro";
 import Logo from "@/components/ui/Logo.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
-import { ctaHref, homeHref } from "@/utils/navigation";
+import { homeHref } from "@/utils/navigation";
 import { socialNetworks } from "@/utils/socialNetworks";
 
+export type Props = {
+  ctaHref: string;
+};
+
+const { ctaHref } = Astro.props;
 const locale = (Astro.currentLocale ?? "es") as Locale;
 const t = useTranslations(locale);
 const nav = t("footer", "nav");
@@ -15,7 +20,6 @@ const copyright = t("footer", "copyright").replace("{year}", String(new Date().g
 
 const isEn = locale === "en";
 const home = homeHref[locale] ?? "/";
-const cta = ctaHref[locale] ?? home;
 const privacy = isEn ? "/en/privacidad" : "/privacidad";
 const social = ["linkedin", "instagram", "tiktok"].map((id) => socialNetworks.find((network) => network.id === id)!);
 
@@ -32,7 +36,7 @@ const columns = [
   {
     title: contact.title,
     links: [
-      { label: contact.book, href: cta },
+      { label: contact.book, href: ctaHref },
       { label: contact.write, href: "mailto:ruben@nimbel.net" },
     ],
   },
@@ -57,7 +61,7 @@ const columns = [
         <p class="font-display text-2xl leading-8 font-semibold uppercase text-primary tablet:text-3xl tablet:leading-10">
           {t("footer", "headline")}
         </p>
-        <Button href={cta} size="md">
+        <Button href={ctaHref} size="md">
           {t("footer", "cta")}
           <Icon slot="icon-end" name="material-symbols:arrow-outward" />
         </Button>

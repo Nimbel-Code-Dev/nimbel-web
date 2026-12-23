@@ -1,5 +1,6 @@
 ---
 import { getEntry, render, type CollectionEntry } from "astro:content";
+import BookingSection from "@/components/BookingSection.astro";
 import type { Locale } from "@/i18n/utils";
 import Layout from "@/layouts/Layout.astro";
 
@@ -71,4 +72,5 @@ const graph = [
       <Content />
     </article>
   </section>
+  <BookingSection slot="booking" />
 </Layout>

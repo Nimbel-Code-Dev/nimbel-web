@@ -118,4 +118,4 @@ Hay que volver a vectorizar lo que cambia. Si el sistema se diseña para hacerlo
 
 Si tienes documentos, un catálogo o un archivo de imágenes y quieres que una IA trabaje con ellos, pero no sabes por dónde empezar, te ayudamos. Revisamos qué datos tienes, si encaja RAG y cómo montarlo sobre tu base de datos.
 
-[Habla con nosotros](/#contact)
+[Habla con nosotros](#booking)

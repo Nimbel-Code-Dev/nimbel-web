@@ -145,7 +145,7 @@ Es una forma de trabajar que aplicamos a cualquier servicio de infraestructura c
 
 La regla que seguimos es sencilla: **si mañana puede cambiar quién te da el servicio, que hoy tu código no sepa quién es.**
 
-En Nimbel Code, empresa de [desarrollo de software a medida](/), diseñamos cada proyecto para que cueste lo justo hoy y pueda crecer mañana sin reescribirlo. Si tu software paga servicios que todavía no necesita, o te preocupa que no aguante cuando crezcas, [escríbenos](/#contact) y lo vemos juntos.
+En Nimbel Code, empresa de [desarrollo de software a medida](/), diseñamos cada proyecto para que cueste lo justo hoy y pueda crecer mañana sin reescribirlo. Si tu software paga servicios que todavía no necesita, o te preocupa que no aguante cuando crezcas, [escríbenos](#booking) y lo vemos juntos.
 
 ## Dudas frecuentes
 
