@@ -289,7 +289,7 @@ export const es = {
         title: "Tu proveedor anterior desapareció o el proyecto quedó a medias",
         description:
           "Tienes código que nadie mantiene o un desarrollo que no termina de funcionar, aunque se haya generado con IA. Tiene solución: revisamos lo que hay (código, servidores, accesos y documentación), te explicamos en qué estado está y seguimos desde donde esté. Es nuestro servicio de ",
-        link: { label: "Rescate e integración", href: "#services" },
+        link: { label: "Rescate e integración", href: "/rescate-de-proyectos/" },
         after: ".",
       },
       {
@@ -867,7 +867,7 @@ export const es = {
           title: "Rescates: cuando el proveedor anterior no funcionó",
           intro:
             "No todos los proyectos empiezan de cero. A veces llegan después de pasar por otros proveedores. Es nuestro servicio de ",
-          link: { label: "Rescate e integración", href: "/#services" },
+          link: { label: "Rescate e integración", href: "/rescate-de-proyectos/" },
           after: ".",
           items: [
             {
@@ -884,6 +884,56 @@ export const es = {
               testimonial: "gerard-gil",
               link: { label: "Ver el caso de NewsUp", href: "/casos/newsup/" },
             },
+          ],
+        },
+      ],
+    },
+  },
+  projectRescue: {
+    title: "Rescate de proyectos de software | Nimbel Code",
+    description:
+      "Revisamos apps hechas con IA que funcionan a medias y proyectos que otro proveedor dejó sin terminar, y te decimos si conviene seguir, arreglar o rehacer.",
+    breadcrumb: "Rescate de proyectos",
+    hero: {
+      title: "Rescate de proyectos de software",
+    },
+    symptoms: {
+      title: "¿Te pasa esto?",
+    },
+    process: {
+      title: "¿Cómo lo hacemos?",
+    },
+    aiApps: {
+      title: "Apps hechas con IA",
+    },
+    checklist: {
+      title: "¿Qué conviene tener a mano?",
+    },
+    audit: {
+      title: "Auditoría de software",
+    },
+    cases: {
+      title: "Ya lo hemos hecho",
+    },
+    faq: {
+      eyebrowNumber: "(08)",
+      items: [
+        {
+          question: "Lorem ipsum dolor sit amet?",
+          answer: [
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+          ],
+        },
+        {
+          question: "Consectetur adipiscing elit?",
+          answer: [
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+          ],
+        },
+        {
+          question: "Sed do eiusmod tempor incididunt?",
+          answer: [
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
           ],
         },
       ],

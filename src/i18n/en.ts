@@ -891,6 +891,56 @@ export const en = {
       ],
     },
   },
+  projectRescue: {
+    title: "Software Project Rescue | Nimbel Code",
+    description:
+      "We review AI-built apps that only half work and projects another provider left unfinished, and tell you whether to continue, fix or rebuild.",
+    breadcrumb: "Project rescue",
+    hero: {
+      title: "Software project rescue",
+    },
+    symptoms: {
+      title: "Does this sound familiar?",
+    },
+    process: {
+      title: "How do we do it?",
+    },
+    aiApps: {
+      title: "Apps built with AI",
+    },
+    checklist: {
+      title: "What should you have at hand?",
+    },
+    audit: {
+      title: "Software audit",
+    },
+    cases: {
+      title: "We've done it before",
+    },
+    faq: {
+      eyebrowNumber: "(08)",
+      items: [
+        {
+          question: "Lorem ipsum dolor sit amet?",
+          answer: [
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+          ],
+        },
+        {
+          question: "Consectetur adipiscing elit?",
+          answer: [
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+          ],
+        },
+        {
+          question: "Sed do eiusmod tempor incididunt?",
+          answer: [
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+          ],
+        },
+      ],
+    },
+  },
   aiConsulting: {
     title: "AI consulting for companies: your second brain | Nimbel Code",
     description:

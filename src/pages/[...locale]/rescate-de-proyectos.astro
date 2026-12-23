@@ -1,0 +1,77 @@
+---
+import AiAppsSection from "@/components/project-rescue/AiAppsSection.astro";
+import AuditSection from "@/components/project-rescue/AuditSection.astro";
+import CasesSection from "@/components/project-rescue/CasesSection.astro";
+import ChecklistSection from "@/components/project-rescue/ChecklistSection.astro";
+import HeroSection from "@/components/project-rescue/HeroSection.astro";
+import ProcessSection from "@/components/project-rescue/ProcessSection.astro";
+import SymptomsSection from "@/components/project-rescue/SymptomsSection.astro";
+import BookingSection from "@/components/booking/BookingSection.astro";
+import FaqSection from "@/components/faq/FaqSection.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+import Layout from "@/layouts/Layout.astro";
+import { buildFaqPage } from "@/utils/faq";
+
+export function getStaticPaths() {
+  return [{ params: { locale: undefined } }];
+}
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const title = t("projectRescue", "title");
+const description = t("projectRescue", "description");
+const faq = t("projectRescue", "faq");
+const siteUrl = "https://www.nimbel.net/";
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+
+const graph = [
+  {
+    "@type": "WebPage",
+    "@id": pageUrl,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: locale,
+    isPartOf: { "@id": `${siteUrl}#website` },
+    about: { "@id": `${siteUrl}#organization` },
+    breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+  },
+  {
+    "@type": "BreadcrumbList",
+    "@id": `${pageUrl}#breadcrumb`,
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: locale === "es" ? "Inicio" : "Home",
+        item: siteUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: t("projectRescue", "breadcrumb"),
+        item: pageUrl,
+      },
+    ],
+  },
+  buildFaqPage(pageUrl, locale, faq.items),
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  lang={locale}
+  alternates={{ es: "/rescate-de-proyectos/" }}
+  graph={graph}
+>
+  <HeroSection />
+  <SymptomsSection />
+  <ProcessSection />
+  <AiAppsSection />
+  <ChecklistSection />
+  <AuditSection />
+  <CasesSection />
+  <FaqSection number={faq.eyebrowNumber} items={faq.items} />
+  <BookingSection slot="booking" />
+</Layout>

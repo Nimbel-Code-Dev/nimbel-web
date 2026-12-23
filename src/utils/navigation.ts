@@ -13,7 +13,7 @@ export interface NavLinkConfig {
 // Orden del menú principal; los textos viven en i18n (sección navbar, misma clave que id)
 export const navLinks: readonly NavLinkConfig[] = [
   { id: "appDevelopment", href: { es: "/desarrollo-de-apps/", en: null } },
-  { id: "projectRescue", href: { es: null, en: null } },
+  { id: "projectRescue", href: { es: "/rescate-de-proyectos/", en: null } },
   { id: "pricing", href: { es: null, en: null } },
   { id: "cases", href: { es: null, en: null } },
   { id: "about", href: { es: "/sobre-nimbel-code/", en: "/en/about-nimbel-code/" } },
