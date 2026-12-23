@@ -2,14 +2,15 @@
 import AudienceSection from "@/components/app-development/audience/AudienceSection.astro";
 import CasesSection from "@/components/app-development/CasesSection.astro";
 import CodeSection from "@/components/app-development/code/CodeSection.astro";
-import FaqSection from "@/components/app-development/FaqSection.astro";
 import HeroSection from "@/components/app-development/HeroSection.astro";
 import LocationSection from "@/components/app-development/location/LocationSection.astro";
 import PricingSection from "@/components/app-development/PricingSection.astro";
 import ProcessSection from "@/components/app-development/process/ProcessSection.astro";
 import BookingSection from "@/components/booking/BookingSection.astro";
+import FaqSection from "@/components/faq/FaqSection.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 import Layout from "@/layouts/Layout.astro";
+import { buildFaqPage } from "@/utils/faq";
 
 export function getStaticPaths() {
   return [{ params: { locale: undefined } }]; // /desarrollo-de-apps
@@ -19,6 +20,7 @@ const locale = (Astro.currentLocale ?? "es") as Locale;
 const t = useTranslations(locale);
 const title = t("appDevelopment", "title");
 const description = t("appDevelopment", "description");
+const faq = t("appDevelopment", "faq");
 const siteUrl = "https://www.nimbel.net/";
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 
@@ -52,6 +54,7 @@ const graph = [
       },
     ],
   },
+  buildFaqPage(pageUrl, locale, faq.items),
 ];
 ---
 
@@ -71,6 +74,6 @@ const graph = [
   </div>
   <CasesSection />
   <LocationSection />
-  <FaqSection />
+  <FaqSection number={faq.eyebrowNumber} items={faq.items} />
   <BookingSection slot="booking" />
 </Layout>

@@ -3,7 +3,7 @@ import BenefitsSection from "@/components/home/benefits/BenefitsSection.astro";
 import BookingSection from "@/components/booking/BookingSection.astro";
 import CasesSection from "@/components/home/cases/CasesSection.astro";
 import ClientsSection from "@/components/home/ClientsSection.astro";
-import FaqSection from "@/components/home/FaqSection.astro";
+import FaqSection from "@/components/faq/FaqSection.astro";
 import HeroSection from "@/components/home/hero/HeroSection.astro";
 import PricingSection from "@/components/home/pricing/PricingSection.astro";
 import ProblemSection from "@/components/home/problem/ProblemSection.astro";
@@ -11,6 +11,7 @@ import StepsSection from "@/components/home/steps/StepsSection.astro";
 import TrustSection from "@/components/home/trust/TrustSection.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 import Layout from "@/layouts/Layout.astro";
+import { buildFaqPage } from "@/utils/faq";
 
 export function getStaticPaths() {
   return [
@@ -22,23 +23,9 @@ export function getStaticPaths() {
 const locale = (Astro.currentLocale ?? "es") as Locale;
 const t = useTranslations(locale);
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
-const organization = { "@id": "https://www.nimbel.net/#organization" };
+const faqItems = t("faq", "items");
 
-const graph = [
-  {
-    "@type": "FAQPage",
-    "@id": `${pageUrl}#faq`,
-    url: pageUrl,
-    inLanguage: locale,
-    about: organization,
-    publisher: organization,
-    mainEntity: t("faq", "items").map(({ question, answer }) => ({
-      "@type": "Question",
-      name: question,
-      acceptedAnswer: { "@type": "Answer", text: answer.join(" ") },
-    })),
-  },
-];
+const graph = [buildFaqPage(pageUrl, locale, faqItems)];
 ---
 
 <Layout
@@ -55,6 +42,6 @@ const graph = [
   <StepsSection />
   <CasesSection />
   <PricingSection />
-  <FaqSection />
+  <FaqSection number={t("faq", "eyebrowNumber")} items={faqItems} />
   <BookingSection slot="booking" />
 </Layout>

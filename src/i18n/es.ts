@@ -746,6 +746,35 @@ export const es = {
         },
       },
     },
+    faq: {
+      eyebrowNumber: "(08)",
+      items: [
+        {
+          question: "¿De quién es el código de mi app?",
+          answer: [
+            "Queda en tu poder: sin licencias por usuario, con acceso completo y libertad para que lo mantenga otro equipo.",
+          ],
+        },
+        {
+          question: "¿Cómo son las fases?",
+          answer: [
+            "Idea, validación y alcance, MVP, lanzamiento y evolución. Decidimos juntos qué tiene que tener la primera versión y qué puede esperar, y recibes el alcance y el presupuesto cerrado de cada fase. La primera versión (MVP) suele estar lista en unos 3 meses.",
+          ],
+        },
+        {
+          question: "¿Qué pasa después del lanzamiento?",
+          answer: [
+            "Seguimos a tu lado: mantenemos el producto, lo hacemos evolucionar y estamos cuando algo falla.",
+          ],
+        },
+        {
+          question: "Vengo de otro proveedor. ¿Podéis seguir?",
+          answer: [
+            "Sí. Revisamos lo que hay (código, servidores, accesos y documentación), te explicamos en qué estado está y seguimos desde donde esté. Lo hicimos con FAMBA y con NewsUp.",
+          ],
+        },
+      ],
+    },
     barcelona: {
       title: "Desarrollo de apps en Barcelona",
       paragraphs: [

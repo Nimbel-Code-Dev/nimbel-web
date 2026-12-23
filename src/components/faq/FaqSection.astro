@@ -1,9 +1,16 @@
 ---
-import FaqList from "@/components/home/FaqList.astro";
+import FaqList from "@/components/faq/FaqList.astro";
 import Section from "@/components/ui/Section.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
+import type { FaqItem } from "@/utils/faq";
 
+export type Props = {
+  number: string;
+  items: readonly FaqItem[];
+};
+
+const { number, items } = Astro.props;
 const locale = (Astro.currentLocale ?? "es") as Locale;
 const t = useTranslations(locale);
 ---
@@ -11,10 +18,10 @@ const t = useTranslations(locale);
 <Section id="faq" divider="top" containerClass="grid gap-x-grid-gutter gap-y-12 lg:grid-cols-[3fr_5fr]">
   <SectionHeading
     id="faq-title"
-    number={t("faq", "eyebrowNumber")}
+    number={number}
     label={t("faq", "eyebrow")}
     title={t("faq", "title")}
     highlight={t("faq", "titleHighlight")}
   />
-  <FaqList items={t("faq", "items")} class="fade-in-right min-w-0" />
+  <FaqList items={items} class="fade-in-right min-w-0" />
 </Section>

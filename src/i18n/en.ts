@@ -748,6 +748,35 @@ export const en = {
         },
       },
     },
+    faq: {
+      eyebrowNumber: "(08)",
+      items: [
+        {
+          question: "Who owns my app's code?",
+          answer: [
+            "It stays in your hands: no per-user licenses, full access and the freedom to have another team maintain it.",
+          ],
+        },
+        {
+          question: "What are the phases like?",
+          answer: [
+            "Idea, validation and scope, MVP, launch and evolution. Together we decide what the first version needs and what can wait, and you receive the scope and a fixed budget for each phase. The first version (MVP) is usually ready in about 3 months.",
+          ],
+        },
+        {
+          question: "What happens after launch?",
+          answer: [
+            "We stay by your side: we maintain the product, evolve it and are there when something breaks.",
+          ],
+        },
+        {
+          question: "I'm coming from another provider. Can you take over?",
+          answer: [
+            "Yes. We review what's there (code, servers, access and documentation), explain what state it's in and carry on from wherever it is. We did it with FAMBA and NewsUp.",
+          ],
+        },
+      ],
+    },
     barcelona: {
       title: "App development in Barcelona",
       paragraphs: [

@@ -1,10 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
-
-export type FaqItem = {
-  question: string;
-  answer: readonly string[];
-};
+import type { FaqItem } from "@/utils/faq";
 
 export type Props = {
   items: readonly FaqItem[];

@@ -25,6 +25,8 @@
 
 ## Estructura de la página
 
+> Desde el 2026-12-23 la página lleva su bloque de preguntas con `FAQPage` (`decisiones.md`, 2026-12-02), clave `appDevelopment.faq`. Lo que sigue es el planteamiento original.
+
 Sin bloque de FAQ (regla de una sola FAQ en la web): las dudas habituales se responden como texto normal en cada sección. Dónde queda cada una: ¿necesito saber de tecnología? → 1; ¿cuánto se tarda? → 3; ¿qué pasa después del lanzamiento? → 3, paso 5; ¿cuánto cuesta? → 4; ¿de quién es el código? → 5.
 
 ### 1. Mensaje central

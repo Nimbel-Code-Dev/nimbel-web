@@ -31,10 +31,10 @@ Cuenta los usos reales de hoy, no los posibles:
 | Quién la usa | Carpeta |
 | --- | --- |
 | Una sola sección | Junto a ella; si las piezas son varias, sección y piezas comparten carpeta (`app-development/audience/`) |
-| Una sección entera que sale en varias páginas | Carpeta propia en `src/components/` (`booking/`) |
+| Una sección entera que sale en varias páginas | Carpeta propia en `src/components/` (`booking/`, `faq/`) |
 | Varias secciones, o cualquiera, porque es una pieza genérica del design system que no sabe nada del contenido (`Button`, `Pill`, `SectionHeading`) | `ui/` |
 
-`FaqList` es una lista de preguntas de la home: va en `home/`, no en `ui/`. Cuando una pieza gana usos en otras páginas, se mueve.
+`FaqList` es una lista de preguntas que solo usa `FaqSection`: va con ella en `faq/`, no en `ui/`. Cuando una pieza gana usos en otras páginas, se mueve.
 
 No todo lo reutilizable es un componente:
 
