@@ -3,7 +3,7 @@ import MobileMenu from "@/components/navbar/MobileMenu.astro";
 import Button from "@/components/ui/Button.astro";
 import HamburgerButton from "@/components/ui/HamburgerButton.astro";
 import LogoLink from "@/components/ui/LogoLink.astro";
-import NavLink from "@/components/ui/NavLink.astro";
+import NavLink, { type NavLinkCurrent } from "@/components/ui/NavLink.astro";
 import ThemeToggle from "@/components/ui/ThemeToggle.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 import { homeHref, navLinks as navLinkConfig } from "@/utils/navigation";
@@ -22,10 +22,15 @@ const pathname = Astro.url.pathname;
 const withSlash = (path: string) => (path.endsWith("/") ? path : `${path}/`);
 const currentPage = withSlash(pathname);
 
+const getCurrent = (href: string | null): NavLinkCurrent | undefined => {
+  if (!href || !currentPage.startsWith(href)) return undefined;
+  return href === currentPage ? "page" : "section";
+};
+
 const navLinks = navLinkConfig.map(({ id, href }) => ({
   label: t("navbar", id),
   href: href[locale] ?? undefined,
-  current: href[locale] === currentPage,
+  current: getCurrent(href[locale]),
 }));
 const home = homeHref[locale] ?? "/";
 

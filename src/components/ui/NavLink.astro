@@ -1,18 +1,25 @@
 ---
 export type NavLinkVariant = "inline" | "row";
 
+export type NavLinkCurrent = "page" | "section";
+
 export type Props = {
   href?: string;
-  current?: boolean;
+  current?: NavLinkCurrent;
   variant?: NavLinkVariant;
   class?: string;
 };
 
-const { href, current = false, variant = "inline", class: className } = Astro.props;
+const { href, current, variant = "inline", class: className } = Astro.props;
 
 const variants: Record<NavLinkVariant, string> = {
   inline: "",
-  row: "block py-4 text-lg leading-6 font-medium text-primary aria-[current=page]:text-accent",
+  row: "block py-4 text-lg leading-6 font-medium text-primary",
+};
+
+const ariaCurrent: Record<NavLinkCurrent, "page" | "true"> = {
+  page: "page",
+  section: "true",
 };
 
 const isExternal = href?.startsWith("https");
@@ -22,6 +29,6 @@ const isExternal = href?.startsWith("https");
   href={href}
   target={isExternal ? "_blank" : undefined}
   rel={isExternal ? "noopener noreferrer" : undefined}
-  aria-current={current ? "page" : undefined}
-  class:list={["transition-colors hover:text-accent", variants[variant], className]}><slot /></a
+  aria-current={current && ariaCurrent[current]}
+  class:list={["transition-colors hover:text-accent aria-[current]:text-accent", variants[variant], className]}><slot /></a
 >

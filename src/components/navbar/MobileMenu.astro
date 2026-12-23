@@ -1,11 +1,11 @@
 ---
 import LanguageSwitcher from "@/components/navbar/LanguageSwitcher.astro";
 import Button from "@/components/ui/Button.astro";
-import NavLink from "@/components/ui/NavLink.astro";
+import NavLink, { type NavLinkCurrent } from "@/components/ui/NavLink.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 
 export type Props = {
-  navLinks: Array<{ label: string; href?: string; current: boolean }>;
+  navLinks: Array<{ label: string; href?: string; current?: NavLinkCurrent }>;
   locale: Locale;
   alternateUrl: string;
   ctaHref: string;
