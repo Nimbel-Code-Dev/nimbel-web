@@ -59,7 +59,7 @@ const phases = [
           <span class="block">{t("pricing", "title")}</span>
           <span class="block text-secondary">{t("pricing", "titleHighlight")}</span>
         </h2>
-        <p class="fade-in-right max-w-112 text-lg/relaxed text-secondary">
+        <p class="fade-in-right max-w-md paragraph paragraph-lg">
           {t("pricing", "subtitle")}
         </p>
       </div>
@@ -78,7 +78,7 @@ const phases = [
                       {price}
                     </p>
                   )}
-                  <p class:list={["text-sm text-secondary", descriptionWidth]}>{description}</p>
+                  <p class:list={["paragraph paragraph-sm", descriptionWidth]}>{description}</p>
                 </div>
                 <div aria-hidden="true" class:list={["relative flex h-2 items-center tablet:h-6", track]}>
                   <div class="h-0.5 w-full rounded-full bg-(--border-color-subtle) tablet:hidden" />
@@ -113,7 +113,7 @@ const phases = [
       </div>
 
       <div class="mt-8 flex flex-wrap items-center justify-between gap-6 border-t border-subtle pt-8 desktop:mt-10 desktop:pt-10">
-        <p class="text-sm text-secondary">{t("pricing", "note")}</p>
+        <p class="paragraph paragraph-sm">{t("pricing", "note")}</p>
         <a
           href={pricingHref}
           class="font-display text-base font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-accent)"

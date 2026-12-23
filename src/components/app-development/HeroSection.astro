@@ -39,7 +39,7 @@ const steps = [
         <span class="block text-secondary">{hero.titleHighlight}</span>
       </h1>
       <div class="grid grid-cols-1 items-start gap-6 desktop:mt-3 desktop:grid-cols-2 desktop:gap-x-grid-gutter">
-        <p class="max-w-160 text-lg leading-7 text-secondary">{hero.subtitle}</p>
+        <p class="paragraph paragraph-lg max-w-160">{hero.subtitle}</p>
         <Button href="#booking" variant="primary" size="lg" class="max-w-full justify-self-start">{hero.cta}</Button>
       </div>
     </div>
@@ -65,7 +65,7 @@ const steps = [
             <li class:list={["flex items-start gap-3 tablet:items-center tablet:self-center tablet:justify-end desktop:gap-4", position]}>
               <div class="flex flex-col gap-1 desktop:w-60">
                 <p class="font-display text-base font-semibold text-primary">{title}</p>
-                <p class="text-sm leading-5 text-secondary">{text}</p>
+                <p class="paragraph paragraph-sm">{text}</p>
               </div>
               <span
                 aria-hidden="true"

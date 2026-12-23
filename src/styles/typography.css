@@ -1,0 +1,15 @@
+@utility paragraph {
+  @apply font-display font-normal text-secondary;
+}
+
+@utility paragraph-sm {
+  @apply text-sm leading-5;
+}
+
+@utility paragraph-md {
+  @apply text-base leading-6.5;
+}
+
+@utility paragraph-lg {
+  @apply text-lg leading-7;
+}

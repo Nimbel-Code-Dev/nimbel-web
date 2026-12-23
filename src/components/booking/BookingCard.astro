@@ -32,7 +32,7 @@ const messages = ["empty", "error", "taken"] as const;
       <p class="font-display text-lg leading-6 font-semibold text-primary tablet:text-xl tablet:leading-7">
         {t("booking", "hostName")}
       </p>
-      <p class="text-base text-secondary">{t("booking", "hostRole")}</p>
+      <p class="paragraph paragraph-md">{t("booking", "hostRole")}</p>
     </div>
   </div>
 
@@ -41,7 +41,7 @@ const messages = ["empty", "error", "taken"] as const;
   <BookingConfirmation />
 
   <div role="status" class="contents">
-    {messages.map((id) => <p data-booking-message={id} hidden class="text-base text-primary">{t("booking", id)}</p>)}
+    {messages.map((id) => <p data-booking-message={id} hidden class="paragraph paragraph-md text-primary">{t("booking", id)}</p>)}
   </div>
   <TextLink data-booking-fallback hidden href={calendlyUrl} target="_blank" rel="noopener noreferrer">
     {t("booking", "fallback")}

@@ -25,7 +25,7 @@ const { items, class: className } = Astro.props;
             <Icon name="material-symbols:remove" class="hidden group-open:block" />
           </span>
         </summary>
-        <div class="flex max-w-180 flex-col gap-4 pb-7 font-display text-base/relaxed text-secondary desktop:text-xl/relaxed">
+        <div class="flex max-w-180 flex-col gap-4 pb-7 paragraph paragraph-md desktop:text-xl/relaxed">
           {answer.map((paragraph) => <p>{paragraph}</p>)}
         </div>
       </details>

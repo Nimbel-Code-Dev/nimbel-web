@@ -18,7 +18,7 @@ const privacy = locale === "en" ? "/en/privacidad/" : "/privacidad/";
   <TextField label={t("booking", "emailLabel")} name="email" type="email" autocomplete="email" maxlength={254} required />
   <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
   <Button size="lg" type="submit" class="w-full" data-booking-submit>{t("booking", "confirm")}</Button>
-  <p class="text-sm text-secondary">
+  <p class="paragraph paragraph-sm">
     {t("booking", "privacyNote")}
     <a href={privacy} class="underline underline-offset-4">{t("booking", "privacyLink")}</a>
   </p>

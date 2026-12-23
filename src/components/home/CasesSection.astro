@@ -75,7 +75,7 @@ const arrow = "inline-flex size-11 items-center justify-center rounded-full bord
                 </blockquote>
                 <figcaption class="flex flex-col gap-1">
                   <span class="font-display text-lg leading-6 font-semibold text-primary">{name}</span>
-                  <span class="text-sm text-secondary">{role}</span>
+                  <span class="paragraph paragraph-sm">{role}</span>
                 </figcaption>
               </figure>
             ))
@@ -93,7 +93,7 @@ const arrow = "inline-flex size-11 items-center justify-center rounded-full bord
                     aria-label={t("cases", "selectLabel").replace("{name}", name)}
                     aria-current={i === 0 ? "true" : "false"}
                     class:list={[
-                      "size-9 overflow-hidden rounded-full border-2 border-transparent opacity-60 transition-opacity duration-200 hover:opacity-100 aria-[current=true]:border-accent aria-[current=true]:opacity-100",
+                      "size-9 overflow-hidden rounded-full border-2 border-transparent opacity-60 transition-opacity duration-200 hover:opacity-100 aria-current:border-accent aria-current:opacity-100",
                       focusRing,
                     ]}
                   >
