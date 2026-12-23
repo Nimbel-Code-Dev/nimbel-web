@@ -1,0 +1,17 @@
+---
+import { Icon } from "astro-icon/components";
+
+export type Props = {
+  class?: string;
+};
+
+const { class: className } = Astro.props;
+---
+
+<span aria-hidden="true" class:list={["relative shrink-0 text-accent [&_svg]:size-6", className]}>
+  <Icon name="material-symbols:remove" />
+  <Icon
+    name="material-symbols:remove"
+    class="absolute top-0 left-0 -rotate-90 transition-transform duration-300 ease-out group-open:rotate-0 motion-reduce:transition-none"
+  />
+</span>

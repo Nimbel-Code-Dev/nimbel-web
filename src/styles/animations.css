@@ -89,6 +89,26 @@
   }
 }
 
+@utility details-animated {
+  &::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: grid-template-rows 300ms ease-out, content-visibility 300ms allow-discrete;
+    }
+  }
+
+  &[open]::details-content {
+    grid-template-rows: 1fr;
+  }
+
+  & > :not(summary) {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
 @utility nav-underline {
   transform: scaleX(0);
   transform-origin: left;
