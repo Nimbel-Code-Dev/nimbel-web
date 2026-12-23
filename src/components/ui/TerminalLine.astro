@@ -1,0 +1,33 @@
+---
+import { Icon } from "astro-icon/components";
+
+export type TerminalLineTone = "success" | "warning" | "danger" | "muted";
+
+export type Props = {
+  tone: TerminalLineTone;
+  class?: string;
+};
+
+const { tone, class: className } = Astro.props;
+
+const tones: Record<TerminalLineTone, string> = {
+  success: "text-success",
+  warning: "text-warning",
+  danger: "text-danger",
+  muted: "pl-5 text-secondary/70",
+};
+
+const icons: Record<TerminalLineTone, string | undefined> = {
+  success: "material-symbols:check",
+  warning: "material-symbols:warning",
+  danger: "material-symbols:close",
+  muted: undefined,
+};
+
+const icon = icons[tone];
+---
+
+<p class:list={["flex gap-1.5", tones[tone], className]}>
+  {icon && <Icon name={icon} class="h-lh w-4 shrink-0" aria-hidden="true" />}
+  <span><slot /></span>
+</p>

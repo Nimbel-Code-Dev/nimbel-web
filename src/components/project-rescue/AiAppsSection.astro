@@ -1,12 +1,44 @@
 ---
 import Section from "@/components/ui/Section.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import TerminalLine from "@/components/ui/TerminalLine.astro";
+import TerminalMock from "@/components/ui/TerminalMock.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 
 const locale = (Astro.currentLocale ?? "es") as Locale;
 const t = useTranslations(locale);
 const aiApps = t("projectRescue", "aiApps");
+const { prototype, production } = aiApps;
 ---
 
 <Section id="ai-apps">
-  <h2 id="ai-apps-title" class="sr-only">{aiApps.title}</h2>
+  <SectionHeading
+    id="ai-apps-title"
+    number={aiApps.eyebrowNumber}
+    label={aiApps.eyebrow}
+    title={aiApps.title}
+    highlight={aiApps.titleHighlight}
+    subtitle={aiApps.subtitle}
+    layout="split-end"
+    titleClass="text-balance"
+    subtitleClass="max-w-md desktop:mr-16"
+  />
+
+  <div class="mt-10 grid gap-grid-gutter desktop:mt-16 desktop:grid-cols-2">
+    <TerminalMock title={prototype.title} command={prototype.command} class="fade-in-up">
+      <TerminalLine tone="success">{prototype.works}</TerminalLine>
+      <TerminalLine tone="warning" class="mt-8">{prototype.data}</TerminalLine>
+      <TerminalLine tone="muted">{prototype.dataNote}</TerminalLine>
+      <TerminalLine tone="warning">{prototype.unknown}</TerminalLine>
+      <TerminalLine tone="danger" class="mt-8">{prototype.changes}</TerminalLine>
+      <TerminalLine tone="muted">{prototype.changesNote}</TerminalLine>
+    </TerminalMock>
+    <TerminalMock title={production.title} command={production.command} variant="accent" class="fade-in-up">
+      <TerminalLine tone="success">{production.works}</TerminalLine>
+      <TerminalLine tone="success" class="mt-8">{production.data}</TerminalLine>
+      <TerminalLine tone="muted">{production.dataNote}</TerminalLine>
+      <TerminalLine tone="success" class="mt-8">{production.team}</TerminalLine>
+      <TerminalLine tone="muted" class="mb-8">{production.teamNote}</TerminalLine>
+    </TerminalMock>
+  </div>
 </Section>

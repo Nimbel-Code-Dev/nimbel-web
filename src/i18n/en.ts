@@ -1002,7 +1002,31 @@ export const en = {
       },
     },
     aiApps: {
-      title: "Apps built with AI",
+      eyebrowNumber: "(04)",
+      eyebrow: "Apps built with AI",
+      title: "From AI prototype",
+      titleHighlight: "to production.",
+      subtitle:
+        "AI tools are great for validating an idea very quickly. The problem comes when your customers start using it.",
+      prototype: {
+        title: "your-app — prototype",
+        command: "npm run demo",
+        works: "Works in a demo",
+        data: "Where is the data?",
+        dataNote: "source: unknown",
+        unknown: "Nobody knows",
+        changes: "Changing it is scary",
+        changesNote: "0 tests · 0 documentation",
+      },
+      production: {
+        title: "your-app — production",
+        command: "npm run start --production",
+        works: "Your customers use it",
+        data: "Data and access under control",
+        dataNote: "backups, permissions and logs",
+        team: "Someone on your team gets it",
+        teamNote: "documented and reviewed code",
+      },
     },
     checklist: {
       title: "What should you have at hand?",

@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import WindowDots from "@/components/ui/WindowDots.astro";
 
 export type Props = {
   title: string;
@@ -13,7 +14,7 @@ const { title, url, class: className } = Astro.props;
 <div class:list={["browser", className]}>
   <div class="window">
     <div class="tabs" aria-hidden="true">
-      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="dots"><WindowDots /></span>
       <span class="tab">
         <span class="favicon">{title.charAt(0)}</span>
         <span class="title">{title}</span>
@@ -63,8 +64,7 @@ const { title, url, class: className } = Astro.props;
   .tabs,
   .toolbar,
   .tab,
-  .address,
-  .dots {
+  .address {
     display: flex;
     align-items: center;
   }
@@ -76,23 +76,7 @@ const { title, url, class: className } = Astro.props;
   }
 
   .dots {
-    gap: 1.2cqw;
     margin-right: 1cqw;
-  }
-
-  .dots i {
-    width: 1.8cqw;
-    height: 1.8cqw;
-    border-radius: 9999px;
-    background: #ff5f57;
-  }
-
-  .dots i:nth-child(2) {
-    background: #febc2e;
-  }
-
-  .dots i:nth-child(3) {
-    background: #28c840;
   }
 
   .tab {

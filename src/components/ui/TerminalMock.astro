@@ -1,0 +1,42 @@
+---
+import WindowDots from "@/components/ui/WindowDots.astro";
+
+export type TerminalMockVariant = "default" | "accent";
+
+export type Props = {
+  title: string;
+  command: string;
+  variant?: TerminalMockVariant;
+  class?: string;
+};
+
+const { title, command, variant = "default", class: className } = Astro.props;
+
+const frames: Record<TerminalMockVariant, string> = {
+  default: "border border-strong/20",
+  accent: "border-2 border-accent",
+};
+
+const cursors: Record<TerminalMockVariant, string> = {
+  default: "bg-current/70",
+  accent: "bg-accent",
+};
+---
+
+<div
+  class:list={[
+    "flex scheme-dark flex-col overflow-hidden rounded-xl bg-primary font-mono text-secondary shadow-2xl",
+    frames[variant],
+    className,
+  ]}
+>
+  <div class="grid h-11 shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-3 bg-elevated px-4">
+    <span class="text-xs"><WindowDots /></span>
+    <p class="truncate text-sm text-secondary/70 tablet:text-base">{title}</p>
+  </div>
+  <div class="flex flex-1 flex-col bg-shade/50 px-5 py-6 text-sm leading-7 tablet:p-8 tablet:text-base tablet:leading-8">
+    <p class="text-secondary/70"><span aria-hidden="true">$ </span>{command}</p>
+    <slot />
+    <span class:list={["mt-auto size-4", cursors[variant]]} aria-hidden="true"></span>
+  </div>
+</div>

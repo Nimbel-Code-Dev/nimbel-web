@@ -17,6 +17,8 @@
   --font-clash: "Instrument Sans", sans-serif;
   --font-display: "Clash Display", "Instrument Sans", sans-serif;
   --font-mortend: "Mortend", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --default-mono-font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --spacing-18: 4.5rem;
   --container-8xl: 88rem;
   --container-9xl: 96rem;

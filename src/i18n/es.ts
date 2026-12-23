@@ -1000,7 +1000,31 @@ export const es = {
       },
     },
     aiApps: {
-      title: "Apps hechas con IA",
+      eyebrowNumber: "(04)",
+      eyebrow: "Apps hechas con IA",
+      title: "Del prototipo con IA",
+      titleHighlight: "a producción.",
+      subtitle:
+        "Las herramientas de IA sirven para validar una idea muy rápido. El problema llega cuando la usan tus clientes.",
+      prototype: {
+        title: "tu-app — prototipo",
+        command: "npm run demo",
+        works: "Funciona en una demo",
+        data: "¿Dónde están los datos?",
+        dataNote: "origen: desconocido",
+        unknown: "Nadie lo sabe",
+        changes: "Cambiarla da miedo",
+        changesNote: "0 pruebas · 0 documentación",
+      },
+      production: {
+        title: "tu-app — producción",
+        command: "npm run start --produccion",
+        works: "La usan tus clientes",
+        data: "Datos y accesos controlados",
+        dataNote: "copias, permisos y registros",
+        team: "Alguien del equipo la entiende",
+        teamNote: "código documentado y revisado",
+      },
     },
     checklist: {
       title: "¿Qué conviene tener a mano?",
