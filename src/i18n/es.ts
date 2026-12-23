@@ -636,8 +636,22 @@ export const es = {
     description:
       "Tú pones el conocimiento de tu negocio; nosotros, el equipo técnico que convierte tu idea en una app o SaaS real. Y el código queda en tu poder.",
     breadcrumb: "Desarrollo de apps",
-    headline:
-      "Empresa de desarrollo de apps: tú pones el negocio, nosotros el equipo técnico",
+    hero: {
+      eyebrowNumber: "(01)",
+      eyebrow: "Desarrollo de apps en Barcelona",
+      title: "Empresa de desarrollo de apps:",
+      titleHighlight: "tú pones el negocio, nosotros el equipo técnico.",
+      subtitle:
+        "Somos una empresa de desarrollo de apps que hace de socio tecnológico: diseñamos, desarrollamos, lanzamos y mantenemos tu app o SaaS. No necesitas saber de tecnología.",
+      cta: "RESERVA UNA LLAMADA",
+      screenAlt: "Pantalla «Viajes» de la app FAMBA, con el botón para añadir un viaje",
+      steps: {
+        design: { title: "Diseño", text: "Pantallas pensadas para tus clientes, no para nosotros." },
+        development: { title: "Desarrollo", text: "Entregas frecuentes para que veas avances reales." },
+        launch: { title: "Lanzamiento", text: "En App Store y Google Play." },
+        maintenance: { title: "Mantenimiento", text: "Seguimos a tu lado después." },
+      },
+    },
     intro: [
       "Conoces tu sector, a tus clientes y el problema que quieres resolver. Lo que te falta es el equipo que lo convierta en un producto. Somos una empresa de desarrollo de apps que hace de socio tecnológico: diseñamos, desarrollamos, lanzamos y mantenemos tu app o SaaS.",
       "No necesitas saber de tecnología: hablamos de tu producto y de tus clientes, y te explicamos cada decisión técnica para que entiendas lo que tienes. Tenemos equipo en Barcelona, así que si estás allí podemos reunirnos en persona.",

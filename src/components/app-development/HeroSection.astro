@@ -1,1 +1,80 @@
-<section id="hero"></section>
+---
+import { Image } from "astro:assets";
+import appScreen from "@/assets/app-development/famba-trips-screen.png";
+import Button from "@/components/ui/Button.astro";
+import PhoneMock from "@/components/ui/PhoneMock.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const hero = t("appDevelopment", "hero");
+
+const left = "tablet:col-start-1 tablet:flex-row";
+const right = "tablet:col-start-3 tablet:flex-row-reverse";
+
+const steps = [
+  { ...hero.steps.design, position: `${left} tablet:row-start-1 tablet:-translate-y-2.5` },
+  { ...hero.steps.development, position: `${left} tablet:row-start-2 tablet:-translate-y-10` },
+  { ...hero.steps.launch, position: `${right} tablet:row-start-1 tablet:translate-y-5` },
+  { ...hero.steps.maintenance, position: `${right} tablet:row-start-2 tablet:-translate-y-1` },
+];
+---
+
+<section
+  id="hero"
+  aria-labelledby="hero-title"
+  class="overflow-x-clip bg-primary pt-12 pb-16 desktop:pt-30 desktop:pb-28"
+>
+  <div class="page-container">
+    <div class="fade-in-left flex flex-col gap-6">
+      <p class="flex gap-2 font-display text-xs font-semibold uppercase">
+        <span class="text-accent">{hero.eyebrowNumber}</span>
+        <span class="text-secondary">{hero.eyebrow}</span>
+      </p>
+      <h1
+        id="hero-title"
+        class="font-mortend text-2xl leading-8 font-bold tracking-[0.01em] uppercase text-primary tablet:text-3xl tablet:leading-10 desktop:text-5xl desktop:leading-13"
+      >
+        <span class="block">{hero.title}</span>
+        <span class="block text-secondary">{hero.titleHighlight}</span>
+      </h1>
+      <div class="grid grid-cols-1 items-start gap-6 desktop:mt-3 desktop:grid-cols-2 desktop:gap-x-grid-gutter">
+        <p class="max-w-160 text-lg leading-7 text-secondary">{hero.subtitle}</p>
+        <Button href="#booking" variant="primary" size="lg" class="max-w-full justify-self-start">{hero.cta}</Button>
+      </div>
+    </div>
+
+    <div
+      class="fade-in-up mt-10 grid gap-10 rounded-xl border border-subtle bg-elevated px-6 py-12 tablet:grid-cols-[1fr_auto_1fr] tablet:grid-rows-2 tablet:gap-x-2 tablet:gap-y-0 desktop:mt-8 desktop:gap-x-4"
+    >
+      <div class="mx-auto w-56 drop-shadow-2xl tablet:col-start-2 tablet:row-span-2 tablet:row-start-1 desktop:w-60">
+        <PhoneMock>
+          <Image
+            src={appScreen}
+            alt={hero.screenAlt}
+            loading="eager"
+            widths={[240, 480, 720]}
+            sizes="240px"
+            class="block size-full object-cover"
+          />
+        </PhoneMock>
+      </div>
+      <ul class="grid grid-cols-2 gap-x-4 gap-y-6 tablet:contents">
+        {
+          steps.map(({ title, text, position }) => (
+            <li class:list={["flex items-start gap-3 tablet:items-center tablet:self-center tablet:justify-end desktop:gap-4", position]}>
+              <div class="flex flex-col gap-1 desktop:w-60">
+                <p class="font-display text-base font-semibold text-primary">{title}</p>
+                <p class="text-sm leading-5 text-secondary">{text}</p>
+              </div>
+              <span
+                aria-hidden="true"
+                class="hidden w-6 shrink-0 border-t border-strong tablet:block lg:w-12 desktop:w-18"
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

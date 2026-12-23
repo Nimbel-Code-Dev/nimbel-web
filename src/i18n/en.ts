@@ -638,8 +638,22 @@ export const en = {
     description:
       "You bring the knowledge of your business; we bring the tech team that turns your idea into a real app or SaaS. And the code stays in your hands.",
     breadcrumb: "App development",
-    headline:
-      "App development company: you bring the business, we bring the tech team",
+    hero: {
+      eyebrowNumber: "(01)",
+      eyebrow: "App development in Barcelona",
+      title: "App development company:",
+      titleHighlight: "you bring the business, we bring the tech team.",
+      subtitle:
+        "We're an app development company that acts as your technology partner: we design, build, launch and maintain your app or SaaS. You don't need to know about technology.",
+      cta: "BOOK A CALL",
+      screenAlt: "“Trips” screen of the FAMBA app, with the button to add a trip",
+      steps: {
+        design: { title: "Design", text: "Screens designed for your customers, not for us." },
+        development: { title: "Development", text: "Frequent releases so you see real progress." },
+        launch: { title: "Launch", text: "On the App Store and Google Play." },
+        maintenance: { title: "Maintenance", text: "We stay by your side afterwards." },
+      },
+    },
     intro: [
       "You know your industry, your customers and the problem you want to solve. What you're missing is the team to turn it into a product. We're an app development company that acts as your technology partner: we design, build, launch and maintain your app or SaaS.",
       "You don't need to know about technology: we talk about your product and your customers, and we explain every technical decision so you understand what you have. We have a team in Barcelona, so if you're there we can meet in person.",
