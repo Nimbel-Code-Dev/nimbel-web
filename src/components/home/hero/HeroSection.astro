@@ -1,9 +1,8 @@
 ---
-import { Picture } from "astro:assets";
 import { Icon } from "astro-icon/components";
+import HeroKeys from "@/components/home/hero/HeroKeys.astro";
 import Button from "@/components/ui/Button.astro";
 import DisplayTitle from "@/components/ui/DisplayTitle.astro";
-import heroKeys from "@/assets/home/hero-keys.png";
 import { useTranslations, type Locale } from "@/i18n/utils";
 import { homeHref } from "@/utils/navigation";
 
@@ -16,17 +15,7 @@ const pricing = `${homeHref[locale] ?? "/"}#pricing`;
   id="hero"
   class="relative isolate -mt-20 flex min-h-svh flex-col justify-end overflow-hidden bg-primary bg-linear-to-b pt-40 pb-16 desktop:-mt-26 desktop:pb-24 dark:from-shade dark:to-elevated"
 >
-  <Picture
-    src={heroKeys}
-    alt=""
-    priority
-    formats={["avif"]}
-    fallbackFormat="webp"
-    quality={70}
-    widths={[768, 1280, 1920, 2560, 2880]}
-    sizes="(min-width: 48rem) max(100vw, 134svh), 67svh"
-    class="fade-in absolute inset-0 -z-10 size-full object-cover"
-  />
+  <HeroKeys />
   <div
     aria-hidden="true"
     class="absolute inset-0 -z-10 bg-linear-to-b from-transparent from-28% via-primary/46 via-50% to-primary/56 dark:via-primary/82 dark:to-primary dark:opacity-32"
