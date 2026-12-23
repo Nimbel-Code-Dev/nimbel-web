@@ -1,19 +1,35 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
+export type TextFieldVariant = "outline" | "filled";
+
 export type Props = Omit<HTMLAttributes<"input">, "class"> & {
   label: string;
   name: string;
+  variant?: TextFieldVariant;
   class?: string;
 };
 
-const { label, class: className, ...rest } = Astro.props;
+const { label, variant = "outline", class: className, ...rest } = Astro.props;
+
+const labels: Record<TextFieldVariant, string> = {
+  outline: "text-base text-secondary",
+  filled: "font-display text-sm font-semibold text-primary",
+};
+
+const inputs: Record<TextFieldVariant, string> = {
+  outline: "bg-transparent",
+  filled: "bg-elevated font-normal placeholder:text-secondary aria-invalid:border-accent",
+};
 ---
 
-<label class:list={["flex flex-col gap-2 text-base text-secondary", className]}>
+<label class:list={["flex flex-col gap-2", labels[variant], className]}>
   {label}
   <input
-    class="focus-ring w-full rounded-md border border-subtle bg-transparent px-4 py-3 text-base text-primary transition-colors duration-200 hover:border-strong"
+    class:list={[
+      "focus-ring w-full rounded-md border border-subtle px-4 py-3 text-base text-primary transition-colors duration-200 hover:border-strong",
+      inputs[variant],
+    ]}
     {...rest}
   />
 </label>

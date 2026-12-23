@@ -1,0 +1,19 @@
+---
+import PriceRanges from "@/components/pricing/hero/PriceRanges.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const hero = t("pricingPage", "hero");
+---
+
+<PageHero
+  number={hero.eyebrowNumber}
+  label={hero.eyebrow}
+  title={hero.title}
+  highlight={hero.titleHighlight}
+  subtitle={hero.subtitle}
+>
+  <PriceRanges class="mt-8 desktop:mt-10" />
+</PageHero>

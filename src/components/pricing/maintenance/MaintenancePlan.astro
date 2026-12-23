@@ -1,0 +1,26 @@
+---
+export type MaintenancePlanTone = "secondary" | "accent";
+
+export type Props = {
+  label: string;
+  price: string;
+  description: string;
+  tone?: MaintenancePlanTone;
+  class?: string;
+};
+
+const { label, price, description, tone = "secondary", class: className } = Astro.props;
+
+const tones: Record<MaintenancePlanTone, string> = {
+  secondary: "text-secondary",
+  accent: "text-accent",
+};
+---
+
+<li class:list={["py-9", className]}>
+  <h3 class:list={["font-display text-sm leading-6 font-semibold uppercase", tones[tone]]}>{label}</h3>
+  <p class="mt-2 font-mortend text-2xl leading-8 font-bold text-primary uppercase desktop:text-4xl desktop:leading-12">
+    {price}
+  </p>
+  <p class="paragraph paragraph-md mt-4 max-w-md">{description}</p>
+</li>

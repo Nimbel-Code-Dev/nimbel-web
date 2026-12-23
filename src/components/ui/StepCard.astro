@@ -2,18 +2,26 @@
 import { Image } from "astro:assets";
 import keys from "@/assets/home/hero-keys-dark.png";
 
+export type StepCardMedia = "wide" | "tall";
+
 export type Props = {
   number: string;
   title: string;
   description: string;
   imageClass: string;
+  media?: StepCardMedia;
 };
 
-const { number, title, description, imageClass } = Astro.props;
+const { number, title, description, imageClass, media = "wide" } = Astro.props;
+
+const medias: Record<StepCardMedia, string> = {
+  wide: "aspect-17/10",
+  tall: "aspect-17/10 lg:aspect-5/4",
+};
 ---
 
 <li class="dark fade-in-up flex flex-col overflow-hidden rounded-lg bg-primary pb-10 desktop:pb-14">
-  <div class="relative aspect-17/10 overflow-hidden">
+  <div class:list={["relative overflow-hidden", medias[media]]}>
     <Image src={keys} alt="" class:list={["absolute h-auto max-w-none", imageClass]} />
     <div class="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-primary to-transparent"></div>
   </div>

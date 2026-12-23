@@ -1,12 +1,11 @@
 ---
 import BookingSection from "@/components/booking/BookingSection.astro";
 import FaqSection from "@/components/faq/FaqSection.astro";
-import FactorsSection from "@/components/pricing/FactorsSection.astro";
-import GuideSection from "@/components/pricing/GuideSection.astro";
-import HeroSection from "@/components/pricing/HeroSection.astro";
-import MaintenanceSection from "@/components/pricing/MaintenanceSection.astro";
+import FactorsSection from "@/components/pricing/factors/FactorsSection.astro";
+import GuideSection from "@/components/pricing/guide/GuideSection.astro";
+import HeroSection from "@/components/pricing/hero/HeroSection.astro";
+import MaintenanceSection from "@/components/pricing/maintenance/MaintenanceSection.astro";
 import PhasesSection from "@/components/pricing/PhasesSection.astro";
-import RangesSection from "@/components/pricing/RangesSection.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 import Layout from "@/layouts/Layout.astro";
 import { buildFaqPage } from "@/utils/faq";
@@ -65,11 +64,10 @@ const graph = [
   graph={graph}
 >
   <HeroSection />
-  <RangesSection />
   <FactorsSection />
   <MaintenanceSection />
   <PhasesSection />
   <GuideSection />
-  <FaqSection number={faq.eyebrowNumber} items={faq.items} />
+  <FaqSection number={faq.eyebrowNumber} title={faq.title} highlight={faq.titleHighlight} items={faq.items} />
   <BookingSection slot="booking" />
 </Layout>

@@ -8,11 +8,13 @@ import type { FaqItem } from "@/utils/faq";
 export type Props = {
   number: string;
   items: readonly FaqItem[];
+  title?: string;
+  highlight?: string;
 };
 
-const { number, items } = Astro.props;
 const locale = (Astro.currentLocale ?? "es") as Locale;
 const t = useTranslations(locale);
+const { number, items, title = t("faq", "title"), highlight = t("faq", "titleHighlight") } = Astro.props;
 ---
 
 <Section id="faq" divider="top" containerClass="grid gap-x-grid-gutter gap-y-12 lg:grid-cols-[3fr_5fr]">
@@ -20,8 +22,8 @@ const t = useTranslations(locale);
     id="faq-title"
     number={number}
     label={t("faq", "eyebrow")}
-    title={t("faq", "title")}
-    highlight={t("faq", "titleHighlight")}
+    title={title}
+    highlight={highlight}
   />
   <FaqList items={items} class="fade-in-right min-w-0" />
 </Section>

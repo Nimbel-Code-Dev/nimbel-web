@@ -1,0 +1,11 @@
+---
+export type Props = {
+  class?: string;
+};
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={["flex-col items-end justify-between", className]}>
+  {Array.from({ length: 11 }, () => <span class="w-3 border-t border-strong nth-[5n+1]:w-5.5" />)}
+</div>

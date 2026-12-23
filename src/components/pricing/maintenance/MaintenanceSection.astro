@@ -1,0 +1,27 @@
+---
+import MaintenancePlan from "@/components/pricing/maintenance/MaintenancePlan.astro";
+import Section from "@/components/ui/Section.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const maintenance = t("pricingPage", "maintenance");
+const { none, plan } = maintenance;
+---
+
+<Section id="maintenance" background="elevated" divider="top">
+  <SectionHeading
+    id="maintenance-title"
+    number={maintenance.eyebrowNumber}
+    label={maintenance.eyebrow}
+    title={maintenance.title}
+    highlight={maintenance.titleHighlight}
+    titleClass="desktop:max-w-2xl"
+  />
+
+  <ul class="fade-in-up mt-12 grid divide-y divide-subtle border-y border-subtle lg:grid-cols-2 lg:divide-x lg:divide-y-0 desktop:mt-16">
+    <MaintenancePlan label={none.label} price={none.price} description={none.description} class="lg:pr-9" />
+    <MaintenancePlan label={plan.label} price={plan.price} description={plan.description} tone="accent" class="lg:pl-9" />
+  </ul>
+</Section>

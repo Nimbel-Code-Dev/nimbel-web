@@ -1,0 +1,38 @@
+---
+import PriceRange from "@/components/pricing/hero/PriceRange.astro";
+import Card from "@/components/ui/Card.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+
+export type Props = {
+  class?: string;
+};
+
+const { class: className } = Astro.props;
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const { rangesTitle, medium, complex, scale } = t("pricingPage", "hero");
+const { mvp, basic } = t("pricing", "phases");
+---
+
+<Card class={["border border-subtle px-5 py-8 tablet:px-8 xl:px-12 xl:pt-12 xl:pb-10", className].filter(Boolean).join(" ")}>
+  <h2 class="sr-only">{rangesTitle}</h2>
+  <div class="relative xl:pb-10">
+    <div aria-hidden="true" class="absolute inset-y-0 right-0 left-70 hidden xl:block">
+      {
+        scale.map((amount, i) => (
+          <div class="absolute inset-y-0 left-(--at)" style={`--at: ${(i * 1000) / 52}%`}>
+            <div class="h-[calc(100%-2.5rem)] border-l border-subtle" />
+            <p class="mt-4 w-max -translate-x-1/2 text-xs text-secondary">{amount}</p>
+          </div>
+        ))
+      }
+    </div>
+    <ul class="relative flex flex-col gap-7 xl:gap-8 xl:py-6">
+      <PriceRange title={mvp.title} description={mvp.description} price={mvp.price} from={5} to={6.5} />
+      <PriceRange title={basic.title} description={basic.description} price={basic.price} from={10} to={18} variant="accent" />
+      <PriceRange title={medium.title} description={medium.description} price={medium.price} from={20} to={25} />
+      <PriceRange title={complex.title} description={complex.description} price={complex.price} from={30} to={36} variant="open" />
+    </ul>
+  </div>
+</Card>

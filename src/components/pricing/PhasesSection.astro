@@ -1,12 +1,40 @@
 ---
+import DisplayTitle from "@/components/ui/DisplayTitle.astro";
 import Section from "@/components/ui/Section.astro";
+import StepCard from "@/components/ui/StepCard.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 
 const locale = (Astro.currentLocale ?? "es") as Locale;
 const t = useTranslations(locale);
 const phases = t("pricingPage", "phases");
+const [scope, design, development, launch] = phases.items;
 ---
 
-<Section id="phases">
-  <h2 id="phases-title" class="sr-only">{phases.title}</h2>
+<Section id="phases" background="accent" spacing="compact">
+  <DisplayTitle
+    id="phases-title"
+    tone="on-accent"
+    title={phases.title}
+    highlight={phases.titleHighlight}
+    class="fade-in-left"
+  />
+
+  <ol class="mt-12 grid gap-grid-gutter tablet:grid-cols-2 lg:grid-cols-4 lg:gap-6 desktop:mt-24">
+    <StepCard number="01" title={scope.title} description={scope.description} media="tall" imageClass="-top-[13%] left-0 w-[222%]" />
+    <StepCard
+      number="02"
+      title={design.title}
+      description={design.description}
+      media="tall"
+      imageClass="-top-[68%] -left-[70%] w-[227%] lg:-top-[47%]"
+    />
+    <StepCard
+      number="03"
+      title={development.title}
+      description={development.description}
+      media="tall"
+      imageClass="-top-[190%] -left-[159.5%] w-[259.5%] lg:-top-[127%]"
+    />
+    <StepCard number="04" title={launch.title} description={launch.description} media="tall" imageClass="-top-[5%] left-0 w-full lg:top-0 lg:w-[112%]" />
+  </ol>
 </Section>

@@ -1,0 +1,17 @@
+---
+export type Props = {
+  label: string;
+  note: string;
+  class?: string;
+};
+
+const { label, note, class: className } = Astro.props;
+---
+
+<div class:list={["flex flex-col gap-3 lg:gap-6", className]}>
+  <p class="font-display text-sm leading-6 font-semibold text-secondary uppercase">{label}</p>
+  <div aria-hidden="true" class="flex gap-1.5 lg:h-75 lg:w-24 lg:flex-col-reverse">
+    {Array.from({ length: 14 }, () => <span class="h-3 max-w-6 flex-1 rounded-xs bg-primary nth-[-n+10]:bg-accent lg:max-w-none" />)}
+  </div>
+  <p class="paragraph paragraph-md lg:mt-4 lg:text-sm lg:leading-6 desktop:text-base">{note}</p>
+</div>

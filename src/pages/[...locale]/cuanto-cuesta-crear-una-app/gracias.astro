@@ -1,0 +1,40 @@
+---
+import GuideBook from "@/components/pricing/guide/GuideBook.astro";
+import Button from "@/components/ui/Button.astro";
+import DisplayTitle from "@/components/ui/DisplayTitle.astro";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+import Layout from "@/layouts/Layout.astro";
+import { ctaHref } from "@/utils/navigation";
+
+export function getStaticPaths() {
+  return [{ params: { locale: undefined } }];
+}
+
+const guidePdf = "/guia-cuanto-cuesta-tu-app.pdf";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const thanks = t("pricingPage", "thanks");
+---
+
+<Layout
+  title={thanks.metaTitle}
+  description={thanks.metaDescription}
+  lang={locale}
+  robots="noindex, nofollow"
+  alternates={{ es: "/cuanto-cuesta-crear-una-app/gracias/" }}
+>
+  <section aria-labelledby="thanks-title" class="overflow-x-clip bg-primary py-20 desktop:py-44">
+    <div class="page-container flex flex-col items-center text-center">
+      <GuideBook class="fade-in w-36 desktop:w-56" />
+      <Eyebrow number="(✓)" label={thanks.eyebrow} class="mt-20 desktop:mt-28" />
+      <DisplayTitle as="h1" id="thanks-title" size="lg" title={thanks.title} highlight={thanks.titleHighlight} class="mt-6" />
+      <p class="paragraph paragraph-lg mt-6 max-w-lg">{thanks.text}</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <Button href={guidePdf} download>{thanks.download}</Button>
+        <Button href={ctaHref[locale] ?? "/"} variant="outline">{thanks.cta}</Button>
+      </div>
+    </div>
+  </section>
+</Layout>

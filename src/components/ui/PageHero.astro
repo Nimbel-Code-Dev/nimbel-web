@@ -9,7 +9,7 @@ export type Props = {
   title: string;
   highlight: string;
   subtitle: string;
-  cta: string;
+  cta?: string;
   titleClass?: string;
 };
 
@@ -27,7 +27,7 @@ const { number, label, title, highlight, subtitle, cta, titleClass } = Astro.pro
       <DisplayTitle as="h1" id="hero-title" size="lg" title={title} highlight={highlight} class={titleClass} />
       <div class="grid grid-cols-1 items-start gap-6 desktop:mt-3 desktop:grid-cols-2 desktop:gap-x-grid-gutter">
         <p class="paragraph paragraph-lg max-w-160">{subtitle}</p>
-        <Button href="#booking" variant="primary" size="lg" class="max-w-full justify-self-start">{cta}</Button>
+        {cta && <Button href="#booking" variant="primary" size="lg" class="max-w-full justify-self-start">{cta}</Button>}
       </div>
     </div>
 

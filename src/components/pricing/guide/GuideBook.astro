@@ -1,0 +1,153 @@
+---
+import { Image } from "astro:assets";
+import keys from "@/assets/home/hero-keys-dark.png";
+import Logo from "@/components/ui/Logo.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+
+export type Props = {
+  class?: string;
+};
+
+const { class: className } = Astro.props;
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const { cover, subtitle } = t("pricingPage", "guide");
+---
+
+<div aria-hidden="true" class:list={["book dark", className]}>
+  <div class="glow"></div>
+  <div class="volume">
+    <div class="pages"></div>
+    <div class="cover">
+      <Image src={keys} alt="" widths={[640, 1080]} sizes="640px" class="key" />
+      <span class="badge">{cover.badge}</span>
+      <div class="texts">
+        <p class="title">{cover.title}<span>{cover.titleHighlight}</span></p>
+        <p class="subtitle">{subtitle}</p>
+        <Logo class="logo" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .book {
+    --ink: var(--text-color-accent-foreground);
+    --paper: var(--text-color-accent-secondary-foreground);
+    position: relative;
+    container-type: inline-size;
+    text-align: left;
+  }
+
+  .glow {
+    position: absolute;
+    inset: -22cqw -45cqw;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--background-color-accent) 55%, transparent) 30%,
+      transparent
+    );
+  }
+
+  .volume {
+    position: relative;
+    aspect-ratio: 100 / 146;
+    rotate: 4deg;
+  }
+
+  .pages {
+    position: absolute;
+    inset: 2cqw 0 0 1cqw;
+    border-radius: 0 1cqw 1cqw 2cqw;
+    background: linear-gradient(to right, color-mix(in oklab, var(--paper), var(--ink) 12%), var(--paper));
+    box-shadow: 2cqw 4cqw 10cqw color-mix(in oklab, var(--ink) 60%, transparent);
+  }
+
+  .cover {
+    position: absolute;
+    inset: 0 3cqw 10cqw 0;
+    overflow: hidden;
+    border-radius: 1cqw;
+    background: color-mix(in oklab, var(--ink), var(--paper) 8%);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      z-index: 1;
+      width: 4cqw;
+      border-right: 0.5cqw solid color-mix(in oklab, var(--ink), transparent 30%);
+      background: linear-gradient(to right, transparent, color-mix(in oklab, var(--ink), transparent 50%));
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--ink) 25%, transparent 65%);
+    }
+  }
+
+  .key {
+    position: absolute;
+    top: -66cqw;
+    left: -74cqw;
+    width: 260cqw;
+    max-width: none;
+    height: auto;
+  }
+
+  .badge {
+    position: absolute;
+    top: 8cqw;
+    left: 16cqw;
+    z-index: 1;
+    padding: 1.4cqw 3cqw;
+    border-radius: 9999px;
+    background: var(--background-color-accent);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 3cqw;
+    font-weight: 600;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .texts {
+    position: absolute;
+    inset: auto 5cqw 7cqw 8cqw;
+    z-index: 1;
+  }
+
+  .title {
+    color: var(--paper);
+    font-family: var(--font-mortend);
+    font-size: 7.2cqw;
+    font-weight: 700;
+    line-height: 1.25;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    & span {
+      display: block;
+      color: var(--text-color-accent);
+    }
+  }
+
+  .subtitle {
+    max-width: 66cqw;
+    margin-top: 4cqw;
+    color: var(--text-color-secondary);
+    font-family: var(--font-display);
+    font-size: 3.4cqw;
+    line-height: 1.45;
+  }
+
+  .texts :global(.logo) {
+    width: 25cqw;
+    height: auto;
+    margin-top: 6cqw;
+    color: var(--paper);
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+import PhaseBar, { type PhaseBarVariant } from "@/components/ui/PhaseBar.astro";
+
+export type PriceRangeVariant = "default" | "accent" | "open";
+
+export type Props = {
+  title: string;
+  description: string;
+  price: string;
+  from: number;
+  to: number;
+  variant?: PriceRangeVariant;
+};
+
+const { title, description, price, from, to, variant = "default" } = Astro.props;
+
+const bars: Record<PriceRangeVariant, PhaseBarVariant> = {
+  default: "inverse",
+  accent: "accent",
+  open: "outline",
+};
+
+const prices: Record<PriceRangeVariant, string> = {
+  default: "text-primary",
+  accent: "text-accent",
+  open: "text-primary",
+};
+---
+
+<li
+  class="grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-1 [--max:40] xl:grid-cols-[17.5rem_1fr] xl:gap-x-0 xl:[--max:52]"
+  style={`--from: ${from}; --to: ${to}`}
+>
+  <h3 class="font-display text-lg leading-6 font-semibold text-primary">{title}</h3>
+  <p
+    class:list={[
+      "font-display text-base font-semibold whitespace-nowrap xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:ml-[calc(var(--to)/var(--max)*100%+1rem)] xl:self-center xl:font-mortend xl:text-lg xl:font-bold xl:uppercase desktop:text-xl",
+      prices[variant],
+    ]}
+  >
+    {price}
+  </p>
+  <p class="paragraph paragraph-sm col-span-2 xl:col-span-1 xl:col-start-1 xl:pr-8">{description}</p>
+  <div
+    aria-hidden="true"
+    class="relative col-span-2 mt-2 flex h-3 items-center xl:col-span-1 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:mt-0 xl:self-center"
+  >
+    <div class="w-full border-t border-subtle xl:hidden"></div>
+    <PhaseBar
+      variant={bars[variant]}
+      class="absolute inset-y-0.5 left-[calc(var(--from)/var(--max)*100%)] w-[calc((var(--to)-var(--from))/var(--max)*100%)] xl:inset-y-0"
+    />
+  </div>
+</li>

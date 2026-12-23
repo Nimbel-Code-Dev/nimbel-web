@@ -1,0 +1,20 @@
+---
+import type { ComponentProps } from "astro/types";
+import { Icon } from "astro-icon/components";
+import TextField from "@/components/ui/TextField.astro";
+
+export type Props = Omit<ComponentProps<typeof TextField>, "variant" | "class"> & {
+  error: string;
+};
+
+const { error, name, ...rest } = Astro.props;
+const errorId = `guide-${name}-error`;
+---
+
+<div class="flex flex-col gap-2">
+  <TextField variant="filled" name={name} aria-describedby={errorId} {...rest} />
+  <p id={errorId} data-guide-error={name} hidden class="flex items-center gap-1.5 paragraph paragraph-sm text-primary">
+    <Icon name="material-symbols:error-outline" class="size-4 shrink-0 text-accent" aria-hidden="true" />
+    {error}
+  </p>
+</div>

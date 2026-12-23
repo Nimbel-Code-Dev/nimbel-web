@@ -1,0 +1,58 @@
+---
+import GuideField from "@/components/pricing/guide/GuideField.astro";
+import Button from "@/components/ui/Button.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const { form } = t("pricingPage", "guide");
+const privacy = locale === "en" ? "/en/privacidad/" : "/privacidad/";
+---
+
+<form
+  data-guide-form
+  data-success="/cuanto-cuesta-crear-una-app/gracias/"
+  method="post"
+  action="/api/guia-precios"
+  novalidate
+  class="fade-in-right flex min-w-0 flex-col gap-5 rounded-xl border border-subtle bg-primary p-5 tablet:p-10"
+>
+  <GuideField label={form.name.label} error={form.name.error} name="nombre" type="text" autocomplete="name" maxlength={300} required />
+  <GuideField
+    label={form.email.label}
+    error={form.email.error}
+    placeholder={form.email.placeholder}
+    name="correo"
+    type="email"
+    autocomplete="email"
+    maxlength={300}
+    required
+  />
+  <GuideField
+    label={form.linkedin.label}
+    error={form.linkedin.error}
+    name="linkedin"
+    type="text"
+    inputmode="url"
+    autocomplete="url"
+    pattern=".*[Ll]inked[Ii]n\.com/.*"
+    maxlength={300}
+    required
+  />
+  <input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+  <Button size="lg" type="submit" class="w-full" data-guide-submit>{form.submit}</Button>
+  <div role="status" class="contents">
+    <p data-guide-error="envio" hidden class="paragraph paragraph-md text-primary">{form.error}</p>
+  </div>
+  <p class="paragraph paragraph-sm">
+    {form.privacyNote}
+    <a href={privacy} class="underline underline-offset-4">{form.privacyLink}</a>.
+  </p>
+</form>
+
+<script>
+  import { navigate } from "astro:transitions/client";
+  import { initGuideForm } from "@/scripts/guideForm";
+
+  document.addEventListener("astro:page-load", () => initGuideForm(navigate));
+</script>
