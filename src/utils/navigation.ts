@@ -22,4 +22,4 @@ export const navLinks: readonly NavLinkConfig[] = [
 
 export const homeHref: LocalizedHref = { es: "/", en: "/en/" };
 
-export const ctaHref: LocalizedHref = { es: "/#contact", en: "/en/#contact" };
+export const ctaHref: LocalizedHref = { es: "/#booking", en: "/en/#booking" };

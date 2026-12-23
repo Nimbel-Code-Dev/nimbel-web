@@ -191,6 +191,20 @@ export const en = {
       },
     ],
   },
+  booking: {
+    title: "Your app starts",
+    titleHighlight: "with a call.",
+    subtitle:
+      "The sooner you start, the sooner your customers will have something only you can give them.",
+    pricingLink: "See how much an app costs",
+    hostName: "You'll talk to Rubén Sahagún",
+    hostRole: "CEO at Nimbel Code",
+    dayLabel: "Choose a day",
+    days: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+    timeLabel: "Choose a time",
+    times: ["09:30", "10:30", "11:30", "16:00", "17:00", "18:00"],
+    submit: "Book a call",
+  },
   services: {
     headline:
       "Custom software development, with AI where it adds value.",
