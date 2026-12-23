@@ -14,7 +14,7 @@ export interface NavLinkConfig {
 export const navLinks: readonly NavLinkConfig[] = [
   { id: "appDevelopment", href: { es: "/desarrollo-de-apps/", en: null } },
   { id: "projectRescue", href: { es: "/rescate-de-proyectos/", en: null } },
-  { id: "pricing", href: { es: null, en: null } },
+  { id: "pricing", href: { es: "/cuanto-cuesta-crear-una-app/", en: null } },
   { id: "cases", href: { es: null, en: null } },
   { id: "about", href: { es: "/sobre-nimbel-code/", en: "/en/about-nimbel-code/" } },
   { id: "blog", href: { es: "/blog/", en: null } },

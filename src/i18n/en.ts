@@ -1102,6 +1102,53 @@ export const en = {
       ],
     },
   },
+  pricingPage: {
+    title: "How much does it cost to build an app? | Nimbel Code",
+    description:
+      "Building an app costs from €5,000 (MVP) to over €30,000 (complete product). Prices by phase, with a fixed budget and what each level includes.",
+    breadcrumb: "How much it costs to build an app",
+    hero: {
+      title: "How much does it cost to build an app?",
+    },
+    ranges: {
+      title: "What an app costs depending on what you need",
+    },
+    factors: {
+      title: "What makes an app cost more or less",
+    },
+    maintenance: {
+      title: "What it costs to maintain an app",
+    },
+    phases: {
+      title: "Why we work in phases",
+    },
+    guide: {
+      title: "Download the guide: what your app costs, phase by phase",
+    },
+    faq: {
+      eyebrowNumber: "(07)",
+      items: [
+        {
+          question: "Does the price include design?",
+          answer: [
+            "Yes. Each level includes the design of the screens that are part of that phase.",
+          ],
+        },
+        {
+          question: "Can I start with an MVP and expand it later?",
+          answer: [
+            "Yes. That's how we work: the app grows in phases, each with its own fixed budget.",
+          ],
+        },
+        {
+          question: "Why don't you charge by the hour?",
+          answer: [
+            "Because what matters to you is what you get, not how long we take. This way you know the price before we start.",
+          ],
+        },
+      ],
+    },
+  },
   aiConsulting: {
     title: "AI consulting for companies: your second brain | Nimbel Code",
     description:

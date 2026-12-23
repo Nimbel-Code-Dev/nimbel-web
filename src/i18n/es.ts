@@ -1100,6 +1100,53 @@ export const es = {
       ],
     },
   },
+  pricingPage: {
+    title: "¿Cuánto cuesta crear una app? Precios por fase | Nimbel Code",
+    description:
+      "Crear una app cuesta desde 5.000 € (MVP) hasta más de 30.000 € (producto completo). Precios por fase, con presupuesto cerrado y qué incluye cada nivel.",
+    breadcrumb: "Cuánto cuesta crear una app",
+    hero: {
+      title: "¿Cuánto cuesta crear una app?",
+    },
+    ranges: {
+      title: "Cuánto cuesta una app según lo que necesitas",
+    },
+    factors: {
+      title: "Qué hace que una app cueste más o menos",
+    },
+    maintenance: {
+      title: "Cuánto cuesta mantener una app",
+    },
+    phases: {
+      title: "Por qué trabajamos por fases",
+    },
+    guide: {
+      title: "Descarga la guía: cuánto cuesta tu app, fase a fase",
+    },
+    faq: {
+      eyebrowNumber: "(07)",
+      items: [
+        {
+          question: "¿El precio incluye el diseño?",
+          answer: [
+            "Sí. Cada nivel incluye el diseño de las pantallas que entran en esa fase.",
+          ],
+        },
+        {
+          question: "¿Puedo empezar con un MVP y ampliarlo después?",
+          answer: [
+            "Sí. Es como trabajamos: la app crece por fases y cada una tiene su presupuesto cerrado.",
+          ],
+        },
+        {
+          question: "¿Por qué no cobráis por horas?",
+          answer: [
+            "Porque lo que te importa es lo que consigues, no el tiempo que tardamos. Así sabes el precio antes de empezar.",
+          ],
+        },
+      ],
+    },
+  },
   aiConsulting: {
     title: "Consultoría IA para empresas: tu segundo cerebro | Nimbel Code",
     description:

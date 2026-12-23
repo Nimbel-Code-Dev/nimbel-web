@@ -1,0 +1,75 @@
+---
+import BookingSection from "@/components/booking/BookingSection.astro";
+import FaqSection from "@/components/faq/FaqSection.astro";
+import FactorsSection from "@/components/pricing/FactorsSection.astro";
+import GuideSection from "@/components/pricing/GuideSection.astro";
+import HeroSection from "@/components/pricing/HeroSection.astro";
+import MaintenanceSection from "@/components/pricing/MaintenanceSection.astro";
+import PhasesSection from "@/components/pricing/PhasesSection.astro";
+import RangesSection from "@/components/pricing/RangesSection.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+import Layout from "@/layouts/Layout.astro";
+import { buildFaqPage } from "@/utils/faq";
+
+export function getStaticPaths() {
+  return [{ params: { locale: undefined } }];
+}
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const title = t("pricingPage", "title");
+const description = t("pricingPage", "description");
+const faq = t("pricingPage", "faq");
+const siteUrl = "https://www.nimbel.net/";
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+
+const graph = [
+  {
+    "@type": "WebPage",
+    "@id": pageUrl,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: locale,
+    isPartOf: { "@id": `${siteUrl}#website` },
+    about: { "@id": `${siteUrl}#organization` },
+    breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+  },
+  {
+    "@type": "BreadcrumbList",
+    "@id": `${pageUrl}#breadcrumb`,
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: locale === "es" ? "Inicio" : "Home",
+        item: siteUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: t("pricingPage", "breadcrumb"),
+        item: pageUrl,
+      },
+    ],
+  },
+  buildFaqPage(pageUrl, locale, faq.items),
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  lang={locale}
+  alternates={{ es: "/cuanto-cuesta-crear-una-app/" }}
+  graph={graph}
+>
+  <HeroSection />
+  <RangesSection />
+  <FactorsSection />
+  <MaintenanceSection />
+  <PhasesSection />
+  <GuideSection />
+  <FaqSection number={faq.eyebrowNumber} items={faq.items} />
+  <BookingSection slot="booking" />
+</Layout>
