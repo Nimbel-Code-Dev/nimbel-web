@@ -1138,8 +1138,8 @@ export const en = {
       payments: "In-app payments",
       sensitiveData: "Sensitive data (health, finance)",
       platforms: "One platform or several (iOS, Android, web)",
-      price: "Price",
-      note: "Each factor raises or lowers the total. We break it down in your quote.",
+      price: "Estimated price",
+      note: "Move the sliders to get an idea. It's indicative and excludes VAT: the real price goes in your quote.",
     },
     maintenance: {
       eyebrowNumber: "(03)",

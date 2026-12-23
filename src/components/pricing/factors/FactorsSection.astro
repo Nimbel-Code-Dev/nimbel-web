@@ -5,10 +5,22 @@ import Card from "@/components/ui/Card.astro";
 import Section from "@/components/ui/Section.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
+import { estimatePrice, formatPrice, type Factor } from "@/scripts/priceEstimator";
 
 const locale = (Astro.currentLocale ?? "es") as Locale;
 const t = useTranslations(locale);
 const factors = t("pricingPage", "factors");
+const maxLabel = t("pricingPage", "hero").complex.price;
+
+const levels: Record<Factor, number> = {
+  screens: 40,
+  users: 26,
+  integrations: 34,
+  payments: 14,
+  sensitiveData: 20,
+  platforms: 32,
+};
+const { price, ratio } = estimatePrice(levels);
 ---
 
 <Section id="factors">
@@ -20,15 +32,30 @@ const factors = t("pricingPage", "factors");
     highlight={factors.titleHighlight}
   />
 
-  <Card class="mt-12 gap-10 px-5 py-8 tablet:px-8 lg:flex-row lg:gap-8 desktop:mt-16 desktop:px-14 desktop:py-10">
-    <ol class="grid flex-1 gap-8 lg:grid-cols-6 lg:gap-4">
-      <FactorFader number="01" title={factors.screens} level={70} />
-      <FactorFader number="02" title={factors.users} level={45} />
-      <FactorFader number="03" title={factors.integrations} level={60} />
-      <FactorFader number="04" title={factors.payments} level={30} />
-      <FactorFader number="05" title={factors.sensitiveData} level={80} />
-      <FactorFader number="06" title={factors.platforms} level={55} />
-    </ol>
-    <PriceMeter label={factors.price} note={factors.note} class="lg:w-44 lg:border-l lg:border-subtle lg:pl-8 desktop:w-52 desktop:pl-10" />
+  <Card class="mt-12 px-5 py-8 tablet:px-8 desktop:mt-16 desktop:px-14 desktop:py-10">
+    <div data-price-estimator class="flex flex-col gap-10 lg:flex-row lg:gap-8">
+      <ol class="grid flex-1 gap-8 lg:grid-cols-6 lg:gap-4">
+        <FactorFader factor="screens" number="01" title={factors.screens} level={levels.screens} />
+        <FactorFader factor="users" number="02" title={factors.users} level={levels.users} />
+        <FactorFader factor="integrations" number="03" title={factors.integrations} level={levels.integrations} />
+        <FactorFader factor="payments" number="04" title={factors.payments} level={levels.payments} />
+        <FactorFader factor="sensitiveData" number="05" title={factors.sensitiveData} level={levels.sensitiveData} />
+        <FactorFader factor="platforms" number="06" title={factors.platforms} level={levels.platforms} />
+      </ol>
+      <PriceMeter
+        label={factors.price}
+        price={formatPrice(price, locale, maxLabel)}
+        maxLabel={maxLabel}
+        ratio={ratio}
+        note={factors.note}
+        class="lg:w-48 lg:border-l lg:border-subtle lg:pl-8 desktop:w-56 desktop:pl-10"
+      />
+    </div>
   </Card>
 </Section>
+
+<script>
+  import { initPriceEstimator } from "@/scripts/priceEstimator";
+
+  document.addEventListener("astro:page-load", initPriceEstimator);
+</script>

@@ -1,17 +1,40 @@
 ---
+import { litSegments } from "@/scripts/priceEstimator";
+
 export type Props = {
   label: string;
+  price: string;
+  maxLabel: string;
+  ratio: number;
   note: string;
   class?: string;
 };
 
-const { label, note, class: className } = Astro.props;
+const { label, price, maxLabel, ratio, note, class: className } = Astro.props;
+
+const SEGMENTS = 14;
+const lit = litSegments(ratio, SEGMENTS);
 ---
 
 <div class:list={["flex flex-col gap-3 lg:gap-6", className]}>
   <p class="font-display text-sm leading-6 font-semibold text-secondary uppercase">{label}</p>
   <div aria-hidden="true" class="flex gap-1.5 lg:h-75 lg:w-24 lg:flex-col-reverse">
-    {Array.from({ length: 14 }, () => <span class="h-3 max-w-6 flex-1 rounded-xs bg-primary nth-[-n+10]:bg-accent lg:max-w-none" />)}
+    {
+      Array.from({ length: SEGMENTS }, (_, i) => (
+        <span
+          data-price-segment
+          data-lit={i < lit ? "" : undefined}
+          class="h-3 max-w-6 flex-1 rounded-xs bg-primary transition-colors data-lit:bg-accent lg:max-w-none"
+        />
+      ))
+    }
   </div>
-  <p class="paragraph paragraph-md lg:mt-4 lg:text-sm lg:leading-6 desktop:text-base">{note}</p>
+  <div class="flex flex-col gap-2 lg:mt-4">
+    <output
+      data-price-output
+      data-max-label={maxLabel}
+      class="font-display text-xl leading-6 font-semibold whitespace-nowrap text-primary tabular-nums lg:text-lg lg:leading-6 desktop:text-xl"
+    >{price}</output>
+    <p class="paragraph paragraph-md lg:text-sm lg:leading-6">{note}</p>
+  </div>
 </div>

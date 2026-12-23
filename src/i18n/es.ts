@@ -1136,8 +1136,8 @@ export const es = {
       payments: "Pagos dentro de la app",
       sensitiveData: "Datos sensibles (salud, finanzas)",
       platforms: "Una plataforma o varias (iOS, Android, web)",
-      price: "Precio",
-      note: "Cada factor sube o baja el total. Te lo detallamos en el presupuesto.",
+      price: "Precio estimado",
+      note: "Mueve los controles para hacerte una idea. Es orientativo y sin IVA: el precio real va en el presupuesto.",
     },
     maintenance: {
       eyebrowNumber: "(03)",
