@@ -2,30 +2,45 @@
 import Card from "@/components/ui/Card.astro";
 import NumberedHeading from "@/components/ui/NumberedHeading.astro";
 
-export type IllustratedCardPanel = "inset" | "flush";
+export type IllustratedCardPanel = "inset" | "flush" | "wide";
+export type IllustratedCardVariant = "elevated" | "primary";
 
 export type Props = {
   number: string;
   title: string;
   text?: string;
   panel?: IllustratedCardPanel;
+  variant?: IllustratedCardVariant;
 };
 
-const { number, title, text, panel = "inset" } = Astro.props;
+const { number, title, text, panel = "inset", variant = "elevated" } = Astro.props;
+
+const cards: Record<IllustratedCardPanel, string> = {
+  inset: "desktop:min-h-142",
+  flush: "desktop:min-h-142",
+  wide: "",
+};
 
 const panels: Record<IllustratedCardPanel, string> = {
   inset: "h-68 px-4 py-5",
   flush: "h-80 overflow-hidden",
+  wide: "h-52 px-4 desktop:px-6",
 };
 
 const contents: Record<IllustratedCardPanel, string> = {
   inset: "mx-auto max-w-72",
   flush: "",
+  wide: "mx-auto max-w-84 justify-center",
+};
+
+const panelBackgrounds: Record<IllustratedCardVariant, string> = {
+  elevated: "bg-primary",
+  primary: "bg-elevated",
 };
 ---
 
-<Card as="li" class="p-4 pb-8 desktop:min-h-142">
-  <div aria-hidden="true" class:list={["rounded-xl bg-primary", panels[panel]]}>
+<Card as="li" variant={variant} class={["p-4 pb-8", cards[panel]].filter(Boolean).join(" ")}>
+  <div aria-hidden="true" class:list={["rounded-xl", panelBackgrounds[variant], panels[panel]]}>
     <div class:list={["flex h-full flex-col", contents[panel]]}>
       <slot />
     </div>

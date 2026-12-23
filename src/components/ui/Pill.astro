@@ -1,5 +1,5 @@
 ---
-export type PillVariant = "outline" | "muted" | "raised" | "accent";
+export type PillVariant = "outline" | "muted" | "raised" | "accent" | "ghost";
 export type PillSize = "sm" | "md" | "lg" | "responsive";
 
 export type Props = {
@@ -15,6 +15,7 @@ const variants: Record<PillVariant, string> = {
   muted: "border border-subtle text-secondary",
   raised: "border border-subtle bg-elevated text-primary shadow-lg dark:bg-primary dark:shadow-none",
   accent: "bg-accent font-display font-semibold text-accent-foreground",
+  ghost: "border border-subtle font-display font-semibold text-primary",
 };
 
 const sizes: Record<PillSize, string> = {

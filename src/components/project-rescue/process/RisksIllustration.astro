@@ -1,0 +1,18 @@
+---
+import RiskRow from "@/components/project-rescue/process/RiskRow.astro";
+import PlaceholderLine from "@/components/ui/PlaceholderLine.astro";
+
+export type Props = {
+  urgent: string;
+  mayFail: string;
+  canWait: string;
+};
+
+const { urgent, mayFail, canWait } = Astro.props;
+---
+
+<ul class="flex flex-col gap-3">
+  <RiskRow label={urgent} tone="accent"><PlaceholderLine class="w-7/8" /></RiskRow>
+  <RiskRow label={mayFail}><PlaceholderLine class="w-5/8" /></RiskRow>
+  <RiskRow label={canWait}><PlaceholderLine class="w-1/2" /></RiskRow>
+</ul>

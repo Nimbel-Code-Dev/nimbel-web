@@ -1,0 +1,26 @@
+---
+export type RiskRowTone = "neutral" | "accent";
+
+export type Props = {
+  label: string;
+  tone?: RiskRowTone;
+};
+
+const { label, tone = "neutral" } = Astro.props;
+
+const rows: Record<RiskRowTone, string> = {
+  neutral: "border-subtle text-primary",
+  accent: "border-accent text-accent",
+};
+
+const dots: Record<RiskRowTone, string> = {
+  neutral: "bg-(--text-color-secondary)",
+  accent: "bg-accent",
+};
+---
+
+<li class:list={["flex h-11 items-center gap-2 rounded-lg border bg-primary px-4", rows[tone]]}>
+  <span class:list={["size-2.5 shrink-0 rounded-full", dots[tone]]}></span>
+  <span class="font-display text-sm font-semibold whitespace-nowrap">{label}</span>
+  <div class="ml-auto w-2/5 text-secondary"><slot /></div>
+</li>

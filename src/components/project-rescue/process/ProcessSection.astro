@@ -1,0 +1,48 @@
+---
+import AccessChecklist from "@/components/project-rescue/process/AccessChecklist.astro";
+import BudgetDocument from "@/components/project-rescue/process/BudgetDocument.astro";
+import CodeAuditIllustration from "@/components/project-rescue/process/CodeAuditIllustration.astro";
+import RecommendationIllustration from "@/components/project-rescue/process/RecommendationIllustration.astro";
+import RisksIllustration from "@/components/project-rescue/process/RisksIllustration.astro";
+import StabilityChart from "@/components/project-rescue/process/StabilityChart.astro";
+import IllustratedCard from "@/components/ui/IllustratedCard.astro";
+import Section from "@/components/ui/Section.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const process = t("projectRescue", "process");
+const { access, audit, risks, recommendation, budget, stability } = process;
+---
+
+<Section id="process" background="elevated">
+  <SectionHeading
+    id="process-title"
+    number={process.eyebrowNumber}
+    label={process.eyebrow}
+    title={process.title}
+    highlight={process.titleHighlight}
+  />
+
+  <ol class="mt-10 grid gap-x-grid-gutter gap-y-6 tablet:grid-cols-2 desktop:mt-16 desktop:grid-cols-3">
+    <IllustratedCard number="01" title={access.title} text={access.text} panel="wide" variant="primary">
+      <AccessChecklist items={access.items} />
+    </IllustratedCard>
+    <IllustratedCard number="02" title={audit.title} text={audit.text} panel="wide" variant="primary">
+      <CodeAuditIllustration areas={audit.areas} />
+    </IllustratedCard>
+    <IllustratedCard number="03" title={risks.title} text={risks.text} panel="wide" variant="primary">
+      <RisksIllustration urgent={risks.urgent} mayFail={risks.mayFail} canWait={risks.canWait} />
+    </IllustratedCard>
+    <IllustratedCard number="04" title={recommendation.title} text={recommendation.text} panel="wide" variant="primary">
+      <RecommendationIllustration options={recommendation.options} note={recommendation.note} />
+    </IllustratedCard>
+    <IllustratedCard number="05" title={budget.title} text={budget.text} panel="wide" variant="primary">
+      <BudgetDocument phase={budget.phase} stamp={budget.stamp} />
+    </IllustratedCard>
+    <IllustratedCard number="06" title={stability.title} text={stability.text} panel="wide" variant="primary">
+      <StabilityChart today={stability.today} stable={stability.stable} growing={stability.growing} />
+    </IllustratedCard>
+  </ol>
+</Section>

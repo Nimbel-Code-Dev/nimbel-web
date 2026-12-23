@@ -960,7 +960,46 @@ export const en = {
       },
     },
     process: {
-      title: "How do we do it?",
+      eyebrowNumber: "(03)",
+      eyebrow: "How we do it",
+      title: "From “I don't know what I have”",
+      titleHighlight: "to a stable project.",
+      access: {
+        title: "Access and documentation",
+        text: "We gather the repository, servers, domains and accounts.",
+        items: ["Repository", "Servers", "Domains", "Accounts"],
+      },
+      audit: {
+        title: "Technical audit",
+        text: "Code, security, architecture and what your customers already use.",
+        areas: ["Code", "Security", "Architecture", "Usage"],
+      },
+      risks: {
+        title: "Risks",
+        text: "What could fail, what's urgent and what can wait.",
+        urgent: "Urgent",
+        mayFail: "Could fail",
+        canWait: "Can wait",
+      },
+      recommendation: {
+        title: "Reasoned recommendation",
+        text: "Continue, fix or rebuild. We keep everything that's useful.",
+        options: ["Continue", "Fix", "Rebuild"],
+        note: "We keep everything that's useful",
+      },
+      budget: {
+        title: "Fixed budget",
+        text: "You know what the first phase costs before we start.",
+        phase: "Phase 1",
+        stamp: "Fixed",
+      },
+      stability: {
+        title: "Stabilize and move on",
+        text: "We leave the project stable and it grows in phases from there.",
+        today: "Today",
+        stable: "Stable",
+        growing: "Growing",
+      },
     },
     aiApps: {
       title: "Apps built with AI",

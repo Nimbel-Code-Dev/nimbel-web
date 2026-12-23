@@ -1,0 +1,25 @@
+---
+import PanelLabel from "@/components/ui/PanelLabel.astro";
+import PlaceholderLine from "@/components/ui/PlaceholderLine.astro";
+
+export type Props = {
+  phase: string;
+  stamp: string;
+};
+
+const { phase, stamp } = Astro.props;
+---
+
+<div class="relative mx-auto h-37 w-60 rotate-3 rounded-lg border border-subtle bg-primary px-4 pt-4 text-secondary">
+  <PanelLabel>{phase}</PanelLabel>
+  <div class="mt-3 flex flex-col gap-2.5">
+    <PlaceholderLine class="w-3/4" />
+    <PlaceholderLine class="w-5/9" />
+    <PlaceholderLine class="w-2/3" />
+  </div>
+  <p
+    class="absolute right-3 bottom-5 -rotate-9 rounded-md border-2 border-accent px-3 py-1.5 font-mortend text-xs font-bold text-accent uppercase"
+  >
+    {stamp}
+  </p>
+</div>

@@ -1,0 +1,13 @@
+---
+import CheckItem from "@/components/ui/CheckItem.astro";
+
+export type Props = {
+  items: readonly string[];
+};
+
+const { items } = Astro.props;
+---
+
+<ul class="grid grid-cols-[auto_auto] justify-between gap-y-10">
+  {items.map((item) => <CheckItem>{item}</CheckItem>)}
+</ul>

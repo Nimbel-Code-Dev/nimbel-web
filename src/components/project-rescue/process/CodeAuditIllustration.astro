@@ -1,0 +1,27 @@
+---
+import MagnifierIcon from "@/components/project-rescue/process/MagnifierIcon.astro";
+import Pill from "@/components/ui/Pill.astro";
+import PlaceholderLine from "@/components/ui/PlaceholderLine.astro";
+
+export type Props = {
+  areas: readonly string[];
+};
+
+const { areas } = Astro.props;
+---
+
+<div class="flex items-center justify-between">
+  <div class="relative flex h-39 w-9/20 flex-col justify-center gap-3 rounded-lg bg-primary px-3 text-secondary desktop:w-11/20 desktop:px-4">
+    <PlaceholderLine class="w-7/8" />
+    <PlaceholderLine class="ml-3 w-3/5" />
+    <PlaceholderLine class="ml-6 w-4/5" />
+    <PlaceholderLine class="w-1/2 text-accent" />
+    <PlaceholderLine class="ml-3 w-3/4" />
+    <PlaceholderLine class="ml-6 w-4/5" />
+    <PlaceholderLine class="w-4/7" />
+    <MagnifierIcon class="absolute top-1/4 left-2/3 w-1/2 text-accent" />
+  </div>
+  <ul class="flex flex-col items-end gap-3">
+    {areas.map((area) => <li class="flex"><Pill variant="ghost" size="sm">{area}</Pill></li>)}
+  </ul>
+</div>

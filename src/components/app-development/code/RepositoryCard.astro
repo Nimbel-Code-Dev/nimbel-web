@@ -1,5 +1,5 @@
 ---
-import OwnershipPoint from "@/components/app-development/code/OwnershipPoint.astro";
+import CheckItem from "@/components/ui/CheckItem.astro";
 import Card from "@/components/ui/Card.astro";
 import Pill from "@/components/ui/Pill.astro";
 import RepositoryFile from "@/components/ui/RepositoryFile.astro";
@@ -26,6 +26,6 @@ const { repo, owner, points, class: className } = Astro.props;
     <RepositoryFile type="document" name="README.md" size="md" />
   </ul>
   <ul class="mt-6 flex flex-col gap-5 desktop:gap-7">
-    {points.map((point) => <OwnershipPoint>{point}</OwnershipPoint>)}
+    {points.map((point) => <CheckItem>{point}</CheckItem>)}
   </ul>
 </Card>

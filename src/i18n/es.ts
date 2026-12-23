@@ -958,7 +958,46 @@ export const es = {
       },
     },
     process: {
-      title: "¿Cómo lo hacemos?",
+      eyebrowNumber: "(03)",
+      eyebrow: "Cómo lo hacemos",
+      title: "De «no sé qué tengo»",
+      titleHighlight: "a un proyecto estable.",
+      access: {
+        title: "Accesos y documentación",
+        text: "Reunimos el repositorio, los servidores, los dominios y las cuentas.",
+        items: ["Repositorio", "Servidores", "Dominios", "Cuentas"],
+      },
+      audit: {
+        title: "Auditoría técnica",
+        text: "Código, seguridad, arquitectura y lo que ya usan tus clientes.",
+        areas: ["Código", "Seguridad", "Arquitectura", "Uso"],
+      },
+      risks: {
+        title: "Riesgos",
+        text: "Qué puede fallar, qué es urgente y qué puede esperar.",
+        urgent: "Urgente",
+        mayFail: "Puede fallar",
+        canWait: "Puede esperar",
+      },
+      recommendation: {
+        title: "Recomendación razonada",
+        text: "Seguir, arreglar o rehacer. Se aprovecha todo lo que sirva.",
+        options: ["Seguir", "Arreglar", "Rehacer"],
+        note: "Se aprovecha todo lo que sirva",
+      },
+      budget: {
+        title: "Presupuesto cerrado",
+        text: "Sabes lo que cuesta la primera fase antes de empezar.",
+        phase: "Fase 1",
+        stamp: "Cerrado",
+      },
+      stability: {
+        title: "Estabilizar y seguir",
+        text: "Dejamos el proyecto estable y desde ahí crece por fases.",
+        today: "Hoy",
+        stable: "Estable",
+        growing: "Crece",
+      },
     },
     aiApps: {
       title: "Apps hechas con IA",

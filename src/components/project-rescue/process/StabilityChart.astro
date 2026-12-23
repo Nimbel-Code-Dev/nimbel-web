@@ -1,0 +1,24 @@
+---
+export type Props = {
+  today: string;
+  stable: string;
+  growing: string;
+};
+
+const { today, stable, growing } = Astro.props;
+---
+
+<svg viewBox="0 0 268 104" fill="none" class="w-full text-accent">
+  <polyline
+    points="1,64 24,25 47,87 70,17 94,79 117,56 171,56 218,40 266,2"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"></polyline>
+  <path d="M0 103H268" stroke="var(--border-color-subtle)"></path>
+</svg>
+<div class="mt-2 flex justify-between font-display text-xs font-semibold text-accent">
+  <span class="font-normal text-secondary">{today}</span>
+  <span>{stable}</span>
+  <span>{growing}</span>
+</div>
