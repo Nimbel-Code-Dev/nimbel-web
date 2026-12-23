@@ -1,0 +1,26 @@
+---
+import { Image } from "astro:assets";
+import appScreen from "@/assets/home/famba-home-screen-top.png";
+import PhoneMock from "@/components/ui/PhoneMock.astro";
+import Pill from "@/components/ui/Pill.astro";
+
+export type Props = {
+  pills: readonly string[];
+  screenAlt: string;
+};
+
+const { pills, screenAlt } = Astro.props;
+---
+
+<div class="flex justify-end pt-8 tablet:pt-0">
+  <ul class="flex flex-col items-end gap-4 pt-12 tablet:gap-9.5 tablet:pt-22">
+    <li class="mr-2 flex tablet:mr-4"><Pill variant="raised" size="responsive">{pills[0]}</Pill></li>
+    <li class="mr-5 flex tablet:mr-22"><Pill variant="raised" size="responsive">{pills[1]}</Pill></li>
+    <li class="mr-3 flex tablet:mr-8"><Pill variant="raised" size="responsive">{pills[2]}</Pill></li>
+  </ul>
+  <div class="h-56 w-44 shrink-0 overflow-hidden tablet:h-102 tablet:w-80">
+    <PhoneMock>
+      <Image src={appScreen} alt={screenAlt} class="block h-auto w-full" />
+    </PhoneMock>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+---
+import ChatBubble from "@/components/ui/ChatBubble.astro";
+
+export type Props = {
+  answers: readonly string[];
+  caption: string;
+};
+
+const { answers, caption } = Astro.props;
+---
+
+<div class="flex h-86.5 flex-col justify-center px-7">
+  <ul class="flex flex-col gap-6">
+    {
+      answers.map((answer, i) => (
+        <li>
+          <ChatBubble side={i % 2 === 1 ? "end" : "start"}>{answer}</ChatBubble>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="mt-10 text-xs text-secondary">{caption}</p>
+</div>

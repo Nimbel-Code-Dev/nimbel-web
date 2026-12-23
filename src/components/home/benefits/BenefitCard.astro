@@ -1,0 +1,22 @@
+---
+import Card from "@/components/ui/Card.astro";
+import NumberedHeading from "@/components/ui/NumberedHeading.astro";
+
+export type Props = {
+  number: string;
+  title: string;
+  flush?: boolean;
+  class?: string;
+};
+
+const { number, title, flush = false, class: className } = Astro.props;
+---
+
+<Card as="li" variant="outlined" class={className}>
+  <div class="px-6 pt-6 tablet:px-8 tablet:pt-8">
+    <NumberedHeading number={number} title={title} class={flush ? "max-w-108" : undefined} />
+  </div>
+  <div class:list={["mt-auto", !flush && "px-6 pt-10 pb-6 tablet:px-8 tablet:pb-8"]}>
+    <slot />
+  </div>
+</Card>

@@ -1,0 +1,16 @@
+---
+import Card from "@/components/ui/Card.astro";
+import NumberedHeading from "@/components/ui/NumberedHeading.astro";
+
+export type Props = {
+  number: string;
+  title: string;
+};
+
+const { number, title } = Astro.props;
+---
+
+<Card as="li" class="min-h-125 pb-8">
+  <slot />
+  <NumberedHeading number={number} title={title} size="lg" class="px-7" />
+</Card>

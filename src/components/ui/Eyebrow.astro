@@ -1,0 +1,14 @@
+---
+export type Props = {
+  number: string;
+  label: string;
+  class?: string;
+};
+
+const { number, label, class: className } = Astro.props;
+---
+
+<p class:list={["flex gap-2 font-display text-xs font-semibold uppercase", className]}>
+  <span class="text-accent">{number}</span>
+  <span class="text-secondary">{label}</span>
+</p>

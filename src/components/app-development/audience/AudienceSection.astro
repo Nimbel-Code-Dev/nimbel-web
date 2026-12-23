@@ -4,6 +4,7 @@ import DecisionIllustration from "@/components/app-development/audience/Decision
 import DeliverablesIllustration from "@/components/app-development/audience/DeliverablesIllustration.astro";
 import EvolutionIllustration from "@/components/app-development/audience/EvolutionIllustration.astro";
 import ScopeIllustration from "@/components/app-development/audience/ScopeIllustration.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 
 const locale = (Astro.currentLocale ?? "es") as Locale;
@@ -18,20 +19,15 @@ const { scope, decisions, deliverables, evolution } = audience;
   class="overflow-x-clip bg-primary py-16 desktop:pt-28 desktop:pb-24"
 >
   <div class="page-container">
-    <div class="fade-in-left flex flex-col gap-6">
-      <p class="flex gap-2 font-display text-xs font-semibold uppercase">
-        <span class="text-accent">{audience.eyebrowNumber}</span>
-        <span class="text-secondary">{audience.eyebrow}</span>
-      </p>
-      <h2
-        id="audience-title"
-        class="font-mortend text-2xl leading-8 font-bold tracking-[0.01em] uppercase text-primary tablet:text-3xl tablet:leading-10 desktop:text-4xl desktop:leading-12"
-      >
-        <span class="block">{audience.title}</span>
-        <span class="block text-secondary">{audience.titleHighlight}</span>
-      </h2>
-      <p class="paragraph paragraph-lg max-w-160 desktop:mt-2">{audience.subtitle}</p>
-    </div>
+    <SectionHeading
+      id="audience-title"
+      number={audience.eyebrowNumber}
+      label={audience.eyebrow}
+      title={audience.title}
+      highlight={audience.titleHighlight}
+      subtitle={audience.subtitle}
+      subtitleClass="max-w-160 desktop:mt-2"
+    />
 
     <ol class="mt-10 grid gap-4 tablet:grid-cols-2 desktop:grid-cols-4">
       <AudienceCard number="01" title={scope.title} text={scope.text}>

@@ -1,0 +1,30 @@
+---
+import ProgressDot from "@/components/ui/ProgressDot.astro";
+
+export type Release = {
+  version: string;
+  name: string;
+};
+
+export type Props = {
+  releases: readonly Release[];
+};
+
+const { releases } = Astro.props;
+---
+
+<ol>
+  {
+    releases.map(({ version, name }, i) => {
+      const isLast = i === releases.length - 1;
+      return (
+        <li class:list={["relative flex flex-col pl-8 font-display font-semibold", !isLast && "pb-5"]}>
+          {!isLast && <span aria-hidden="true" class="absolute top-5 -bottom-1 left-2 border-l border-strong" />}
+          <ProgressDot done={isLast} size="md" class="absolute top-1 left-0" />
+          <span class="text-sm text-secondary">{version}</span>
+          <span class="text-base text-primary">{name}</span>
+        </li>
+      );
+    })
+  }
+</ol>

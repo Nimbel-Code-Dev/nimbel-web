@@ -1,0 +1,25 @@
+---
+export type ChatBubbleSide = "start" | "end";
+export type ChatBubbleVariant = "outline" | "elevated" | "accent";
+
+export type Props = {
+  side: ChatBubbleSide;
+  variant?: ChatBubbleVariant;
+  class?: string;
+};
+
+const { side, variant = "outline", class: className } = Astro.props;
+
+const sides: Record<ChatBubbleSide, string> = {
+  start: "rounded-bl-sm",
+  end: "ml-auto rounded-br-sm",
+};
+
+const variants: Record<ChatBubbleVariant, string> = {
+  outline: "w-fit border border-subtle bg-primary px-4 py-2.5 text-sm text-primary",
+  elevated: "bg-elevated p-4 text-base leading-6 text-primary",
+  accent: "w-fit bg-accent px-4 py-2.5 text-sm font-medium text-accent-foreground",
+};
+---
+
+<div class:list={["rounded-xl", sides[side], variants[variant], className]}><slot /></div>

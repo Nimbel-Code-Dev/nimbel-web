@@ -1,0 +1,68 @@
+---
+import { Icon } from "astro-icon/components";
+import PriceBar from "@/components/home/pricing/PriceBar.astro";
+import PriceScale from "@/components/home/pricing/PriceScale.astro";
+import PricingPhase from "@/components/home/pricing/PricingPhase.astro";
+import Card from "@/components/ui/Card.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+import { navLinks } from "@/utils/navigation";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const { mvp, basic, next } = t("pricing", "phases");
+const pricingHref = navLinks.find(({ id }) => id === "pricing")?.href[locale] ?? undefined;
+---
+
+<section id="pricing" aria-labelledby="pricing-title" class="overflow-x-clip bg-primary py-16 desktop:py-28">
+  <div class="page-container">
+    <SectionHeading
+      id="pricing-title"
+      number={t("pricing", "eyebrowNumber")}
+      label={t("pricing", "eyebrow")}
+      title={t("pricing", "title")}
+      highlight={t("pricing", "titleHighlight")}
+      subtitle={t("pricing", "subtitle")}
+      layout="split"
+      subtitleClass="max-w-md"
+    />
+
+    <Card class="mt-12 px-6 py-8 tablet:px-8 tablet:py-10 desktop:mt-16 desktop:px-12 desktop:pt-20 desktop:pb-14">
+      <div class="grid gap-y-8 tablet:grid-cols-[27.08%_46.67%_1fr] tablet:gap-x-[1.25%] tablet:gap-y-3">
+        <ol class="contents">
+          <PricingPhase
+            title={mvp.title}
+            description={mvp.description}
+            price={mvp.price}
+            labelClass="tablet:pl-[10%]"
+            descriptionClass="tablet:max-w-40"
+          >
+            <PriceBar variant="secondary" class="left-1/4 w-[7.5%]" />
+          </PricingPhase>
+          <PricingPhase
+            title={basic.title}
+            description={basic.description}
+            price={basic.price}
+            tone="accent"
+            labelClass="tablet:pl-[19%]"
+          >
+            <PriceBar variant="accent" class="left-1/2 w-2/5" />
+          </PricingPhase>
+          <PricingPhase title={next.title} description={next.description} descriptionClass="tablet:max-w-40">
+            <PriceBar variant="open" />
+          </PricingPhase>
+        </ol>
+        <PriceScale amounts={t("pricing", "scale")} />
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-6 border-t border-subtle pt-8 desktop:mt-10 desktop:pt-10">
+        <p class="paragraph paragraph-sm">{t("pricing", "note")}</p>
+        <TextLink href={pricingHref} underline="hover">
+          {t("pricing", "link")}
+          <Icon slot="icon-end" name="material-symbols:arrow-right-alt" />
+        </TextLink>
+      </div>
+    </Card>
+  </div>
+</section>

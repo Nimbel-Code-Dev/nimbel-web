@@ -1,0 +1,43 @@
+---
+export type DisplayTitleTag = "h1" | "h2" | "p";
+export type DisplayTitleSize = "sm" | "md" | "lg";
+export type DisplayTitleTone = "secondary" | "accent" | "on-accent";
+
+export type Props = {
+  as?: DisplayTitleTag;
+  id?: string;
+  title: string;
+  highlight: string;
+  size?: DisplayTitleSize;
+  tone?: DisplayTitleTone;
+  class?: string;
+};
+
+const { as: Tag = "h2", id, title, highlight, size = "md", tone = "secondary", class: className } = Astro.props;
+
+const sizes: Record<DisplayTitleSize, string> = {
+  sm: "text-lg leading-7 tablet:text-2xl tablet:leading-10 desktop:text-3xl desktop:leading-10",
+  md: "text-2xl leading-8 tablet:text-3xl tablet:leading-10 desktop:text-4xl desktop:leading-12",
+  lg: "text-2xl leading-8 tablet:text-3xl tablet:leading-10 desktop:text-5xl desktop:leading-13",
+};
+
+const titleTones: Record<DisplayTitleTone, string> = {
+  secondary: "text-primary",
+  accent: "text-primary",
+  "on-accent": "text-accent-foreground",
+};
+
+const highlightTones: Record<DisplayTitleTone, string> = {
+  secondary: "text-secondary",
+  accent: "text-accent",
+  "on-accent": "text-accent-secondary-foreground",
+};
+---
+
+<Tag
+  id={id}
+  class:list={["font-mortend font-bold tracking-[0.01em] uppercase", sizes[size], titleTones[tone], className]}
+>
+  <span class="block">{title}</span>
+  <span class:list={["block", highlightTones[tone]]}>{highlight}</span>
+</Tag>

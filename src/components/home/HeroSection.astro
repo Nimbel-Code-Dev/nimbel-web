@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import Button from "@/components/ui/Button.astro";
+import DisplayTitle from "@/components/ui/DisplayTitle.astro";
 import heroDark from "@/assets/home/hero-keys-dark.png";
 import heroLight from "@/assets/home/hero-keys-light.png";
 import { useTranslations, type Locale } from "@/i18n/utils";
@@ -40,12 +41,13 @@ const pricing = `${homeHref[locale] ?? "/"}#pricing`;
 
   <div class="page-container fade-in-left flex flex-col items-start gap-6">
     <h1 class="sr-only">{t("hero", "headline")}</h1>
-    <p
-      class="max-w-4xl font-mortend text-2xl leading-8 font-bold tracking-[0.01em] uppercase text-primary tablet:text-3xl tablet:leading-10 desktop:text-4xl desktop:leading-12"
-    >
-      <span class="block">{t("hero", "title")}</span>
-      <span class="block text-accent">{t("hero", "titleHighlight")}</span>
-    </p>
+    <DisplayTitle
+      as="p"
+      tone="accent"
+      title={t("hero", "title")}
+      highlight={t("hero", "titleHighlight")}
+      class="max-w-4xl"
+    />
     <p class="paragraph paragraph-lg max-w-lg">
       {t("hero", "subtitle")}
     </p>

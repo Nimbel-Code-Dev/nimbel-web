@@ -1,0 +1,16 @@
+---
+import BudgetRow from "@/components/home/problem/BudgetRow.astro";
+
+export type Props = {
+  label: string;
+  prices: readonly string[];
+};
+
+const { label, prices } = Astro.props;
+---
+
+<ul class="flex h-86.5 flex-col justify-center gap-8 px-7">
+  <BudgetRow label={label.replace("{n}", "1")} price={prices[0]} barClass="w-1/3" />
+  <BudgetRow label={label.replace("{n}", "2")} price={prices[1]} barClass="w-6/7" />
+  <BudgetRow label={label.replace("{n}", "3")} price={prices[2]} barClass="w-5/9" />
+</ul>

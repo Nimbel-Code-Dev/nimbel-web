@@ -7,8 +7,8 @@ type BaseProps = {
   underline?: TextLinkUnderline;
   class?: string;
 };
-type AsButton = Omit<HTMLAttributes<"button">, "class"> & { href?: undefined };
-type AsLink = Omit<HTMLAttributes<"a">, "class"> & { href: string };
+type AsButton = Omit<HTMLAttributes<"button">, "class"> & { href?: never };
+type AsLink = Omit<HTMLAttributes<"a">, "class"> & { href: string | undefined };
 
 export type Props = BaseProps & (AsButton | AsLink);
 
@@ -19,8 +19,14 @@ const underlines: Record<TextLinkUnderline, string> = {
   hover: "hover:underline",
 };
 
-const Tag = href === undefined ? "button" : "a";
-const attrs: Record<string, unknown> = href === undefined ? { type: "button", ...rest } : { href, ...rest };
+const hasIconEnd = Astro.slots.has("icon-end");
+
+// href={undefined} es un enlace a una página que aún no existe: sigue siendo <a>
+const isLink = "href" in Astro.props;
+const Tag = isLink ? "a" : "button";
+const attrs: Record<string, unknown> = isLink ? { href, ...rest } : { type: "button", ...rest };
+// Sin trim, el salto de línea del slot separa el texto del icono
+const content = (await Astro.slots.render("default")).trim();
 ---
 
 <Tag
@@ -31,5 +37,5 @@ const attrs: Record<string, unknown> = href === undefined ? { type: "button", ..
   ]}
   {...attrs}
 >
-  <slot />
+  <Fragment set:html={content} />{hasIconEnd && <>&nbsp;<span class="[&_svg]:ml-1 [&_svg]:inline-block [&_svg]:size-5" aria-hidden="true"><slot name="icon-end" /></span></>}
 </Tag>

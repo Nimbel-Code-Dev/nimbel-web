@@ -1,0 +1,39 @@
+---
+export type PricingPhaseTone = "secondary" | "accent";
+
+export type Props = {
+  title: string;
+  description: string;
+  price?: string;
+  tone?: PricingPhaseTone;
+  labelClass?: string;
+  descriptionClass?: string;
+};
+
+const { title, description, price, tone = "secondary", labelClass, descriptionClass } = Astro.props;
+
+const tones: Record<PricingPhaseTone, string> = {
+  secondary: "text-primary",
+  accent: "text-accent",
+};
+---
+
+<li class="flex min-w-0 flex-col justify-end gap-4 max-tablet:last:order-last">
+  <div class:list={["flex flex-col gap-1", labelClass]}>
+    <h3 class="font-display text-xl leading-7 font-semibold text-primary">{title}</h3>
+    {
+      price && (
+        <p
+          class:list={[
+            "font-mortend text-lg leading-7 font-bold whitespace-nowrap min-[23rem]:text-xl min-[23rem]:leading-7 tablet:order-last tablet:mt-1 tablet:text-lg tablet:leading-7 desktop:text-xl desktop:leading-7",
+            tones[tone],
+          ]}
+        >
+          {price}
+        </p>
+      )
+    }
+    <p class:list={["paragraph paragraph-sm", descriptionClass]}>{description}</p>
+  </div>
+  <slot />
+</li>

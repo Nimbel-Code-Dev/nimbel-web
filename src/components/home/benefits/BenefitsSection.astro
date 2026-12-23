@@ -1,0 +1,62 @@
+---
+import BenefitCard from "@/components/home/benefits/BenefitCard.astro";
+import ClarityChat from "@/components/home/benefits/ClarityChat.astro";
+import OwnershipIllustration from "@/components/home/benefits/OwnershipIllustration.astro";
+import PhaseList from "@/components/home/benefits/PhaseList.astro";
+import ReleaseTimeline from "@/components/home/benefits/ReleaseTimeline.astro";
+import RepositoryIllustration from "@/components/home/benefits/RepositoryIllustration.astro";
+import DisplayTitle from "@/components/ui/DisplayTitle.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const ownership = t("benefits", "ownership");
+const phases = t("benefits", "phases");
+const clarity = t("benefits", "clarity");
+const growth = t("benefits", "growth");
+const handover = t("benefits", "handover");
+---
+
+<section
+  id="benefits"
+  aria-labelledby="benefits-title"
+  class="border-b border-subtle bg-elevated py-16 desktop:py-28"
+>
+  <div class="page-container">
+    <SectionHeading
+      id="benefits-title"
+      number={t("benefits", "eyebrowNumber")}
+      label={t("benefits", "eyebrow")}
+      title={t("benefits", "title")}
+      highlight={t("benefits", "titleHighlight")}
+    />
+
+    <ol class="mt-12 grid gap-4 tablet:grid-cols-2 desktop:mt-18 desktop:grid-cols-12">
+      <BenefitCard number="01" title={ownership.title} flush class="tablet:col-span-2 desktop:col-span-7">
+        <OwnershipIllustration pills={ownership.pills} screenAlt={ownership.screenAlt} />
+      </BenefitCard>
+      <BenefitCard number="02" title={phases.title} class="desktop:col-span-5">
+        <PhaseList label={phases.label} items={phases.items} badge={phases.badge} />
+      </BenefitCard>
+      <BenefitCard number="03" title={clarity.title} class="desktop:col-span-4 desktop:min-h-118">
+        <ClarityChat message={clarity.message} reply={clarity.reply} />
+      </BenefitCard>
+      <BenefitCard number="04" title={growth.title} class="desktop:col-span-4 desktop:min-h-118">
+        <ReleaseTimeline releases={growth.releases} />
+      </BenefitCard>
+      <BenefitCard number="05" title={handover.title} class="desktop:col-span-4 desktop:min-h-118">
+        <RepositoryIllustration repo={handover.repo} owner={handover.owner} docsNote={handover.docsNote} />
+      </BenefitCard>
+    </ol>
+
+    <DisplayTitle
+      as="p"
+      size="sm"
+      tone="accent"
+      title={t("benefits", "closing")}
+      highlight={t("benefits", "closingHighlight")}
+      class="fade-in-left mt-12 max-w-5xl desktop:mt-16"
+    />
+  </div>
+</section>

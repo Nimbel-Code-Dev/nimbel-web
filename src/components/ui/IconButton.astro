@@ -1,0 +1,31 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type IconButtonVariant = "primary" | "outline";
+
+export type Props = Omit<HTMLAttributes<"button">, "class" | "aria-label"> & {
+  label: string;
+  variant?: IconButtonVariant;
+  class?: string;
+};
+
+const { label, variant = "outline", class: className, ...rest } = Astro.props;
+
+const variants: Record<IconButtonVariant, string> = {
+  primary: "border-transparent bg-accent text-accent-foreground hover:bg-accent-hover",
+  outline: "border-subtle text-primary hover:border-strong",
+};
+---
+
+<button
+  type="button"
+  aria-label={label}
+  class:list={[
+    "focus-ring inline-flex size-11 cursor-pointer items-center justify-center rounded-full border transition-colors duration-200 [&_svg]:size-5",
+    variants[variant],
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</button>

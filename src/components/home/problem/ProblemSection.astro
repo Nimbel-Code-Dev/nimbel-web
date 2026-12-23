@@ -1,0 +1,42 @@
+---
+import AnswersIllustration from "@/components/home/problem/AnswersIllustration.astro";
+import BudgetIllustration from "@/components/home/problem/BudgetIllustration.astro";
+import PathsIllustration from "@/components/home/problem/PathsIllustration.astro";
+import ProblemCard from "@/components/home/problem/ProblemCard.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const paths = t("problem", "paths");
+const budget = t("problem", "budget");
+const trust = t("problem", "trust");
+---
+
+<section id="problem" aria-labelledby="problem-title" class="overflow-x-clip bg-primary py-16 desktop:pt-28 desktop:pb-14">
+  <div class="page-container">
+    <SectionHeading
+      id="problem-title"
+      number={t("problem", "eyebrowNumber")}
+      label={t("problem", "eyebrow")}
+      title={t("problem", "title")}
+      highlight={t("problem", "titleHighlight")}
+      subtitle={t("problem", "subtitle")}
+      layout="split"
+      titleClass="max-w-xl"
+      subtitleClass="max-w-104 desktop:mr-16"
+    />
+
+    <ol class="mt-16 grid gap-grid-gutter desktop:mt-22 desktop:grid-cols-3">
+      <ProblemCard number="01" title={paths.title}>
+        <PathsIllustration start={paths.start} design={paths.design} code={paths.code} platform={paths.platform} />
+      </ProblemCard>
+      <ProblemCard number="02" title={budget.title}>
+        <BudgetIllustration label={budget.label} prices={budget.prices} />
+      </ProblemCard>
+      <ProblemCard number="03" title={trust.title}>
+        <AnswersIllustration answers={trust.answers} caption={trust.caption} />
+      </ProblemCard>
+    </ol>
+  </div>
+</section>

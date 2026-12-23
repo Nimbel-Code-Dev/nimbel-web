@@ -11,7 +11,7 @@ El diseño manda en la composición; el **design system** manda en los valores. 
 
 - `git status`: el usuario suele dejar los assets del diseño sin comitear. Abre cada uno y apunta sus medidas.
 - `src/styles/` completo: tokens de color, fuentes, breakpoints y utilidades de layout.
-- `src/components/ui/` y la sección ya hecha más parecida (`src/components/home/ProblemSection.astro` es buena referencia): copia sus patrones de cabecera, grid y textos.
+- `src/components/ui/` y la sección ya hecha más parecida (`src/components/home/problem/ProblemSection.astro` es buena referencia): copia sus patrones de cabecera, grid y textos.
 - Si hay textos nuevos, las reglas de SEO de `CLAUDE.md`.
 
 Hecho cuando cada color, fuente, icono y asset del diseño, en claro y en oscuro, tiene asignado un token o archivo existente, o está en la lista de lo que falta.

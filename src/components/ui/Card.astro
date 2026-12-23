@@ -1,0 +1,21 @@
+---
+export type CardTag = "div" | "li";
+export type CardVariant = "elevated" | "outlined";
+
+export type Props = {
+  as?: CardTag;
+  variant?: CardVariant;
+  class?: string;
+};
+
+const { as: Tag = "div", variant = "elevated", class: className } = Astro.props;
+
+const variants: Record<CardVariant, string> = {
+  elevated: "bg-elevated",
+  outlined: "border border-subtle bg-primary",
+};
+---
+
+<Tag class:list={["fade-in-up flex flex-col overflow-hidden rounded-xl", variants[variant], className]}>
+  <slot />
+</Tag>

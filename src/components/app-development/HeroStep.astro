@@ -1,0 +1,31 @@
+---
+export type HeroStepSide = "left" | "right";
+
+export type Props = {
+  title: string;
+  text: string;
+  side: HeroStepSide;
+  class?: string;
+};
+
+const { title, text, side, class: className } = Astro.props;
+
+const sides: Record<HeroStepSide, string> = {
+  left: "tablet:col-start-1 tablet:flex-row",
+  right: "tablet:col-start-3 tablet:flex-row-reverse",
+};
+---
+
+<li
+  class:list={[
+    "flex items-start gap-3 tablet:items-center tablet:justify-end tablet:self-center desktop:gap-4",
+    sides[side],
+    className,
+  ]}
+>
+  <div class="flex flex-col gap-1 desktop:w-60">
+    <p class="font-display text-base font-semibold text-primary">{title}</p>
+    <p class="paragraph paragraph-sm">{text}</p>
+  </div>
+  <span aria-hidden="true" class="hidden w-6 shrink-0 border-t border-strong tablet:block lg:w-12 desktop:w-18"></span>
+</li>

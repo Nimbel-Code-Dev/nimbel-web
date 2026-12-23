@@ -1,0 +1,52 @@
+---
+import DisplayTitle from "@/components/ui/DisplayTitle.astro";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+
+export type SectionHeadingLayout = "stacked" | "split" | "split-end";
+
+export type Props = {
+  id: string;
+  number: string;
+  label: string;
+  title: string;
+  highlight: string;
+  subtitle?: string;
+  layout?: SectionHeadingLayout;
+  titleClass?: string;
+  subtitleClass?: string;
+};
+
+const {
+  id,
+  number,
+  label,
+  title,
+  highlight,
+  subtitle,
+  layout = "stacked",
+  titleClass,
+  subtitleClass,
+} = Astro.props;
+
+const layouts: Record<SectionHeadingLayout, string> = {
+  stacked: "",
+  split: "desktop:flex-row desktop:items-start desktop:justify-between",
+  "split-end": "desktop:flex-row desktop:items-end desktop:justify-between",
+};
+---
+
+<div class="flex flex-col gap-6">
+  <Eyebrow number={number} label={label} class="fade-in-left" />
+  <div class:list={["flex flex-col gap-6", layouts[layout]]}>
+    <DisplayTitle id={id} title={title} highlight={highlight} class={["fade-in-left", titleClass].filter(Boolean).join(" ")} />
+    {
+      subtitle && (
+        <p
+          class:list={["paragraph paragraph-lg", layout === "stacked" ? "fade-in-left" : "fade-in-right", subtitleClass]}
+        >
+          {subtitle}
+        </p>
+      )
+    }
+  </div>
+</div>

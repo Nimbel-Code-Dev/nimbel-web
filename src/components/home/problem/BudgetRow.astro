@@ -1,0 +1,19 @@
+---
+export type Props = {
+  label: string;
+  price: string;
+  barClass: string;
+};
+
+const { label, price, barClass } = Astro.props;
+---
+
+<li class="flex flex-col gap-2">
+  <div class="flex items-center justify-between text-sm">
+    <span class="text-secondary">{label}</span>
+    <span class="font-display font-semibold text-primary">{price}</span>
+  </div>
+  <div class="h-2.5 overflow-hidden rounded-full bg-primary">
+    <div class:list={["h-full rounded-full bg-muted", barClass]}></div>
+  </div>
+</li>

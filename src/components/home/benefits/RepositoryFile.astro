@@ -1,0 +1,24 @@
+---
+import { Icon } from "astro-icon/components";
+
+export type RepositoryFileType = "folder" | "document";
+
+export type Props = {
+  type: RepositoryFileType;
+  name: string;
+  note?: string;
+};
+
+const { type, name, note } = Astro.props;
+
+const icons: Record<RepositoryFileType, string> = {
+  folder: "material-symbols:arrow-right",
+  document: "material-symbols:notes",
+};
+---
+
+<li class="flex items-center gap-2 border-t border-subtle px-4 py-2">
+  <Icon name={icons[type]} class="size-4 shrink-0" aria-hidden="true" />
+  {name}
+  {note && <span class="ml-auto text-xs text-secondary">{note}</span>}
+</li>

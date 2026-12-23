@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import keys from "@/assets/home/hero-keys-dark.png";
 import BookingCard from "@/components/booking/BookingCard.astro";
+import DisplayTitle from "@/components/ui/DisplayTitle.astro";
 import TextLink from "@/components/ui/TextLink.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 import { homeHref } from "@/utils/navigation";
@@ -26,16 +27,16 @@ const pricing = `${homeHref[locale] ?? "/"}#pricing`;
         sizes="(min-width: 40rem) 36rem, 100vw"
         class="fade-in-left aspect-7/3 h-auto w-full max-w-xl object-cover object-center mix-blend-lighten mask-t-from-85% mask-t-to-96% mask-r-from-65% mask-r-to-86% mask-b-from-90% mask-b-to-100% mask-l-from-65% mask-l-to-95%"
       />
-      <h2
+      <DisplayTitle
         id="booking-title"
-        class="fade-in-left mt-8 font-mortend text-2xl leading-8 font-bold tracking-[0.01em] uppercase text-primary tablet:text-3xl tablet:leading-10 desktop:mt-12 desktop:text-4xl desktop:leading-12"
-      >
-        <span class="block">{t("booking", "title")}</span>
-        <span class="block text-secondary">{t("booking", "titleHighlight")}</span>
-      </h2>
+        title={t("booking", "title")}
+        highlight={t("booking", "titleHighlight")}
+        class="fade-in-left mt-8 desktop:mt-12"
+      />
       <p class="fade-in-left mt-6 max-w-140 paragraph paragraph-lg">{t("booking", "subtitle")}</p>
       <TextLink href={pricing} underline="hover" class="fade-in-left mt-6">
-        {t("booking", "pricingLink")}&nbsp;<Icon name="material-symbols:arrow-right-alt" class="ml-1 inline-block size-5" />
+        {t("booking", "pricingLink")}
+        <Icon slot="icon-end" name="material-symbols:arrow-right-alt" />
       </TextLink>
     </div>
 

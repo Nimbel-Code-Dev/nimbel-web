@@ -1,0 +1,37 @@
+---
+import StepCard from "@/components/home/steps/StepCard.astro";
+import DisplayTitle from "@/components/ui/DisplayTitle.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const [first, second, third] = t("steps", "items");
+---
+
+<section id="steps" aria-labelledby="steps-title" class="overflow-x-clip bg-accent py-16 desktop:py-24">
+  <div class="page-container">
+    <DisplayTitle
+      id="steps-title"
+      tone="on-accent"
+      title={t("steps", "title")}
+      highlight={t("steps", "titleHighlight")}
+      class="fade-in-left"
+    />
+
+    <ol class="mt-12 grid gap-grid-gutter tablet:grid-cols-3 desktop:mt-24">
+      <StepCard number="01" title={first.title} description={first.description} imageClass="-top-[13%] left-0 w-[222%]" />
+      <StepCard
+        number="02"
+        title={second.title}
+        description={second.description}
+        imageClass="-top-[78%] -left-[50.5%] w-[227%]"
+      />
+      <StepCard
+        number="03"
+        title={third.title}
+        description={third.description}
+        imageClass="-top-[220%] -left-[159.5%] w-[259.5%]"
+      />
+    </ol>
+  </div>
+</section>

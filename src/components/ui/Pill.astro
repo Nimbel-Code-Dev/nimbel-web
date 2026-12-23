@@ -1,0 +1,40 @@
+---
+export type PillVariant = "outline" | "muted" | "raised" | "accent";
+export type PillSize = "sm" | "md" | "lg" | "responsive";
+
+export type Props = {
+  variant?: PillVariant;
+  size?: PillSize;
+  class?: string;
+};
+
+const { variant = "outline", size = "md", class: className } = Astro.props;
+
+const variants: Record<PillVariant, string> = {
+  outline: "border border-subtle bg-primary text-primary",
+  muted: "border border-subtle text-secondary",
+  raised: "border border-subtle bg-elevated text-primary shadow-lg dark:bg-primary dark:shadow-none",
+  accent: "bg-accent font-display font-semibold text-accent-foreground",
+};
+
+const sizes: Record<PillSize, string> = {
+  sm: "h-7 px-2.5 text-xs",
+  md: "h-8 px-2.5 text-xs font-medium",
+  lg: "h-9 px-4.5 text-sm",
+  responsive: "h-9 px-3 text-xs font-medium tablet:h-11 tablet:px-4.5 tablet:text-sm",
+};
+
+const hasIconStart = Astro.slots.has("icon-start");
+---
+
+<span
+  class:list={[
+    "inline-flex shrink-0 items-center gap-1 rounded-full whitespace-nowrap",
+    variants[variant],
+    sizes[size],
+    className,
+  ]}
+>
+  {hasIconStart && <span class="inline-flex shrink-0 [&_svg]:size-4" aria-hidden="true"><slot name="icon-start" /></span>}
+  <slot />
+</span>

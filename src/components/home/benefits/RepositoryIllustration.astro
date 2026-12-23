@@ -1,0 +1,25 @@
+---
+import RepositoryFile from "@/components/home/benefits/RepositoryFile.astro";
+import Pill from "@/components/ui/Pill.astro";
+
+export type Props = {
+  repo: string;
+  owner: string;
+  docsNote: string;
+};
+
+const { repo, owner, docsNote } = Astro.props;
+---
+
+<div class="rounded-xl bg-elevated pb-3 text-sm text-primary">
+  <div class="flex flex-col items-start gap-2 px-4 py-3">
+    <p class="font-semibold">{repo}</p>
+    <Pill variant="muted" size="sm">{owner}</Pill>
+  </div>
+  <ul>
+    <RepositoryFile type="folder" name="app/" />
+    <RepositoryFile type="folder" name="backend/" />
+    <RepositoryFile type="folder" name="docs/" note={docsNote} />
+    <RepositoryFile type="document" name="README.md" />
+  </ul>
+</div>

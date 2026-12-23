@@ -1,0 +1,26 @@
+---
+export type ProgressDotSize = "sm" | "md";
+
+export type Props = {
+  done?: boolean;
+  size?: ProgressDotSize;
+  class?: string;
+};
+
+const { done = false, size = "sm", class: className } = Astro.props;
+
+const sizes: Record<ProgressDotSize, string> = {
+  sm: "size-3.5",
+  md: "size-4",
+};
+---
+
+<span
+  aria-hidden="true"
+  class:list={[
+    "block rounded-full border",
+    sizes[size],
+    done ? "border-accent bg-accent" : "border-strong bg-primary",
+    className,
+  ]}
+></span>

@@ -1,0 +1,12 @@
+---
+import Pill from "@/components/ui/Pill.astro";
+
+export type Props = {
+  label: string;
+  class?: string;
+};
+
+const { label, class: className } = Astro.props;
+---
+
+<li class:list={["absolute flex -translate-1/2", className]}><Pill size="lg">{label}</Pill></li>
