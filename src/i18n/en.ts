@@ -897,7 +897,37 @@ export const en = {
       "We review AI-built apps that only half work and projects another provider left unfinished, and tell you whether to continue, fix or rebuild.",
     breadcrumb: "Project rescue",
     hero: {
+      eyebrowNumber: "(01)",
+      eyebrow: "Software project rescue",
       title: "Software project rescue",
+      titleHighlight: "and half-finished apps.",
+      subtitle:
+        "We review AI-built apps that only half work and projects another provider left unfinished, and tell you, with reasons, whether to continue, fix or rebuild.",
+      cta: "Tell us about your project",
+      report: {
+        title: "Technical audit",
+        note: "Illustrative example",
+        code: {
+          label: "Code",
+          value: "Reviewed",
+        },
+        security: {
+          label: "Security",
+          value: "2 urgent risks",
+        },
+        architecture: {
+          label: "Architecture",
+          value: "Reusable",
+        },
+        access: {
+          label: "Access",
+          value: "Recovered",
+        },
+        recommendation: {
+          label: "Recommendation",
+          value: "Fix and continue",
+        },
+      },
     },
     symptoms: {
       title: "Does this sound familiar?",

@@ -2,9 +2,7 @@
 import { Image } from "astro:assets";
 import appScreen from "@/assets/app-development/famba-trips-screen.png";
 import HeroStep from "@/components/app-development/HeroStep.astro";
-import Button from "@/components/ui/Button.astro";
-import DisplayTitle from "@/components/ui/DisplayTitle.astro";
-import Eyebrow from "@/components/ui/Eyebrow.astro";
+import PageHero from "@/components/ui/PageHero.astro";
 import PhoneMock from "@/components/ui/PhoneMock.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 
@@ -13,63 +11,55 @@ const t = useTranslations(locale);
 const hero = t("appDevelopment", "hero");
 ---
 
-<section
-  id="hero"
-  aria-labelledby="hero-title"
-  class="overflow-x-clip bg-primary pt-12 pb-16 desktop:pt-30 desktop:pb-28"
+<PageHero
+  number={hero.eyebrowNumber}
+  label={hero.eyebrow}
+  title={hero.title}
+  highlight={hero.titleHighlight}
+  subtitle={hero.subtitle}
+  cta={hero.cta}
 >
-  <div class="page-container">
-    <div class="fade-in-left flex flex-col gap-6">
-      <Eyebrow number={hero.eyebrowNumber} label={hero.eyebrow} />
-      <DisplayTitle as="h1" id="hero-title" size="lg" title={hero.title} highlight={hero.titleHighlight} />
-      <div class="grid grid-cols-1 items-start gap-6 desktop:mt-3 desktop:grid-cols-2 desktop:gap-x-grid-gutter">
-        <p class="paragraph paragraph-lg max-w-160">{hero.subtitle}</p>
-        <Button href="#booking" variant="primary" size="lg" class="max-w-full justify-self-start">{hero.cta}</Button>
-      </div>
+  <div
+    data-tilt-area
+    class="fade-in-up mt-10 grid gap-10 rounded-xl border border-subtle bg-elevated px-6 py-12 tablet:grid-cols-[1fr_auto_1fr] tablet:grid-rows-2 tablet:gap-x-2 tablet:gap-y-0 desktop:mt-8 desktop:gap-x-4"
+  >
+    <div class="tilt mx-auto w-56 drop-shadow-2xl tablet:col-start-2 tablet:row-span-2 tablet:row-start-1 desktop:w-60">
+      <PhoneMock>
+        <Image
+          src={appScreen}
+          alt={hero.screenAlt}
+          loading="eager"
+          widths={[240, 480, 720]}
+          sizes="240px"
+          class="block size-full object-cover"
+        />
+      </PhoneMock>
     </div>
-
-    <div
-      data-tilt-area
-      class="fade-in-up mt-10 grid gap-10 rounded-xl border border-subtle bg-elevated px-6 py-12 tablet:grid-cols-[1fr_auto_1fr] tablet:grid-rows-2 tablet:gap-x-2 tablet:gap-y-0 desktop:mt-8 desktop:gap-x-4"
-    >
-      <div class="tilt mx-auto w-56 drop-shadow-2xl tablet:col-start-2 tablet:row-span-2 tablet:row-start-1 desktop:w-60">
-        <PhoneMock>
-          <Image
-            src={appScreen}
-            alt={hero.screenAlt}
-            loading="eager"
-            widths={[240, 480, 720]}
-            sizes="240px"
-            class="block size-full object-cover"
-          />
-        </PhoneMock>
-      </div>
-      <ul class="grid grid-cols-2 gap-x-4 gap-y-6 tablet:contents">
-        <HeroStep
-          title={hero.steps.design.title}
-          text={hero.steps.design.text}
-          side="left"
-          class="tablet:row-start-1 tablet:-translate-y-2.5"
-        />
-        <HeroStep
-          title={hero.steps.development.title}
-          text={hero.steps.development.text}
-          side="left"
-          class="tablet:row-start-2 tablet:-translate-y-10"
-        />
-        <HeroStep
-          title={hero.steps.launch.title}
-          text={hero.steps.launch.text}
-          side="right"
-          class="tablet:row-start-1 tablet:translate-y-5"
-        />
-        <HeroStep
-          title={hero.steps.maintenance.title}
-          text={hero.steps.maintenance.text}
-          side="right"
-          class="tablet:row-start-2 tablet:-translate-y-1"
-        />
-      </ul>
-    </div>
+    <ul class="grid grid-cols-2 gap-x-4 gap-y-6 tablet:contents">
+      <HeroStep
+        title={hero.steps.design.title}
+        text={hero.steps.design.text}
+        side="left"
+        class="tablet:row-start-1 tablet:-translate-y-2.5"
+      />
+      <HeroStep
+        title={hero.steps.development.title}
+        text={hero.steps.development.text}
+        side="left"
+        class="tablet:row-start-2 tablet:-translate-y-10"
+      />
+      <HeroStep
+        title={hero.steps.launch.title}
+        text={hero.steps.launch.text}
+        side="right"
+        class="tablet:row-start-1 tablet:translate-y-5"
+      />
+      <HeroStep
+        title={hero.steps.maintenance.title}
+        text={hero.steps.maintenance.text}
+        side="right"
+        class="tablet:row-start-2 tablet:-translate-y-1"
+      />
+    </ul>
   </div>
-</section>
+</PageHero>

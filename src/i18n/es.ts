@@ -895,7 +895,37 @@ export const es = {
       "Revisamos apps hechas con IA que funcionan a medias y proyectos que otro proveedor dejó sin terminar, y te decimos si conviene seguir, arreglar o rehacer.",
     breadcrumb: "Rescate de proyectos",
     hero: {
+      eyebrowNumber: "(01)",
+      eyebrow: "Rescate de proyectos de software",
       title: "Rescate de proyectos de software",
+      titleHighlight: "y apps a medias.",
+      subtitle:
+        "Revisamos apps hechas con IA que funcionan a medias y proyectos que otro proveedor dejó sin terminar, y te decimos, con razones, si conviene seguir, arreglar o rehacer.",
+      cta: "Cuéntanos tu proyecto",
+      report: {
+        title: "Auditoría técnica",
+        note: "Ejemplo ilustrativo",
+        code: {
+          label: "Código",
+          value: "Revisado",
+        },
+        security: {
+          label: "Seguridad",
+          value: "2 riesgos urgentes",
+        },
+        architecture: {
+          label: "Arquitectura",
+          value: "Se aprovecha",
+        },
+        access: {
+          label: "Accesos",
+          value: "Recuperados",
+        },
+        recommendation: {
+          label: "Recomendación",
+          value: "Arreglar y seguir",
+        },
+      },
     },
     symptoms: {
       title: "¿Te pasa esto?",

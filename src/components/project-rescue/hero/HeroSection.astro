@@ -1,0 +1,25 @@
+---
+import AuditReport from "@/components/project-rescue/hero/AuditReport.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const hero = t("projectRescue", "hero");
+---
+
+<PageHero
+  number={hero.eyebrowNumber}
+  label={hero.eyebrow}
+  title={hero.title}
+  highlight={hero.titleHighlight}
+  subtitle={hero.subtitle}
+  cta={hero.cta}
+  titleClass="desktop:max-w-5xl"
+>
+  <div
+    class="fade-in-up mt-8 desktop:rounded-xl desktop:border desktop:border-subtle desktop:bg-elevated desktop:pt-14 desktop:pb-10"
+  >
+    <AuditReport class="desktop:mx-auto desktop:max-w-160" />
+  </div>
+</PageHero>

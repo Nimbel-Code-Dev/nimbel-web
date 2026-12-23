@@ -1,0 +1,36 @@
+---
+import Button from "@/components/ui/Button.astro";
+import DisplayTitle from "@/components/ui/DisplayTitle.astro";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+
+export type Props = {
+  number: string;
+  label: string;
+  title: string;
+  highlight: string;
+  subtitle: string;
+  cta: string;
+  titleClass?: string;
+};
+
+const { number, label, title, highlight, subtitle, cta, titleClass } = Astro.props;
+---
+
+<section
+  id="hero"
+  aria-labelledby="hero-title"
+  class="overflow-x-clip bg-primary pt-12 pb-16 desktop:pt-30 desktop:pb-28"
+>
+  <div class="page-container">
+    <div class="fade-in-left flex flex-col gap-6">
+      <Eyebrow number={number} label={label} />
+      <DisplayTitle as="h1" id="hero-title" size="lg" title={title} highlight={highlight} class={titleClass} />
+      <div class="grid grid-cols-1 items-start gap-6 desktop:mt-3 desktop:grid-cols-2 desktop:gap-x-grid-gutter">
+        <p class="paragraph paragraph-lg max-w-160">{subtitle}</p>
+        <Button href="#booking" variant="primary" size="lg" class="max-w-full justify-self-start">{cta}</Button>
+      </div>
+    </div>
+
+    <slot />
+  </div>
+</section>

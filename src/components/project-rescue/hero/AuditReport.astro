@@ -1,0 +1,35 @@
+---
+import AuditReportRow from "@/components/project-rescue/hero/AuditReportRow.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+
+export type Props = {
+  class?: string;
+};
+
+const { class: className } = Astro.props;
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const { report } = t("projectRescue", "hero");
+---
+
+<div class:list={["relative", className]}>
+  <div
+    aria-hidden="true"
+    class="absolute inset-x-5 -top-4 hidden h-8 rounded-t-lg border border-subtle bg-primary desktop:block"
+  >
+  </div>
+  <div class="relative overflow-hidden rounded-lg border border-subtle bg-primary shadow-2xl">
+    <div class="flex items-center justify-between gap-4 px-5 py-5 tablet:px-7">
+      <p class="font-display text-base font-semibold text-primary">{report.title}</p>
+      <p class="paragraph text-xs">{report.note}</p>
+    </div>
+    <dl>
+      <AuditReportRow label={report.code.label} value={report.code.value} />
+      <AuditReportRow label={report.security.label} value={report.security.value} variant="alert" />
+      <AuditReportRow label={report.architecture.label} value={report.architecture.value} />
+      <AuditReportRow label={report.access.label} value={report.access.value} />
+      <AuditReportRow label={report.recommendation.label} value={report.recommendation.value} variant="result" />
+    </dl>
+  </div>
+</div>
