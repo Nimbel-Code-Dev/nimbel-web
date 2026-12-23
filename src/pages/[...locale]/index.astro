@@ -21,12 +21,31 @@ export function getStaticPaths() {
 
 const locale = (Astro.currentLocale ?? "es") as Locale;
 const t = useTranslations(locale);
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const organization = { "@id": "https://www.nimbel.net/#organization" };
+
+const graph = [
+  {
+    "@type": "FAQPage",
+    "@id": `${pageUrl}#faq`,
+    url: pageUrl,
+    inLanguage: locale,
+    about: organization,
+    publisher: organization,
+    mainEntity: t("faq", "items").map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer.join(" ") },
+    })),
+  },
+];
 ---
 
 <Layout
   title={t("meta", "title")}
   description={t("meta", "description")}
   lang={locale}
+  graph={graph}
 >
   <HeroSection />
   <ClientsSection />

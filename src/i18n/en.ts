@@ -170,6 +170,27 @@ export const en = {
     note: "Fixed price before each phase starts · Excluding VAT",
     link: "See how much an app costs, phase by phase",
   },
+  faq: {
+    eyebrowNumber: "(08)",
+    eyebrow: "FAQ",
+    title: "Frequent",
+    titleHighlight: "questions",
+    items: [
+      {
+        question: "What is custom software development?",
+        answer: [
+          "Building a tool designed for your company: your processes, your data and the way you work. The tool adapts to you and grows when your business needs it.",
+        ],
+      },
+      {
+        question: "When is custom software better than off-the-shelf software (SaaS)?",
+        answer: [
+          "Off-the-shelf software makes sense when your process is the same as any other company's, such as accounting, payroll or email. There are already good tools for that, and there's no point in building them again.",
+          "Custom software makes sense when the way you work is part of what sets you apart, when you need several tools to share data, when you're changing how you operate to fit the limitations of a program, or when licenses go up with every new user. Often the answer is to combine both: keep the SaaS that works and build custom what doesn't fit.",
+        ],
+      },
+    ],
+  },
   services: {
     headline:
       "Custom software development, with AI where it adds value.",

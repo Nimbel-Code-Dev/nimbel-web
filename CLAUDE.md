@@ -5,6 +5,7 @@
 - Nunca usar `npm install` ni `yarn`. Solo `pnpm`
 - El `pnpm-lock.yaml` debe commitearse siempre
 - Comentarios (JS, CSS y HTML/`<!-- -->`): por defecto ninguno. Solo si explican algo no obvio que el código no puede decir (un bug de navegador, una restricción externa), y en una línea. Nunca para describir lo que hace el código ni para rellenar.
+- Antes de dar un cambio por terminado, revisa los warnings de Tailwind en los archivos tocados y corrígelos todos.
 
 ### estilos
 

@@ -29,8 +29,8 @@ Pregunta también si falta un asset que el usuario dice haber dejado, o si un te
 
 ## 3. Construir
 
-- **Componente reutilizable**: lo que el usuario pida como componente, o lo que vaya a servir en más de un sitio, va a `src/components/ui/` con props en inglés, `class` y slot para el contenido. La sección lo usa y lo coloca; el componente no sabe nada de la sección. Ejemplo: `PhoneMock.astro`, hecho solo con CSS y con medidas en `cqw` para escalar con su ancho.
-- **Sección**: en `src/components/home/<Nombre>Section.astro`, o donde vivan las de esa página.
+- **Componente de UI**: solo las piezas genéricas del design system (botón, logo, mockup…) o lo que el usuario pida expresamente como componente de UI. Va a `src/components/ui/` con props en inglés, `class` y slot para el contenido. La sección lo usa y lo coloca; el componente no sabe nada de la sección. Ejemplo: `PhoneMock.astro`, hecho solo con CSS y con medidas en `cqw` para escalar con su ancho.
+- **Sección**: en `src/components/home/<Nombre>Section.astro`, o donde vivan las de esa página. Las piezas propias de una sección van en su misma carpeta (`src/components/home/FaqList.astro`), aunque puedan servir más adelante en otra página.
 - **Medidas**: calcula la escala de la captura comparándola con el contenedor real (`--container-content`) y usa la clase de Tailwind más cercana.
 - **Coherencia entre secciones**: si el diseño choca con una sección ya hecha (por ejemplo, el tamaño del H2), sigue la existente y avisa al final.
 - **Textos**: literales del diseño, en `src/i18n/es.ts` y `en.ts` con las mismas claves. La traducción al inglés la haces tú: dilo.

@@ -170,6 +170,27 @@ export const es = {
     note: "Precio cerrado antes de empezar cada fase · Sin IVA",
     link: "Mira cuánto cuesta una app, fase a fase",
   },
+  faq: {
+    eyebrowNumber: "(08)",
+    eyebrow: "Dudas",
+    title: "Preguntas",
+    titleHighlight: "frecuentes",
+    items: [
+      {
+        question: "¿Qué es el desarrollo de software a medida?",
+        answer: [
+          "Crear una herramienta pensada para tu empresa: tus procesos, tus datos y tu forma de trabajar. La herramienta se adapta a ti y crece cuando tu negocio lo necesita.",
+        ],
+      },
+      {
+        question: "¿Cuándo conviene un software a medida frente a uno estándar (SaaS)?",
+        answer: [
+          "Un programa estándar conviene cuando tu proceso es igual al de cualquier otra empresa, como la contabilidad, las nóminas o el correo. Para eso ya hay buenas herramientas y no tiene sentido hacerlas de nuevo.",
+          "El software a medida conviene cuando tu forma de trabajar es parte de lo que te diferencia, cuando necesitas que varias herramientas compartan datos, cuando estás cambiando tu operativa para encajar en las limitaciones de un programa o cuando las licencias suben con cada usuario nuevo. Muchas veces la respuesta es combinar las dos cosas: mantener el SaaS que funciona y desarrollar a medida lo que no encaja.",
+        ],
+      },
+    ],
+  },
   services: {
     headline: "Desarrollo de software a medida, con IA donde aporta.",
     headlineHighlight1: "IA",
