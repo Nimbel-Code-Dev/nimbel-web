@@ -728,6 +728,26 @@ export const en = {
       titleHighlight: "in your hands.",
       points: ["No per-user licenses", "Full access", "Freedom to have another team maintain it"],
     },
+    location: {
+      eyebrowNumber: "(07)",
+      eyebrow: "Near you",
+      title: "App development",
+      titleHighlight: "in Barcelona.",
+      text: "We have a team in Barcelona, so if you're there we can meet in person. The rest of the project moves forward remotely, with frequent deliveries.",
+      facts: [
+        { label: "Team", value: "Barcelona and Ripollet" },
+        { label: "Healthcare", value: "FAMBA, with Hospital Clínic" },
+        { label: "Education", value: "StartUB, Universitat de Barcelona" },
+      ],
+      map: {
+        team: { name: "Barcelona", detail: "Team" },
+        places: {
+          ripollet: { name: "Ripollet", detail: "Team" },
+          clinic: { name: "Hospital Clínic", detail: "FAMBA" },
+          university: { name: "Universitat de Barcelona", detail: "StartUB" },
+        },
+      },
+    },
     barcelona: {
       title: "App development in Barcelona",
       paragraphs: [

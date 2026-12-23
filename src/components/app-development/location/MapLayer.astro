@@ -1,0 +1,20 @@
+---
+export type MapLayerTone = "subtle" | "strong";
+
+export type Props = {
+  image: ImageMetadata;
+  tone: MapLayerTone;
+};
+
+const { image, tone } = Astro.props;
+
+const tones: Record<MapLayerTone, string> = {
+  subtle: "bg-(--border-color-subtle)",
+  strong: "bg-(--border-color-strong)",
+};
+---
+
+<span
+  aria-hidden="true"
+  class:list={["absolute inset-0 mask-contain mask-center mask-no-repeat", tones[tone]]}
+  style={`mask-image: url("${image.src}")`}></span>

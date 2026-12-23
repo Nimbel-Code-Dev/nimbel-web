@@ -1,0 +1,42 @@
+---
+export type MapPlaceSize = "md" | "lg";
+export type MapPlaceLabelSide = "start" | "end";
+
+export type Props = {
+  name: string;
+  detail: string;
+  size?: MapPlaceSize;
+  labelSide?: MapPlaceLabelSide;
+  class?: string;
+};
+
+const { name, detail, size = "md", labelSide = "end", class: className } = Astro.props;
+
+const halos: Record<MapPlaceSize, string> = {
+  md: "size-6 tablet:size-8",
+  lg: "size-8 tablet:size-11",
+};
+
+const labelSides: Record<MapPlaceLabelSide, string> = {
+  start: "right-4 tablet:right-5",
+  end: "left-4 tablet:left-5",
+};
+---
+
+<li class:list={["absolute", className]}>
+  <span
+    aria-hidden="true"
+    class:list={["absolute flex -translate-1/2 items-center justify-center rounded-full bg-accent/30", halos[size]]}
+  >
+    <span class="size-2.5 rounded-full border border-(--background-color-primary) bg-accent tablet:size-3.5 tablet:border-2"></span>
+  </span>
+  <p
+    class:list={[
+      "absolute flex -translate-y-1/2 flex-col rounded-lg border border-subtle bg-primary px-2 py-0.5 font-display text-xs whitespace-nowrap max-[22rem]:w-max max-[22rem]:max-w-28 max-[22rem]:whitespace-normal tablet:gap-0.5 tablet:px-3 tablet:py-2",
+      labelSides[labelSide],
+    ]}
+  >
+    <span class="font-semibold text-primary desktop:text-sm">{name}</span>
+    <span class="text-secondary">{detail}</span>
+  </p>
+</li>

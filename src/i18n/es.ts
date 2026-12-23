@@ -726,6 +726,26 @@ export const es = {
       titleHighlight: "en tu poder.",
       points: ["Sin licencias por usuario", "Acceso completo", "Libertad para que lo mantenga otro equipo"],
     },
+    location: {
+      eyebrowNumber: "(07)",
+      eyebrow: "Cerca de ti",
+      title: "Desarrollo de apps",
+      titleHighlight: "en Barcelona.",
+      text: "Tenemos equipo en Barcelona, así que si estás allí podemos reunirnos en persona. El resto del proyecto avanza en remoto, con entregas frecuentes.",
+      facts: [
+        { label: "Equipo", value: "Barcelona y Ripollet" },
+        { label: "Salud", value: "FAMBA, con el Hospital Clínic" },
+        { label: "Educación", value: "StartUB, Universitat de Barcelona" },
+      ],
+      map: {
+        team: { name: "Barcelona", detail: "Equipo" },
+        places: {
+          ripollet: { name: "Ripollet", detail: "Equipo" },
+          clinic: { name: "Hospital Clínic", detail: "FAMBA" },
+          university: { name: "Universitat de Barcelona", detail: "StartUB" },
+        },
+      },
+    },
     barcelona: {
       title: "Desarrollo de apps en Barcelona",
       paragraphs: [

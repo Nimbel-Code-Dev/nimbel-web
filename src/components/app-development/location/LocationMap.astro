@@ -1,0 +1,43 @@
+---
+import mainRoads from "@/assets/app-development/barcelona-main-roads.svg";
+import streets from "@/assets/app-development/barcelona-streets.svg";
+import MapLayer from "@/components/app-development/location/MapLayer.astro";
+import MapPlace from "@/components/app-development/location/MapPlace.astro";
+import Card from "@/components/ui/Card.astro";
+import Pill from "@/components/ui/Pill.astro";
+
+type Place = { name: string; detail: string };
+
+export type Props = {
+  team: Place;
+  places: { ripollet: Place; clinic: Place; university: Place };
+  class?: string;
+};
+
+const { team, places, class: className } = Astro.props;
+---
+
+<figure class:list={["relative max-w-3xl self-start", className]}>
+  <Card class="relative">
+    <div class="relative -ml-[20%] aspect-140/99 w-5/4 tablet:ml-0 tablet:w-full">
+      <MapLayer image={streets} tone="subtle" />
+      <MapLayer image={mainRoads} tone="strong" />
+      <ul>
+        <MapPlace {...places.ripollet} size="lg" class="top-[8.44%] left-[51.77%]" />
+        <MapPlace {...places.clinic} labelSide="start" class="top-[86.56%] left-[49.86%]" />
+        <MapPlace {...places.university} class="top-[88.56%] left-[54.23%]" />
+      </ul>
+    </div>
+    <Pill variant="accent" size="responsive" class="absolute top-12 left-3 tablet:top-5 tablet:right-7 tablet:left-auto">
+      {team.name}
+      <span class="font-normal">· {team.detail}</span>
+    </Pill>
+  </Card>
+  <figcaption
+    class="mt-2 w-fit rounded bg-primary font-display text-xs text-secondary tablet:absolute tablet:bottom-3 tablet:left-3 tablet:mt-0 tablet:px-2 tablet:py-1"
+  >
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="focus-ring hover:underline"
+      >© OpenStreetMap</a
+    >
+  </figcaption>
+</figure>

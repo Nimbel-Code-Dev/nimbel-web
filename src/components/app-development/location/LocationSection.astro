@@ -1,0 +1,31 @@
+---
+import LocationFact from "@/components/app-development/location/LocationFact.astro";
+import LocationMap from "@/components/app-development/location/LocationMap.astro";
+import Section from "@/components/ui/Section.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const location = t("appDevelopment", "location");
+---
+
+<Section id="location" divider="bottom">
+  <SectionHeading
+    id="location-title"
+    number={location.eyebrowNumber}
+    label={location.eyebrow}
+    title={location.title}
+    highlight={location.titleHighlight}
+  />
+
+  <div class="mt-8 grid gap-x-8 gap-y-10 xl:grid-cols-12 desktop:mt-10">
+    <div class="fade-in-left max-w-lg xl:col-span-5 xl:pr-8">
+      <p class="paragraph paragraph-lg">{location.text}</p>
+      <dl class="mt-8 desktop:mt-20">
+        {location.facts.map(({ label, value }) => <LocationFact label={label} value={value} />)}
+      </dl>
+    </div>
+    <LocationMap team={location.map.team} places={location.map.places} class="xl:col-span-7" />
+  </div>
+</Section>
