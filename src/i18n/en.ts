@@ -657,11 +657,38 @@ export const en = {
       "You don't need to know about technology: we talk about your product and your customers, and we explain every technical decision so you understand what you have. We have a team in Barcelona, so if you're there we can meet in person.",
     ],
     audience: {
-      title: "App development for businesses and professionals with an idea",
-      paragraphs: [
-        "It's for you if you have a business or years of experience in your industry, an idea for a digital product for your customers or your market, and you don't have developers or want to set up a technology department.",
-        "It's also for companies that want their own app for their customers or their team without hiring anyone.",
-      ],
+      eyebrowNumber: "(02)",
+      eyebrow: "Who it's for",
+      title: "App development for businesses",
+      titleHighlight: "and professionals with an idea.",
+      subtitle:
+        "You have a business or years of experience in your industry, a product idea and no developers. There's no need to set up a technology department.",
+      scope: {
+        title: "Who defines the scope?",
+        text: "We decide it together: what goes into the first version and what can wait.",
+        firstVersion: "First version",
+        later: "Can wait",
+      },
+      decisions: {
+        title: "Who makes the technical decisions?",
+        text: "We do, and we explain each one so you understand what you have.",
+        decision: "Decision",
+        reason: "Why",
+        explained: "Explained",
+      },
+      deliverables: {
+        title: "What do I get?",
+        text: "A defined scope and a fixed budget for each phase, and frequent deliveries.",
+        phase: "Phase 1",
+        items: ["Defined scope", "Fixed budget"],
+        deliveries: "Deliveries",
+      },
+      evolution: {
+        title: "And afterwards?",
+        text: "We maintain the product and keep it evolving.",
+        maintenance: "Maintenance",
+        growth: "Evolution",
+      },
     },
     barcelona: {
       title: "App development in Barcelona",

@@ -1,0 +1,34 @@
+---
+import { Icon } from "astro-icon/components";
+import PanelLabel from "@/components/app-development/audience/PanelLabel.astro";
+import PlaceholderLine from "@/components/app-development/audience/PlaceholderLine.astro";
+
+export type Props = {
+  decision: string;
+  reason: string;
+  explained: string;
+};
+
+const { decision, reason, explained } = Astro.props;
+---
+
+<div class="flex h-full flex-col rounded-lg bg-elevated p-3">
+  <PanelLabel>{decision}</PanelLabel>
+  <div class="mt-2.5 mb-5 flex flex-col gap-2 text-primary">
+    <PlaceholderLine class="w-3/4" />
+    <PlaceholderLine class="w-1/2" />
+  </div>
+  <PanelLabel tone="accent">{reason}</PanelLabel>
+  <div class="mt-2.5 flex flex-col gap-2 text-secondary">
+    <PlaceholderLine class="w-5/6" />
+    <PlaceholderLine class="w-3/4" />
+    <PlaceholderLine class="w-7/8" />
+    <PlaceholderLine class="w-3/5" />
+  </div>
+  <p
+    class="mt-auto inline-flex h-7 items-center gap-1 self-start rounded-full bg-accent px-2.5 font-display text-xs font-semibold text-accent-foreground"
+  >
+    <Icon name="material-symbols:check" class="size-4" />
+    {explained}
+  </p>
+</div>

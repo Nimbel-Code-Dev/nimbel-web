@@ -1,0 +1,16 @@
+---
+export type PanelLabelTone = "secondary" | "accent";
+
+export type Props = {
+  tone?: PanelLabelTone;
+};
+
+const { tone = "secondary" } = Astro.props;
+
+const tones: Record<PanelLabelTone, string> = {
+  secondary: "text-secondary",
+  accent: "text-accent",
+};
+---
+
+<p class:list={["font-display text-xs font-semibold uppercase", tones[tone]]}><slot /></p>

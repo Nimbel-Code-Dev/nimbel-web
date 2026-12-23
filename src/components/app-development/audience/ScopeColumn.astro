@@ -1,0 +1,20 @@
+---
+export type ScopeColumnTone = "secondary" | "accent";
+
+export type Props = {
+  label: string;
+  tone: ScopeColumnTone;
+};
+
+const { label, tone } = Astro.props;
+
+const tones: Record<ScopeColumnTone, string> = {
+  secondary: "text-secondary",
+  accent: "text-accent",
+};
+---
+
+<div class:list={["rounded-lg bg-elevated px-2.5 py-3", tones[tone]]}>
+  <p class="font-display text-xs font-semibold whitespace-nowrap">{label}</p>
+  <ul class="mt-2.5 flex flex-col gap-2"><slot /></ul>
+</div>

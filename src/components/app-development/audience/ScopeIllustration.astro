@@ -1,0 +1,26 @@
+---
+import PlaceholderLine from "@/components/app-development/audience/PlaceholderLine.astro";
+import ScopeColumn from "@/components/app-development/audience/ScopeColumn.astro";
+import ScopeItem from "@/components/app-development/audience/ScopeItem.astro";
+
+export type Props = {
+  firstVersion: string;
+  later: string;
+};
+
+const { firstVersion, later } = Astro.props;
+---
+
+<div class="grid h-full grid-cols-2 gap-4">
+  <ScopeColumn label={firstVersion} tone="accent">
+    <ScopeItem tone="accent"><PlaceholderLine class="w-3/5" /></ScopeItem>
+    <ScopeItem tone="accent"><PlaceholderLine class="w-4/5" /></ScopeItem>
+    <ScopeItem tone="accent"><PlaceholderLine class="w-1/2" /></ScopeItem>
+    <ScopeItem tone="accent"><PlaceholderLine class="w-3/4" /></ScopeItem>
+  </ScopeColumn>
+  <ScopeColumn label={later} tone="secondary">
+    <ScopeItem tone="secondary"><PlaceholderLine class="w-3/5" /></ScopeItem>
+    <ScopeItem tone="secondary"><PlaceholderLine class="w-4/5" /></ScopeItem>
+    <ScopeItem tone="secondary"><PlaceholderLine class="w-1/2" /></ScopeItem>
+  </ScopeColumn>
+</div>

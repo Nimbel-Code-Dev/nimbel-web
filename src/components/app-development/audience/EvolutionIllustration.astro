@@ -1,0 +1,26 @@
+---
+export type Props = {
+  maintenance: string;
+  growth: string;
+};
+
+const { maintenance, growth } = Astro.props;
+---
+
+<div class="flex justify-between font-display text-xs">
+  <span class="text-secondary">{maintenance}</span>
+  <span class="font-semibold text-accent">{growth}</span>
+</div>
+<svg viewBox="0 0 252 192" fill="none" class="mt-1 min-h-0 w-full flex-1 text-accent">
+  <marker id="growth-point" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="7" refY="7">
+    <circle cx="7" cy="7" r="5" fill="var(--background-color-primary)" stroke="currentColor" stroke-width="3"></circle>
+  </marker>
+  <path d="M0 184H252" stroke="var(--border-color-subtle)" stroke-width="2"></path>
+  <polyline
+    points="14,157 74,127 134,97 194,46 244,8"
+    stroke="currentColor"
+    stroke-width="3"
+    marker-start="url(#growth-point)"
+    marker-mid="url(#growth-point)"
+    marker-end="url(#growth-point)"></polyline>
+</svg>

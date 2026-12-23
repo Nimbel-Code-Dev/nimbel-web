@@ -1,0 +1,18 @@
+---
+export type ScopeItemTone = "secondary" | "accent";
+
+export type Props = {
+  tone: ScopeItemTone;
+};
+
+const { tone } = Astro.props;
+
+const tones: Record<ScopeItemTone, string> = {
+  secondary: "border-subtle",
+  accent: "border-accent opacity-80",
+};
+---
+
+<li class:list={["flex h-8 flex-col justify-center rounded-md border bg-primary px-2", tones[tone]]}>
+  <slot />
+</li>

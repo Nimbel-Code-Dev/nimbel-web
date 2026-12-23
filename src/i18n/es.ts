@@ -655,11 +655,38 @@ export const es = {
       "No necesitas saber de tecnología: hablamos de tu producto y de tus clientes, y te explicamos cada decisión técnica para que entiendas lo que tienes. Tenemos equipo en Barcelona, así que si estás allí podemos reunirnos en persona.",
     ],
     audience: {
-      title: "Desarrollo de apps para empresas y profesionales con una idea",
-      paragraphs: [
-        "Es para ti si tienes un negocio o una experiencia de años en tu sector, una idea de producto digital para tus clientes o para tu mercado, y no tienes programadores ni quieres montar un departamento de tecnología.",
-        "También para empresas que quieren una app propia para sus clientes o su equipo sin contratar a nadie.",
-      ],
+      eyebrowNumber: "(02)",
+      eyebrow: "Para quién es",
+      title: "Desarrollo de apps para empresas",
+      titleHighlight: "y profesionales con una idea.",
+      subtitle:
+        "Tienes un negocio o años de experiencia en tu sector, una idea de producto y ningún programador. No hace falta montar un departamento de tecnología.",
+      scope: {
+        title: "¿Quién define el alcance?",
+        text: "Lo decidimos juntos: qué entra en la primera versión y qué puede esperar.",
+        firstVersion: "Primera versión",
+        later: "Puede esperar",
+      },
+      decisions: {
+        title: "¿Quién toma las decisiones técnicas?",
+        text: "Nosotros, y te explicamos cada una para que entiendas lo que tienes.",
+        decision: "Decisión",
+        reason: "Por qué",
+        explained: "Explicada",
+      },
+      deliverables: {
+        title: "¿Qué recibo?",
+        text: "Alcance y presupuesto cerrado de cada fase, y entregas frecuentes.",
+        phase: "Fase 1",
+        items: ["Alcance cerrado", "Presupuesto cerrado"],
+        deliveries: "Entregas",
+      },
+      evolution: {
+        title: "¿Y después?",
+        text: "Mantenemos el producto y lo hacemos evolucionar.",
+        maintenance: "Mantenimiento",
+        growth: "Evolución",
+      },
     },
     barcelona: {
       title: "Desarrollo de apps en Barcelona",
