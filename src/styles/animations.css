@@ -60,3 +60,12 @@
     }
   }
 }
+
+@utility tilt {
+  @media (prefers-reduced-motion: no-preference) {
+    transform: perspective(var(--tilt-perspective, 80rem))
+      rotateX(calc(var(--tilt-y, 0) * -1 * var(--tilt-max, 8deg)))
+      rotateY(calc(var(--tilt-x, 0) * var(--tilt-max, 8deg)));
+    transition: transform 300ms ease-out;
+  }
+}
