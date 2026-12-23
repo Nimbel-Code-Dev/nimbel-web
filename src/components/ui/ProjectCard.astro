@@ -1,6 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
-import TextLink from "@/components/ui/TextLink.astro";
+import Link from "@/components/ui/Link.astro";
 
 export type ProjectCardBackground = "elevated" | "primary";
 
@@ -58,7 +58,7 @@ const linkTarget = external ? { target: "_blank", rel: "noopener" } : {};
           <a
             href={href}
             {...linkTarget}
-            class="underline-offset-4 group-hover:underline after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-(--border-color-accent)"
+            class="link-underline after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-(--border-color-accent)"
           >
             {title}
           </a>
@@ -67,16 +67,15 @@ const linkTarget = external ? { target: "_blank", rel: "noopener" } : {};
     </h3>
     {
       linkLabel && (
-        <TextLink
+        <Link
           href={href}
-          underline="hover"
           aria-label={linkAriaLabel}
-          class="group-hover:underline after:absolute after:inset-0"
+          class="after:absolute after:inset-0"
           {...linkTarget}
         >
           {linkLabel}
           <Icon slot="icon-end" name="material-symbols:arrow-right-alt" />
-        </TextLink>
+        </Link>
       )
     }
   </div>

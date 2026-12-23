@@ -3,7 +3,7 @@ import BookingConfirmation from "@/components/booking/BookingConfirmation.astro"
 import BookingForm from "@/components/booking/BookingForm.astro";
 import BookingHost from "@/components/booking/BookingHost.astro";
 import BookingPicker from "@/components/booking/BookingPicker.astro";
-import TextLink from "@/components/ui/TextLink.astro";
+import Link from "@/components/ui/Link.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 
 const locale = (Astro.currentLocale ?? "es") as Locale;
@@ -26,9 +26,9 @@ const messages = ["empty", "error", "taken"] as const;
   <div role="status" class="contents">
     {messages.map((id) => <p data-booking-message={id} hidden class="paragraph paragraph-md text-primary">{t("booking", id)}</p>)}
   </div>
-  <TextLink data-booking-fallback hidden href={calendlyUrl} target="_blank" rel="noopener noreferrer">
+  <Link data-booking-fallback hidden href={calendlyUrl} target="_blank" rel="noopener noreferrer">
     {t("booking", "fallback")}
-  </TextLink>
+  </Link>
 </div>
 
 <script>

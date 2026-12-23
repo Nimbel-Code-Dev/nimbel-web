@@ -1,0 +1,53 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type LinkVariant = "standalone" | "inline";
+
+type BaseProps = {
+  variant?: LinkVariant;
+  class?: string;
+};
+type AsAnchor = Omit<HTMLAttributes<"a">, "class"> & { as?: "a" };
+type AsButton = Omit<HTMLAttributes<"button">, "class"> & { as: "button" };
+
+export type Props = BaseProps & (AsAnchor | AsButton);
+
+const {
+  as: Tag = "a",
+  variant = "standalone",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const variants: Record<LinkVariant, string> = {
+  standalone: "font-display text-base font-semibold text-primary",
+  inline: "",
+};
+
+const hasIconEnd = Astro.slots.has("icon-end");
+
+const attrs: Record<string, unknown> =
+  Tag === "button" ? { type: "button", ...rest } : rest;
+// Sin trim, el salto de línea del slot separa el texto del icono
+const content = (await Astro.slots.render("default")).trim();
+---
+
+<Tag
+  class:list={["group focus-ring cursor-pointer", variants[variant], className]}
+  {...attrs}
+>
+  <span class="link-underline">
+    <Fragment set:html={content} />
+    {hasIconEnd && (
+      <>
+        &nbsp;
+        <span
+          class="[&_svg]:ml-1 [&_svg]:inline-block [&_svg]:size-5"
+          aria-hidden="true"
+        >
+          <slot name="icon-end" />
+        </span>
+      </>
+    )}
+  </span>
+</Tag>

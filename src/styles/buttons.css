@@ -24,7 +24,9 @@
 }
 
 @utility btn-text {
-  @apply text-primary after:absolute after:h-0.5 after:bg-current after:opacity-0 hover:after:opacity-100;
+  @apply text-primary after:absolute after:h-0.5 after:origin-left after:scale-x-0 after:bg-current
+         hover:after:scale-x-100 focus-visible:after:scale-x-100
+         motion-safe:after:transition-transform motion-safe:after:duration-300 motion-safe:after:ease-out;
 }
 
 @utility btn-sm {

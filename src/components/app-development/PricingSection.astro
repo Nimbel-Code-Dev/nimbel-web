@@ -6,7 +6,7 @@ import PriceScale from "@/components/ui/PriceScale.astro";
 import PricingPhase from "@/components/ui/PricingPhase.astro";
 import Section from "@/components/ui/Section.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
-import TextLink from "@/components/ui/TextLink.astro";
+import Link from "@/components/ui/Link.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 import { navLinks } from "@/utils/navigation";
 
@@ -52,10 +52,10 @@ const pricingHref = navLinks.find(({ id }) => id === "pricing")?.href[locale] ??
 
     <div class="mt-8 flex flex-col items-start gap-5 border-t border-subtle pt-8 desktop:pt-10">
       <p class="paragraph paragraph-md">{pricing.note}</p>
-      <TextLink href={pricingHref} underline="hover">
+      <Link href={pricingHref}>
         {pricing.link}
         <Icon slot="icon-end" name="material-symbols:arrow-right-alt" />
-      </TextLink>
+      </Link>
     </div>
   </Card>
 </Section>

@@ -4,6 +4,7 @@ import streets from "@/assets/app-development/barcelona-streets.svg";
 import MapLayer from "@/components/app-development/location/MapLayer.astro";
 import MapPlace from "@/components/app-development/location/MapPlace.astro";
 import Card from "@/components/ui/Card.astro";
+import Link from "@/components/ui/Link.astro";
 import Pill from "@/components/ui/Pill.astro";
 
 type Place = { name: string; detail: string };
@@ -36,8 +37,6 @@ const { team, places, class: className } = Astro.props;
   <figcaption
     class="mt-2 w-fit rounded bg-primary font-display text-xs text-secondary tablet:absolute tablet:bottom-3 tablet:left-3 tablet:mt-0 tablet:px-2 tablet:py-1"
   >
-    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="focus-ring hover:underline"
-      >© OpenStreetMap</a
-    >
+    <Link variant="inline" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</Link>
   </figcaption>
 </figure>

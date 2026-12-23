@@ -1,6 +1,7 @@
 ---
 import GuideField from "@/components/pricing/guide/GuideField.astro";
 import Button from "@/components/ui/Button.astro";
+import Link from "@/components/ui/Link.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 
 const locale = (Astro.currentLocale ?? "es") as Locale;
@@ -46,7 +47,7 @@ const privacy = locale === "en" ? "/en/privacidad/" : "/privacidad/";
   </div>
   <p class="paragraph paragraph-sm">
     {form.privacyNote}
-    <a href={privacy} class="underline underline-offset-4">{form.privacyLink}</a>.
+    <Link variant="inline" href={privacy} class="text-primary">{form.privacyLink}</Link>.
   </p>
 </form>
 
