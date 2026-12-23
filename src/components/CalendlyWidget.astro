@@ -1,0 +1,48 @@
+---
+export type Props = {
+  url: string;
+  class?: string;
+};
+
+const { url, class: className } = Astro.props;
+---
+
+<calendly-widget data-url={url} class:list={["block", className]}></calendly-widget>
+
+<script>
+  import { loadScript } from "@/scripts/loadScript";
+
+  type CalendlyWindow = Window & {
+    Calendly?: { initInlineWidget: (options: { url: string; parentElement: HTMLElement }) => void };
+  };
+
+  class CalendlyWidget extends HTMLElement {
+    #observer?: IntersectionObserver;
+
+    connectedCallback() {
+      this.#observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        this.#observer?.disconnect();
+        void this.#mount();
+      });
+      this.#observer.observe(this);
+    }
+
+    disconnectedCallback() {
+      this.#observer?.disconnect();
+    }
+
+    async #mount() {
+      await loadScript("https://assets.calendly.com/assets/external/widget.js");
+      if (!this.isConnected || this.childElementCount) return;
+      (window as CalendlyWindow).Calendly?.initInlineWidget({ url: this.dataset.url!, parentElement: this });
+    }
+  }
+
+  customElements.define("calendly-widget", CalendlyWidget);
+
+  window.addEventListener("message", ({ origin, data }) => {
+    if (origin !== "https://calendly.com" || data?.event !== "calendly.event_scheduled") return;
+    window.umami?.track("reserva");
+  });
+</script>

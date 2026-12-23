@@ -252,62 +252,64 @@ const docPath = "M-26 -34h34l18 18v50h-52Z";
 <script>
   const SCENE_MS = 6000;
 
-  document.querySelectorAll<HTMLElement>("[data-demo]").forEach((root) => {
-    const steps = [...root.querySelectorAll<HTMLElement>("[data-step]")];
-    const toggle = root.querySelector<HTMLButtonElement>("[data-toggle]")!;
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let scene = 1;
-    let timer = 0;
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll<HTMLElement>("[data-demo]").forEach((root) => {
+      const steps = [...root.querySelectorAll<HTMLElement>("[data-step]")];
+      const toggle = root.querySelector<HTMLButtonElement>("[data-toggle]")!;
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let scene = 1;
+      let timer = 0;
 
-    const show = (n: number) => {
-      scene = n;
-      root.dataset.scene = String(n);
-      steps.forEach((step, i) => {
-        step.toggleAttribute("data-active", i + 1 === n);
-        step.querySelector("button")!.toggleAttribute("aria-current", i + 1 === n);
-      });
-    };
-    const stop = () => {
-      window.clearTimeout(timer);
-      timer = 0;
-      toggle.textContent = toggle.dataset.replay!;
-    };
-    const queue = () => {
-      timer = window.setTimeout(() => {
-        if (scene < steps.length) show(scene + 1);
-        if (scene < steps.length) queue();
-        else stop();
-      }, SCENE_MS);
-    };
-    const play = () => {
-      // Vaciar la escena reinicia las animaciones si ya estaba en la primera
-      root.dataset.scene = "";
-      void root.offsetWidth;
+      const show = (n: number) => {
+        scene = n;
+        root.dataset.scene = String(n);
+        steps.forEach((step, i) => {
+          step.toggleAttribute("data-active", i + 1 === n);
+          step.querySelector("button")!.toggleAttribute("aria-current", i + 1 === n);
+        });
+      };
+      const stop = () => {
+        window.clearTimeout(timer);
+        timer = 0;
+        toggle.textContent = toggle.dataset.replay!;
+      };
+      const queue = () => {
+        timer = window.setTimeout(() => {
+          if (scene < steps.length) show(scene + 1);
+          if (scene < steps.length) queue();
+          else stop();
+        }, SCENE_MS);
+      };
+      const play = () => {
+        // Vaciar la escena reinicia las animaciones si ya estaba en la primera
+        root.dataset.scene = "";
+        void root.offsetWidth;
+        show(1);
+        toggle.textContent = toggle.dataset.pause!;
+        queue();
+      };
+
+      steps.forEach((step, i) =>
+        step.querySelector("button")!.addEventListener("click", () => {
+          stop();
+          show(i + 1);
+        })
+      );
+      root.dataset.ready = "";
       show(1);
-      toggle.textContent = toggle.dataset.pause!;
-      queue();
-    };
+      if (calm) return;
 
-    steps.forEach((step, i) =>
-      step.querySelector("button")!.addEventListener("click", () => {
-        stop();
-        show(i + 1);
-      })
-    );
-    root.dataset.ready = "";
-    show(1);
-    if (calm) return;
-
-    toggle.hidden = false;
-    toggle.addEventListener("click", () => (timer ? stop() : play()));
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        play();
-      },
-      { threshold: 0.5 }
-    );
-    observer.observe(root.querySelector("svg")!);
+      toggle.hidden = false;
+      toggle.addEventListener("click", () => (timer ? stop() : play()));
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          observer.disconnect();
+          play();
+        },
+        { threshold: 0.5 }
+      );
+      observer.observe(root.querySelector("svg")!);
+    });
   });
 </script>

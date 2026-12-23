@@ -1,4 +1,5 @@
 ---
+import CalendlyWidget from "@/components/CalendlyWidget.astro";
 import SocialIcon from "@/components/ui/SocialIcon.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 import { socialNetworks } from "@/utils/socialNetworks";
@@ -60,11 +61,10 @@ const highlightedHeadline = highlightText(
     <div class="flex flex-col lg:flex-row gap-12 lg:gap-16">
       <!-- Left: Calendly widget -->
       <div class="w-full lg:w-1/2">
-        <div
-          class="calendly-inline-widget w-full rounded-lg overflow-hidden"
-          data-url="https://calendly.com/ruben-nimbel/meeting?hide_event_type_details=1"
-          style="min-width:320px;height:700px;"
-        ></div>
+        <CalendlyWidget
+          url="https://calendly.com/ruben-nimbel/meeting?hide_event_type_details=1"
+          class="h-175 w-full min-w-80 overflow-hidden rounded-lg"
+        />
       </div>
 
       <!-- Right: Contact options -->
@@ -118,29 +118,3 @@ const highlightedHeadline = highlightText(
     </div>
   </div>
 </section>
-
-<script is:inline>
-  (function() {
-    var loaded = false;
-    var observer = new IntersectionObserver(function(entries) {
-      if (entries[0].isIntersecting && !loaded) {
-        loaded = true;
-        var s = document.createElement('script');
-        s.src = 'https://assets.calendly.com/assets/external/widget.js';
-        s.async = true;
-        document.head.appendChild(s);
-        observer.disconnect();
-      }
-    }, { threshold: 0.1 });
-    var target = document.getElementById('booking');
-    if (target) observer.observe(target);
-
-    // Cuando Calendly confirma una reserva, se cuenta como evento en Umami
-    window.addEventListener('message', function(e) {
-      if (e.origin !== 'https://calendly.com') return;
-      if (e.data && e.data.event === 'calendly.event_scheduled' && window.umami) {
-        window.umami.track('reserva');
-      }
-    });
-  })();
-</script>

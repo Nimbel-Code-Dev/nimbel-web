@@ -33,5 +33,5 @@ const { label, class: className } = Astro.props;
 
 <script>
   import { initThemeToggle } from "@/scripts/themeToggle";
-  initThemeToggle();
+  document.addEventListener("astro:page-load", initThemeToggle);
 </script>

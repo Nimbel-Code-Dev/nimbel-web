@@ -5,6 +5,7 @@
 // La usan /consultoria-ia/formulario/ (solicitud) y /consultoria-ia/preparacion/
 // (formulario largo, tras el pago). Noindex y fuera del sitemap (decisiones.md, 2026-12-14).
 import { useTranslations, type Locale } from "@/i18n/utils";
+import HubSpotForm from "@/components/HubSpotForm.astro";
 import Layout from "@/layouts/Layout.astro";
 
 interface Props {
@@ -83,15 +84,8 @@ const steps = page.steps ?? journey.steps;
 
       <!-- Sin padding: el formulario de HubSpot ya trae el suyo -->
       <div class="bg-nimbel-surface rounded-lg shadow-md overflow-hidden w-full">
-        <div
-          class="hs-form-frame"
-          data-region="na1"
-          data-form-id={formId}
-          data-portal-id="51196399"
-        ></div>
+        <HubSpotForm formId={formId} />
       </div>
     </div>
   </section>
 </Layout>
-
-<script is:inline src="https://js.hsforms.net/forms/embed/51196399.js" defer></script>

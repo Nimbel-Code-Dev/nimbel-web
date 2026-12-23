@@ -34,5 +34,5 @@ const messages = ["empty", "error", "taken"] as const;
 <script>
   import { initBooking } from "@/scripts/booking";
 
-  initBooking();
+  document.addEventListener("astro:page-load", initBooking);
 </script>

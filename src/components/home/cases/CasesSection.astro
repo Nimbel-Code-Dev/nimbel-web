@@ -78,5 +78,5 @@ const items = t("testimonials", "items");
 
 <script>
   import { initCasesCarousel } from "@/scripts/casesCarousel";
-  initCasesCarousel();
+  document.addEventListener("astro:page-load", initCasesCarousel);
 </script>

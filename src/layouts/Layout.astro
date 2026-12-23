@@ -1,7 +1,9 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import Footer from "@/components/footer/Footer.astro";
 import Navbar from "@/components/navbar/Navbar.astro";
 import type { Locale } from "@/i18n/utils";
+import fontFaces from "@/styles/fonts.css?raw";
 import { ctaHref } from "@/utils/navigation";
 import "@/styles/global.css";
 
@@ -228,11 +230,17 @@ const hreflangEn = alternates
 
     <!-- Aplica el tema guardado antes de pintar para evitar el parpadeo -->
     <script is:inline>
-      try {
-        const theme = localStorage.getItem("theme");
-        if (theme === "light" || theme === "dark") document.documentElement.classList.add(theme);
-      } catch {}
+      const applySavedTheme = () => {
+        try {
+          const theme = localStorage.getItem("theme");
+          if (theme === "light" || theme === "dark") document.documentElement.classList.add(theme);
+        } catch {}
+      };
+      applySavedTheme();
+      document.addEventListener("astro:after-swap", applySavedTheme);
     </script>
+
+    <ClientRouter />
 
     <!-- JSON-LD -->
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
@@ -253,13 +261,24 @@ const hreflangEn = alternates
       data-website-id="df31acca-6889-40ff-88e7-de2d24215ea9"
       data-domains="www.nimbel.net"></script>
 
-    <!-- Fonts -->
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Persistido: si las @font-face se reinsertan al navegar, el texto parpadea -->
+    <style is:inline set:html={fontFaces} data-astro-transition-persist="fonts"></style>
 
     <!-- Preload critical assets -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/instrument-sans-variable.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/clash-display-medium.woff2"
+      crossorigin
+    />
     <link
       rel="preload"
       as="font"
@@ -274,19 +293,6 @@ const hreflangEn = alternates
       href="/fonts/clash-display-semibold.woff2"
       crossorigin
     />
-
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap"
-      />
-    </noscript>
   </head>
   <body>
     <a
@@ -307,8 +313,10 @@ const hreflangEn = alternates
       import { initAnimateOnView } from "@/scripts/animateOnView";
       import { initTilt } from "@/scripts/tilt";
 
-      initAnimateOnView();
-      initTilt();
+      document.addEventListener("astro:page-load", () => {
+        initAnimateOnView();
+        initTilt();
+      });
     </script>
   </body>
 </html>

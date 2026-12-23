@@ -1,0 +1,36 @@
+---
+export type Props = {
+  formId: string;
+};
+
+const { formId } = Astro.props;
+const portalId = "51196399";
+---
+
+<hubspot-form
+  class="hs-form-frame block"
+  data-region="na1"
+  data-form-id={formId}
+  data-portal-id={portalId}
+></hubspot-form>
+
+<script>
+  import { loadScript } from "@/scripts/loadScript";
+
+  let started = false;
+
+  class HubSpotForm extends HTMLElement {
+    connectedCallback() {
+      // HubSpot solo arranca una vez por carga y se queda con el body de entonces, que el ClientRouter reemplaza
+      if (started) {
+        // En este punto la URL aún es la de la página anterior
+        document.addEventListener("astro:after-swap", () => window.location.reload(), { once: true });
+        return;
+      }
+      started = true;
+      void loadScript(`https://js.hsforms.net/forms/embed/${this.dataset.portalId}.js`);
+    }
+  }
+
+  customElements.define("hubspot-form", HubSpotForm);
+</script>
