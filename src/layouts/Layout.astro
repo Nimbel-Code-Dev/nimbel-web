@@ -311,8 +311,10 @@ const hreflangEn = alternates
     <Footer ctaHref={cta} />
     <script>
       import { initAnimateOnView } from "@/scripts/animateOnView";
+      import { initPageExit } from "@/scripts/pageExit";
       import { initTilt } from "@/scripts/tilt";
 
+      initPageExit();
       document.addEventListener("astro:page-load", () => {
         initAnimateOnView();
         initTilt();

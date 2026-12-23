@@ -5,6 +5,13 @@
   }
 }
 
+@keyframes fade-out {
+  to {
+    opacity: 0;
+    transform: var(--fade-in-from);
+  }
+}
+
 @utility fade-in {
   --fade-in-from: none;
 }
@@ -31,6 +38,13 @@
 
     &.is-in-view {
       animation-play-state: running;
+    }
+  }
+
+  [data-leaving] {
+    & body > :is(main, footer),
+    & .is-in-view {
+      animation: fade-out 200ms ease-in forwards;
     }
   }
 }
