@@ -18,12 +18,13 @@ const frames: Record<TerminalMockVariant, string> = {
 };
 
 const cursors: Record<TerminalMockVariant, string> = {
-  default: "bg-current/70",
+  default: "bg-inverse/50",
   accent: "bg-accent",
 };
 ---
 
 <div
+  data-terminal
   class:list={[
     "flex scheme-dark flex-col overflow-hidden rounded-xl bg-primary font-mono text-secondary shadow-2xl",
     frames[variant],
@@ -35,8 +36,19 @@ const cursors: Record<TerminalMockVariant, string> = {
     <p class="truncate text-sm text-secondary/70 tablet:text-base">{title}</p>
   </div>
   <div class="flex flex-1 flex-col bg-shade/50 px-5 py-6 text-sm leading-7 tablet:p-8 tablet:text-base tablet:leading-8">
-    <p class="text-secondary/70"><span aria-hidden="true">$ </span>{command}</p>
+    <p class="text-secondary/70"><span aria-hidden="true">$ </span><span data-terminal-text>{command}</span></p>
     <slot />
-    <span class:list={["mt-auto size-4", cursors[variant]]} aria-hidden="true"></span>
+    <span class="mt-auto flex h-4" aria-hidden="true">
+      <span
+        data-terminal-cursor
+        class:list={["size-4 data-typing:absolute data-typing:mt-1.5 data-typing:ml-0.5 tablet:data-typing:mt-2", cursors[variant]]}
+      ></span>
+    </span>
   </div>
 </div>
+
+<script>
+  import { initTerminalTyping } from "@/scripts/terminalTyping";
+
+  document.addEventListener("astro:page-load", initTerminalTyping);
+</script>

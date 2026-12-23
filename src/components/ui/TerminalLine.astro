@@ -27,7 +27,7 @@ const icons: Record<TerminalLineTone, string | undefined> = {
 const icon = icons[tone];
 ---
 
-<p class:list={["flex gap-1.5", tones[tone], className]}>
+<p data-terminal-line class:list={["flex gap-1.5 data-pending:opacity-0 print:opacity-100", tones[tone], className]}>
   {icon && <Icon name={icon} class="h-lh w-4 shrink-0" aria-hidden="true" />}
-  <span><slot /></span>
+  <span data-terminal-text><slot /></span>
 </p>
