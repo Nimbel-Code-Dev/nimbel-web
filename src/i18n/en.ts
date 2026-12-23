@@ -144,6 +144,32 @@ export const en = {
     previousLabel: "Previous case",
     nextLabel: "Next case",
   },
+  pricing: {
+    eyebrowNumber: "(07)",
+    eyebrow: "Pricing and timelines",
+    title: "Know what it costs",
+    titleHighlight: "before you start.",
+    subtitle: "We work in phases, each with a fixed budget and timeline. Prices exclude VAT.",
+    phases: {
+      mvp: {
+        title: "MVP",
+        description: "One key feature to validate your idea.",
+        price: "€5,000 – €6,500",
+      },
+      basic: {
+        title: "Basic app",
+        description: "Users, permissions and an admin panel.",
+        price: "€10,000 – €18,000",
+      },
+      next: {
+        title: "Afterwards",
+        description: "Each phase, with its own fixed budget.",
+      },
+    },
+    scale: ["€0", "€5,000", "€10,000", "€15,000", "€20,000"],
+    note: "Fixed price before each phase starts · Excluding VAT",
+    link: "See how much an app costs, phase by phase",
+  },
   services: {
     headline:
       "Custom software development, with AI where it adds value.",

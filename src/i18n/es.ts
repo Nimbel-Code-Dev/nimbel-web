@@ -144,6 +144,32 @@ export const es = {
     previousLabel: "Caso anterior",
     nextLabel: "Caso siguiente",
   },
+  pricing: {
+    eyebrowNumber: "(07)",
+    eyebrow: "Precio y plazos",
+    title: "Sabes lo que cuesta",
+    titleHighlight: "antes de empezar.",
+    subtitle: "Trabajamos por fases, con presupuesto cerrado y plazo en cada una. Precios sin IVA.",
+    phases: {
+      mvp: {
+        title: "MVP",
+        description: "Una función clave para validar tu idea.",
+        price: "5.000 – 6.500 €",
+      },
+      basic: {
+        title: "App básica",
+        description: "Usuarios, permisos y panel de gestión.",
+        price: "10.000 – 18.000 €",
+      },
+      next: {
+        title: "Después",
+        description: "Cada fase, con su presupuesto cerrado.",
+      },
+    },
+    scale: ["0 €", "5.000 €", "10.000 €", "15.000 €", "20.000 €"],
+    note: "Precio cerrado antes de empezar cada fase · Sin IVA",
+    link: "Mira cuánto cuesta una app, fase a fase",
+  },
   services: {
     headline: "Desarrollo de software a medida, con IA donde aporta.",
     headlineHighlight1: "IA",
