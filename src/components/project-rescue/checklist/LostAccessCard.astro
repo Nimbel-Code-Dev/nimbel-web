@@ -1,0 +1,17 @@
+---
+import OpenPadlockIcon from "@/components/project-rescue/checklist/OpenPadlockIcon.astro";
+import DisplayTitle from "@/components/ui/DisplayTitle.astro";
+
+export type Props = {
+  title: string;
+  text: string;
+};
+
+const { title, text } = Astro.props;
+---
+
+<div class="fade-in-up relative rounded-2xl bg-accent px-5 py-10 text-accent-foreground tablet:px-10 desktop:py-12">
+  <OpenPadlockIcon class="w-24 desktop:w-32" />
+  <DisplayTitle as="h3" size="sm" tone="on-accent" title={title} class="mt-6 text-balance desktop:text-wrap" />
+  <p class="mt-6 font-display text-base leading-6.5 font-medium desktop:mt-10 desktop:text-lg desktop:leading-7">{text}</p>
+</div>

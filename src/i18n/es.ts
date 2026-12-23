@@ -1027,7 +1027,20 @@ export const es = {
       },
     },
     checklist: {
-      title: "¿Qué conviene tener a mano?",
+      eyebrowNumber: "(05)",
+      eyebrow: "Qué conviene tener a mano",
+      label: "Para la primera llamada",
+      items: {
+        code: "El acceso al código (GitHub, GitLab, Bitbucket o un archivo)",
+        accounts: "Quién gestiona el dominio, el alojamiento y las tiendas de apps",
+        contracts: "Los contratos o presupuestos del proveedor anterior",
+        status: "Lo que ya funciona, lo que falla y lo que te falta",
+      },
+      note: "Si no tienes alguna, no pasa nada: es lo primero que revisamos.",
+      lostAccess: {
+        title: "¿Y si no controlo el código o los servidores?",
+        text: "Es más habitual de lo que parece. Te ayudamos a recuperar los accesos: qué pedir al proveedor anterior y qué hacer si no contesta.",
+      },
     },
     audit: {
       title: "Auditoría de software",

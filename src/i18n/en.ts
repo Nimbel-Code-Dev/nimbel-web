@@ -1029,7 +1029,20 @@ export const en = {
       },
     },
     checklist: {
-      title: "What should you have at hand?",
+      eyebrowNumber: "(05)",
+      eyebrow: "What to have at hand",
+      label: "For the first call",
+      items: {
+        code: "Access to the code (GitHub, GitLab, Bitbucket or a file)",
+        accounts: "Who manages the domain, the hosting and the app stores",
+        contracts: "Contracts or quotes from the previous provider",
+        status: "What already works, what fails and what you're missing",
+      },
+      note: "If you don't have one of them, that's fine: it's the first thing we check.",
+      lostAccess: {
+        title: "What if I don't control the code or the servers?",
+        text: "It's more common than it seems. We help you recover access: what to ask the previous provider for and what to do if they don't reply.",
+      },
     },
     audit: {
       title: "Software audit",

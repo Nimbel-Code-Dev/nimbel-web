@@ -1,0 +1,27 @@
+---
+import ChecklistBoard from "@/components/project-rescue/checklist/ChecklistBoard.astro";
+import LostAccessCard from "@/components/project-rescue/checklist/LostAccessCard.astro";
+import CheckItem from "@/components/ui/CheckItem.astro";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+import Section from "@/components/ui/Section.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const checklist = t("projectRescue", "checklist");
+const { items, lostAccess } = checklist;
+---
+
+<Section id="checklist" background="elevated" divider="bottom">
+  <Eyebrow as="h2" id="checklist-title" number={checklist.eyebrowNumber} label={checklist.eyebrow} class="fade-in-left" />
+
+  <div class="mt-10 grid gap-6 desktop:grid-cols-[4fr_3fr] desktop:gap-0">
+    <ChecklistBoard label={checklist.label} note={checklist.note} class="desktop:-mr-3 desktop:mb-14">
+      <CheckItem variant="box" class="py-5">{items.code}</CheckItem>
+      <CheckItem variant="box" class="py-5">{items.accounts}</CheckItem>
+      <CheckItem variant="box" checked={false} class="py-5">{items.contracts}</CheckItem>
+      <CheckItem variant="box" checked={false} class="py-5">{items.status}</CheckItem>
+    </ChecklistBoard>
+    <LostAccessCard title={lostAccess.title} text={lostAccess.text} />
+  </div>
+</Section>

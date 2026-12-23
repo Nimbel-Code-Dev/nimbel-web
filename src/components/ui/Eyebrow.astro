@@ -1,14 +1,18 @@
 ---
+export type EyebrowTag = "p" | "h2";
+
 export type Props = {
+  as?: EyebrowTag;
+  id?: string;
   number: string;
   label: string;
   class?: string;
 };
 
-const { number, label, class: className } = Astro.props;
+const { as: Tag = "p", id, number, label, class: className } = Astro.props;
 ---
 
-<p class:list={["flex gap-2 font-display text-xs font-semibold uppercase", className]}>
+<Tag id={id} class:list={["flex gap-2 font-display text-xs font-semibold uppercase", className]}>
   <span class="text-accent">{number}</span>
   <span class="text-secondary">{label}</span>
-</p>
+</Tag>

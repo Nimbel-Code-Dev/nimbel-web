@@ -1,5 +1,5 @@
 ---
-export type DisplayTitleTag = "h1" | "h2" | "p";
+export type DisplayTitleTag = "h1" | "h2" | "h3" | "p";
 export type DisplayTitleSize = "sm" | "md" | "lg";
 export type DisplayTitleTone = "secondary" | "accent" | "on-accent";
 
@@ -7,7 +7,7 @@ export type Props = {
   as?: DisplayTitleTag;
   id?: string;
   title: string;
-  highlight: string;
+  highlight?: string;
   size?: DisplayTitleSize;
   tone?: DisplayTitleTone;
   class?: string;
@@ -39,5 +39,5 @@ const highlightTones: Record<DisplayTitleTone, string> = {
   class:list={["font-mortend font-bold tracking-[0.01em] uppercase", sizes[size], titleTones[tone], className]}
 >
   <span class="block">{title}</span>
-  <span class:list={["block", highlightTones[tone]]}>{highlight}</span>
+  {highlight && <span class:list={["block", highlightTones[tone]]}>{highlight}</span>}
 </Tag>
