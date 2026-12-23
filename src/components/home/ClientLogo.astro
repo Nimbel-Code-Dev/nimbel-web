@@ -1,0 +1,17 @@
+---
+export type Props = {
+  label: string;
+  logo: ImageMetadata;
+  class?: string;
+};
+
+const { label, logo, class: className } = Astro.props;
+---
+
+<li class="-mt-px -ml-px flex h-24 items-center justify-center border-t border-l border-subtle px-2">
+  <span
+    role="img"
+    aria-label={label}
+    class:list={["max-w-full bg-current text-secondary mask-contain mask-center mask-no-repeat", className]}
+    style={`mask-image: url("${logo.src}")`}></span>
+</li>

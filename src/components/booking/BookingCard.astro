@@ -1,8 +1,7 @@
 ---
-import { Image } from "astro:assets";
-import ruben from "@/assets/people/Ruben.jpg";
 import BookingConfirmation from "@/components/booking/BookingConfirmation.astro";
 import BookingForm from "@/components/booking/BookingForm.astro";
+import BookingHost from "@/components/booking/BookingHost.astro";
 import BookingPicker from "@/components/booking/BookingPicker.astro";
 import TextLink from "@/components/ui/TextLink.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
@@ -19,23 +18,7 @@ const messages = ["empty", "error", "taken"] as const;
   aria-busy="true"
   class="fade-in-right flex w-full min-w-0 flex-col gap-8 rounded-xl border border-subtle p-5 tablet:p-9"
 >
-  <div class="flex items-center gap-4 border-b border-subtle pb-6 tablet:gap-5 tablet:pb-7">
-    <Image
-      src={ruben}
-      alt=""
-      width={80}
-      height={80}
-      densities={[1, 2]}
-      class="size-16 shrink-0 rounded-full object-cover grayscale tablet:size-20"
-    />
-    <div class="flex min-w-0 flex-col gap-1">
-      <p class="font-display text-lg leading-6 font-semibold text-primary tablet:text-xl tablet:leading-7">
-        {t("booking", "hostName")}
-      </p>
-      <p class="paragraph paragraph-md">{t("booking", "hostRole")}</p>
-    </div>
-  </div>
-
+  <BookingHost name={t("booking", "hostName")} role={t("booking", "hostRole")} />
   <BookingPicker />
   <BookingForm />
   <BookingConfirmation />

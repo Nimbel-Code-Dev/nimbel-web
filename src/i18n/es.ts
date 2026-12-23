@@ -12,6 +12,10 @@ export const es = {
     about: "Sobre nosotros",
     blog: "Blog",
     cta: "RESERVA UNA LLAMADA",
+    homeLabel: "Nimbel Code — inicio",
+    menuLabel: "Abrir menú",
+    themeLabel: "Modo oscuro",
+    languageLabel: "Cambiar idioma",
   },
   hero: {
     headline: "Desarrollo de software a medida para empresas",

@@ -1,0 +1,23 @@
+---
+import { Image } from "astro:assets";
+import CaseSlide from "@/components/home/cases/CaseSlide.astro";
+import { getAsset } from "@/utils/images";
+
+export type Props = {
+  photo: string;
+  alt: string;
+  active: boolean;
+  showProgress: boolean;
+};
+
+const { photo, alt, active, showProgress } = Astro.props;
+---
+
+<CaseSlide data-case-photo active={active} class="absolute inset-0">
+  <Image src={getAsset(photo)} alt={alt} width={1000} class="size-full object-cover grayscale" />
+  {
+    showProgress && (
+      <div data-case-progress class="autoplay-progress absolute inset-x-0 bottom-0 h-0.5 bg-accent" />
+    )
+  }
+</CaseSlide>

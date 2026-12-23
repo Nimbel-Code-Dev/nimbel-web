@@ -1,0 +1,16 @@
+---
+export type Props = {
+  id: string;
+  label: string;
+};
+
+const { id, label } = Astro.props;
+---
+
+<div role="group" aria-labelledby={id} class="flex flex-col gap-3">
+  <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+    <p id={id} class="paragraph paragraph-md">{label}</p>
+    <slot name="aside" />
+  </div>
+  <slot />
+</div>

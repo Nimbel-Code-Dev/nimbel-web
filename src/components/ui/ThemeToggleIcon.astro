@@ -1,0 +1,14 @@
+---
+export type Props = {
+  class?: string;
+};
+
+const { class: className } = Astro.props;
+---
+
+<span
+  aria-hidden="true"
+  class:list={["inline-flex size-6.5 shrink-0 items-center justify-center [&_svg]:size-4", className]}
+>
+  <slot />
+</span>

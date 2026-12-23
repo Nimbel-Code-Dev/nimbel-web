@@ -1,0 +1,18 @@
+---
+import LanguageOption from "@/components/navbar/LanguageOption.astro";
+import type { Locale } from "@/i18n/utils";
+
+export type Props = {
+  label: string;
+  locale: Locale;
+  alternateUrl: string;
+};
+
+const { label, locale, alternateUrl } = Astro.props;
+---
+
+<div role="group" aria-label={label} class="flex items-center gap-2 text-base leading-6 font-medium text-secondary">
+  <LanguageOption label="ES" href={alternateUrl} active={locale === "es"} />
+  <span aria-hidden="true">/</span>
+  <LanguageOption label="EN" href={alternateUrl} active={locale === "en"} />
+</div>

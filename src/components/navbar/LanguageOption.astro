@@ -1,0 +1,13 @@
+---
+import NavLink from "@/components/ui/NavLink.astro";
+
+export type Props = {
+  label: string;
+  href: string;
+  active: boolean;
+};
+
+const { label, href, active } = Astro.props;
+---
+
+{active ? <span class="text-primary" aria-current="true">{label}</span> : <NavLink href={href}>{label}</NavLink>}

@@ -1,4 +1,5 @@
 ---
+import PickerGroup from "@/components/booking/PickerGroup.astro";
 import SlotButton from "@/components/booking/SlotButton.astro";
 import Button from "@/components/ui/Button.astro";
 import Skeleton from "@/components/ui/Skeleton.astro";
@@ -10,22 +11,18 @@ const t = useTranslations(locale);
 
 <div data-booking-view="pick" class="flex flex-col gap-8">
   <div data-booking-pickers class="flex flex-col gap-8">
-    <div role="group" aria-labelledby="booking-day" class="flex flex-col gap-3">
-      <p id="booking-day" class="paragraph paragraph-md">{t("booking", "dayLabel")}</p>
+    <PickerGroup id="booking-day" label={t("booking", "dayLabel")}>
       <div data-booking-days class="grid grid-cols-5 gap-2 tablet:gap-2.5">
         {Array.from({ length: 5 }, () => <Skeleton class="h-16" />)}
       </div>
-    </div>
+    </PickerGroup>
 
-    <div role="group" aria-labelledby="booking-time" class="flex flex-col gap-3">
-      <div class="flex flex-wrap items-baseline justify-between gap-x-4">
-        <p id="booking-time" class="paragraph paragraph-md">{t("booking", "timeLabel")}</p>
-        <p data-booking-timezone class="paragraph paragraph-sm"></p>
-      </div>
+    <PickerGroup id="booking-time" label={t("booking", "timeLabel")}>
+      <p slot="aside" data-booking-timezone class="paragraph paragraph-sm"></p>
       <div data-booking-times class="grid grid-cols-3 gap-2 tablet:gap-3">
         {Array.from({ length: 6 }, () => <Skeleton class="h-11" />)}
       </div>
-    </div>
+    </PickerGroup>
   </div>
 
   <Button size="lg" disabled class="w-full" data-booking-continue>{t("booking", "submit")}</Button>

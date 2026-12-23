@@ -5,20 +5,12 @@ import innocard from "@/assets/clients/logos/innocard.svg";
 import mediaje from "@/assets/clients/logos/mediaje.png";
 import startUb from "@/assets/clients/logos/startub.png";
 import unimedia from "@/assets/clients/logos/unimedia.png";
+import ClientLogo from "@/components/home/ClientLogo.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 
 const locale = (Astro.currentLocale ?? "es") as Locale;
 const t = useTranslations(locale);
-const logoAlt = t("clients", "logoAlt") as string;
-
-const clients = [
-  { name: "Hospital Clínic de Barcelona", logo: clinic, size: "w-26 h-10.5" },
-  { name: "StartUB! Universitat de Barcelona", logo: startUb, size: "w-28 h-10" },
-  { name: "Innocard", logo: innocard, size: "w-29 h-9.5" },
-  { name: "Mediajé Comunicación", logo: mediaje, size: "w-30.5 h-9" },
-  { name: "Unimedia Tech", logo: unimedia, size: "w-42.5 h-6.5" },
-  { name: "El Merkat", logo: elMerkat, size: "w-12 h-11" },
-];
+const logoAlt = (name: string) => t("clients", "logoAlt").replace("{name}", name);
 ---
 
 <section
@@ -29,21 +21,12 @@ const clients = [
   <h2 id="clients-title" class="sr-only">{t("clients", "headline")}</h2>
   <div class="page-container">
     <ul class="grid grid-cols-2 overflow-hidden tablet:grid-cols-3 desktop:grid-cols-6">
-      {
-        clients.map(({ name, logo, size }) => (
-          <li class="-mt-px -ml-px flex h-24 items-center justify-center border-t border-l border-subtle px-2">
-            <span
-              role="img"
-              aria-label={logoAlt.replace("{name}", name)}
-              class:list={[
-                "max-w-full bg-current text-secondary mask-contain mask-center mask-no-repeat",
-                size,
-              ]}
-              style={`mask-image: url("${logo.src}")`}
-            />
-          </li>
-        ))
-      }
+      <ClientLogo label={logoAlt("Hospital Clínic de Barcelona")} logo={clinic} class="h-10.5 w-26" />
+      <ClientLogo label={logoAlt("StartUB! Universitat de Barcelona")} logo={startUb} class="h-10 w-28" />
+      <ClientLogo label={logoAlt("Innocard")} logo={innocard} class="h-9.5 w-29" />
+      <ClientLogo label={logoAlt("Mediajé Comunicación")} logo={mediaje} class="h-9 w-30.5" />
+      <ClientLogo label={logoAlt("Unimedia Tech")} logo={unimedia} class="h-6.5 w-42.5" />
+      <ClientLogo label={logoAlt("El Merkat")} logo={elMerkat} class="h-11 w-12" />
     </ul>
   </div>
 </section>

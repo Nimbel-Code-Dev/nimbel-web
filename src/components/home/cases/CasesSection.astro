@@ -1,106 +1,80 @@
 ---
 import { Icon } from "astro-icon/components";
-import { Image } from "astro:assets";
-import CaseSlide from "@/components/home/cases/CaseSlide.astro";
+import CasePhoto from "@/components/home/cases/CasePhoto.astro";
+import CaseQuote from "@/components/home/cases/CaseQuote.astro";
 import CaseThumb from "@/components/home/cases/CaseThumb.astro";
 import IconButton from "@/components/ui/IconButton.astro";
+import Section from "@/components/ui/Section.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
-import { getAsset } from "@/utils/images";
 
 const locale = (Astro.currentLocale ?? "es") as Locale;
 const t = useTranslations(locale);
 const items = t("testimonials", "items");
 ---
 
-<section id="cases" aria-labelledby="cases-title" class="overflow-x-clip bg-primary py-16 desktop:py-28">
-  <div class="page-container">
-    <SectionHeading
-      id="cases-title"
-      number={t("cases", "eyebrowNumber")}
-      label={t("cases", "eyebrow")}
-      title={t("cases", "title")}
-      highlight={t("cases", "titleHighlight")}
-    />
+<Section id="cases">
+  <SectionHeading
+    id="cases-title"
+    number={t("cases", "eyebrowNumber")}
+    label={t("cases", "eyebrow")}
+    title={t("cases", "title")}
+    highlight={t("cases", "titleHighlight")}
+  />
 
-    <div
-      role="group"
-      aria-roledescription="carousel"
-      aria-label={t("cases", "carouselLabel")}
-      data-cases-carousel
-      class="fade-in-up mt-12 grid overflow-hidden rounded-xl bg-elevated tablet:grid-cols-[8fr_17fr] desktop:mt-16"
-    >
-      <div class="relative aspect-square tablet:aspect-auto">
+  <div
+    role="group"
+    aria-roledescription="carousel"
+    aria-label={t("cases", "carouselLabel")}
+    data-cases-carousel
+    class="fade-in-up mt-12 grid overflow-hidden rounded-xl bg-elevated tablet:grid-cols-[8fr_17fr] desktop:mt-16"
+  >
+    <div class="relative aspect-square tablet:aspect-auto">
+      {
+        items.map(({ photo, photoAlt }, i) => (
+          <CasePhoto photo={photo} alt={photoAlt} active={i === 0} showProgress={items.length > 1} />
+        ))
+      }
+    </div>
+
+    <div class="flex flex-col px-6 pt-6 pb-6 tablet:px-8 desktop:min-h-115 desktop:pr-9 desktop:pl-14">
+      <svg viewBox="0 0 42 24" aria-hidden="true" class="h-6 w-auto self-start fill-(--text-color-accent)">
+        <path d="M9 0h12l-7 24H0zM30 0h12l-7 24H21z"></path>
+      </svg>
+
+      <div class="mt-8 grid flex-1 desktop:mt-14" data-case-live aria-live="off">
         {
-          items.map(({ photo, photoAlt }, i) => (
-            <CaseSlide data-case-photo active={i === 0} class="absolute inset-0">
-              <Image
-                src={getAsset(photo)}
-                alt={photoAlt}
-                width={1000}
-                class="size-full object-cover grayscale"
-              />
-              {items.length > 1 && (
-                <div data-case-progress class="autoplay-progress absolute inset-x-0 bottom-0 h-0.5 bg-accent" />
-              )}
-            </CaseSlide>
+          items.map(({ id, name, role, excerpt }, i) => (
+            <CaseQuote id={id} name={name} role={role} excerpt={excerpt} active={i === 0} />
           ))
         }
       </div>
 
-      <div class="flex flex-col px-6 pt-6 pb-6 tablet:px-8 desktop:min-h-115 desktop:pr-9 desktop:pl-14">
-        <svg viewBox="0 0 42 24" aria-hidden="true" class="h-6 w-auto self-start fill-(--text-color-accent)">
-          <path d="M9 0h12l-7 24H0zM30 0h12l-7 24H21z"></path>
-        </svg>
-
-        <div class="mt-8 grid flex-1 desktop:mt-14" data-case-live aria-live="off">
-          {
-            items.map(({ id, name, role, excerpt }, i) => (
-              <CaseSlide
-                as="figure"
-                id={`testimonial-card-${id}`}
-                data-case-slide
-                active={i === 0}
-                class="col-start-1 row-start-1 flex scroll-mt-32 flex-col justify-between gap-10"
-              >
-                <blockquote class="font-display text-xl leading-7 font-medium text-pretty text-primary desktop:text-3xl desktop:leading-10">
-                  {excerpt}
-                </blockquote>
-                <figcaption class="flex flex-col gap-1">
-                  <span class="font-display text-lg leading-6 font-semibold text-primary">{name}</span>
-                  <span class="paragraph paragraph-sm">{role}</span>
-                </figcaption>
-              </CaseSlide>
-            ))
-          }
-        </div>
-
-        {
-          items.length > 1 && (
-            <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
-              <div class="flex flex-wrap items-center gap-3">
-                {items.map(({ name, photo }, i) => (
-                  <CaseThumb photo={photo} label={t("cases", "selectLabel").replace("{name}", name)} active={i === 0} />
-                ))}
-                <p class="font-display text-sm font-medium text-secondary">
-                  <span data-case-current>1</span> / {items.length}
-                </p>
-              </div>
-              <div class="flex gap-2">
-                <IconButton data-case-previous label={t("cases", "previousLabel")}>
-                  <Icon name="material-symbols:arrow-left-alt" />
-                </IconButton>
-                <IconButton data-case-next variant="primary" label={t("cases", "nextLabel")}>
-                  <Icon name="material-symbols:arrow-right-alt" />
-                </IconButton>
-              </div>
+      {
+        items.length > 1 && (
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+              {items.map(({ name, photo }, i) => (
+                <CaseThumb photo={photo} label={t("cases", "selectLabel").replace("{name}", name)} active={i === 0} />
+              ))}
+              <p class="font-display text-sm font-medium text-secondary">
+                <span data-case-current>1</span> / {items.length}
+              </p>
             </div>
-          )
-        }
-      </div>
+            <div class="flex gap-2">
+              <IconButton data-case-previous label={t("cases", "previousLabel")}>
+                <Icon name="material-symbols:arrow-left-alt" />
+              </IconButton>
+              <IconButton data-case-next variant="primary" label={t("cases", "nextLabel")}>
+                <Icon name="material-symbols:arrow-right-alt" />
+              </IconButton>
+            </div>
+          </div>
+        )
+      }
     </div>
   </div>
-</section>
+</Section>
 
 <script>
   import { initCasesCarousel } from "@/scripts/casesCarousel";

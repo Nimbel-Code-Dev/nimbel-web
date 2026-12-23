@@ -1,11 +1,12 @@
 ---
+import MobileMenu from "@/components/navbar/MobileMenu.astro";
+import Button from "@/components/ui/Button.astro";
+import HamburgerButton from "@/components/ui/HamburgerButton.astro";
+import LogoLink from "@/components/ui/LogoLink.astro";
+import NavLink from "@/components/ui/NavLink.astro";
+import ThemeToggle from "@/components/ui/ThemeToggle.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 import { homeHref, navLinks as navLinkConfig } from "@/utils/navigation";
-import Button from "./ui/Button.astro";
-import HamburgerButton from "./ui/HamburgerButton.astro";
-import Logo from "./ui/Logo.astro";
-import ThemeToggle from "./ui/ThemeToggle.astro";
-import MobileMenu from "./MobileMenu.astro";
 
 export type Props = {
   // Same as the Layout's: needed when the other language has a different slug
@@ -21,9 +22,10 @@ const pathname = Astro.url.pathname;
 const withSlash = (path: string) => (path.endsWith("/") ? path : `${path}/`);
 const currentPage = withSlash(pathname);
 
-const navLinks = navLinkConfig.map((link) => ({
-  label: t("navbar", link.id),
-  href: link.href[locale] ?? undefined,
+const navLinks = navLinkConfig.map(({ id, href }) => ({
+  label: t("navbar", id),
+  href: href[locale] ?? undefined,
+  current: href[locale] === currentPage,
 }));
 const home = homeHref[locale] ?? "/";
 
@@ -37,52 +39,32 @@ const alternateUrl = alternates
 
 <div class="navbar fixed inset-x-0 top-0 z-50 border-b border-subtle bg-primary desktop:border-0 desktop:bg-transparent">
   <nav class="page-container relative flex h-20 items-center justify-between gap-6 desktop:h-26">
-    <a
-      href={home}
-      class="shrink-0"
-      aria-label={
-        locale === "en" ? "Nimbel Code — home" : "Nimbel Code — inicio"
-      }
-    >
-      <Logo class="h-10 w-auto text-secondary dark:text-primary" />
-    </a>
+    <LogoLink href={home} label={t("navbar", "homeLabel")} class="shrink-0" />
 
     <ul class="hidden desktop:flex items-center gap-6 font-display text-base leading-6 font-medium text-primary whitespace-nowrap">
-      {navLinks.map((link) => (
-        <li>
-          <a
-            href={link.href}
-            class="transition-colors hover:text-accent"
-            aria-current={
-              link.href && currentPage === link.href ? "page" : undefined
-            }
-          >
-            {link.label}
-          </a>
-        </li>
-      ))}
+      {
+        navLinks.map(({ label, href, current }) => (
+          <li>
+            <NavLink href={href} current={current}>{label}</NavLink>
+          </li>
+        ))
+      }
     </ul>
 
     <div class="flex items-center gap-4">
-      <ThemeToggle />
+      <ThemeToggle label={t("navbar", "themeLabel")} />
       <Button href={ctaHref} size="sm" class="max-tablet:hidden desktop:btn-lg">
         {t("navbar", "cta")}
       </Button>
       <HamburgerButton
-        label={locale === "en" ? "Open menu" : "Abrir menú"}
+        label={t("navbar", "menuLabel")}
         controls="mobile-menu"
         class="desktop:hidden"
       />
     </div>
   </nav>
 
-  <MobileMenu
-    navLinks={navLinks}
-    locale={locale}
-    currentPage={currentPage}
-    alternateUrl={alternateUrl}
-    ctaHref={ctaHref}
-  />
+  <MobileMenu navLinks={navLinks} locale={locale} alternateUrl={alternateUrl} ctaHref={ctaHref} />
 </div>
 
 <div aria-hidden="true" class="h-20 desktop:h-26"></div>

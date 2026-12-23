@@ -1,0 +1,30 @@
+---
+import NavLink from "@/components/ui/NavLink.astro";
+
+export type FooterLink = {
+  label: string;
+  href?: string;
+};
+
+export type Props = {
+  title: string;
+  links: readonly FooterLink[];
+};
+
+const { title, links } = Astro.props;
+---
+
+<div class="flex flex-col gap-5">
+  <p class="font-mortend text-sm leading-6 font-bold uppercase text-primary">{title}</p>
+  <ul class="flex flex-col gap-3 font-display text-base leading-6 font-normal text-secondary">
+    {
+      links
+        .filter(({ href }) => href)
+        .map(({ label, href }) => (
+          <li>
+            <NavLink href={href}>{label}</NavLink>
+          </li>
+        ))
+    }
+  </ul>
+</div>

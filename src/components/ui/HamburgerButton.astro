@@ -1,4 +1,6 @@
 ---
+import HamburgerLine from "@/components/ui/HamburgerLine.astro";
+
 export type Props = {
   label: string;
   controls: string;
@@ -7,8 +9,7 @@ export type Props = {
 
 const { label, controls, class: className } = Astro.props;
 
-// id y .hamburger-line los usa scripts/mobileMenu.ts para abrir el menú y animar la X
-const line = "hamburger-line block w-4.5 h-0.5 bg-inverse transition-all duration-300";
+// scripts/mobileMenu.ts usa el id para abrir el menú y .hamburger-line para animar la X
 ---
 
 <button
@@ -19,7 +20,7 @@ const line = "hamburger-line block w-4.5 h-0.5 bg-inverse transition-all duratio
   aria-expanded="false"
   aria-controls={controls}
 >
-  <span class={line}></span>
-  <span class={line}></span>
-  <span class={line}></span>
+  <HamburgerLine />
+  <HamburgerLine />
+  <HamburgerLine />
 </button>

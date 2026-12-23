@@ -1,0 +1,27 @@
+---
+export type NavLinkVariant = "inline" | "row";
+
+export type Props = {
+  href?: string;
+  current?: boolean;
+  variant?: NavLinkVariant;
+  class?: string;
+};
+
+const { href, current = false, variant = "inline", class: className } = Astro.props;
+
+const variants: Record<NavLinkVariant, string> = {
+  inline: "",
+  row: "block py-4 text-lg leading-6 font-medium text-primary aria-[current=page]:text-accent",
+};
+
+const isExternal = href?.startsWith("https");
+---
+
+<a
+  href={href}
+  target={isExternal ? "_blank" : undefined}
+  rel={isExternal ? "noopener noreferrer" : undefined}
+  aria-current={current ? "page" : undefined}
+  class:list={["transition-colors hover:text-accent", variants[variant], className]}><slot /></a
+>

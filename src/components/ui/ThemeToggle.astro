@@ -1,39 +1,34 @@
 ---
 import { Icon } from "astro-icon/components";
+import ThemeToggleIcon from "@/components/ui/ThemeToggleIcon.astro";
 
 export type Props = {
+  label: string;
   class?: string;
 };
 
-const { class: className } = Astro.props;
-
-const iconSlot = "inline-flex size-6.5 shrink-0 items-center justify-center [&_svg]:size-4";
+const { label, class: className } = Astro.props;
 ---
 
 <button
   type="button"
   role="switch"
   aria-checked="false"
-  aria-label="Modo oscuro"
+  aria-label={label}
   data-theme-toggle
   class:list={[
-    "relative inline-flex shrink-0 cursor-pointer items-center justify-between rounded-full border border-strong p-0.75 text-secondary",
-    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-accent)",
+    "focus-ring relative inline-flex shrink-0 cursor-pointer items-center justify-between rounded-full border border-strong p-0.75 text-secondary",
     className,
   ]}
 >
-  <span class={iconSlot} aria-hidden="true"><Icon name="material-symbols:light-mode" /></span>
-  <span class={iconSlot} aria-hidden="true"><Icon name="material-symbols:dark-mode" /></span>
-  <span
-    class:list={[
-      iconSlot,
-      "absolute top-0.75 left-0.75 rounded-full bg-inverse text-inverse transition-transform duration-200 motion-reduce:transition-none dark:translate-x-full",
-    ]}
-    aria-hidden="true"
+  <ThemeToggleIcon><Icon name="material-symbols:light-mode" /></ThemeToggleIcon>
+  <ThemeToggleIcon><Icon name="material-symbols:dark-mode" /></ThemeToggleIcon>
+  <ThemeToggleIcon
+    class="absolute top-0.75 left-0.75 rounded-full bg-inverse text-inverse transition-transform duration-200 motion-reduce:transition-none dark:translate-x-full"
   >
     <Icon name="material-symbols:light-mode" class="dark:hidden" />
     <Icon name="material-symbols:dark-mode" class="hidden dark:block" />
-  </span>
+  </ThemeToggleIcon>
 </button>
 
 <script>

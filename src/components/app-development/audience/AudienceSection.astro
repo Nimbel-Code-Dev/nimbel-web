@@ -4,6 +4,7 @@ import DecisionIllustration from "@/components/app-development/audience/Decision
 import DeliverablesIllustration from "@/components/app-development/audience/DeliverablesIllustration.astro";
 import EvolutionIllustration from "@/components/app-development/audience/EvolutionIllustration.astro";
 import ScopeIllustration from "@/components/app-development/audience/ScopeIllustration.astro";
+import Section from "@/components/ui/Section.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 
@@ -13,39 +14,33 @@ const audience = t("appDevelopment", "audience");
 const { scope, decisions, deliverables, evolution } = audience;
 ---
 
-<section
-  id="audience"
-  aria-labelledby="audience-title"
-  class="overflow-x-clip bg-primary py-16 desktop:pt-28 desktop:pb-24"
->
-  <div class="page-container">
-    <SectionHeading
-      id="audience-title"
-      number={audience.eyebrowNumber}
-      label={audience.eyebrow}
-      title={audience.title}
-      highlight={audience.titleHighlight}
-      subtitle={audience.subtitle}
-      subtitleClass="max-w-160 desktop:mt-2"
-    />
+<Section id="audience" spacing="tight-end">
+  <SectionHeading
+    id="audience-title"
+    number={audience.eyebrowNumber}
+    label={audience.eyebrow}
+    title={audience.title}
+    highlight={audience.titleHighlight}
+    subtitle={audience.subtitle}
+    subtitleClass="max-w-160 desktop:mt-2"
+  />
 
-    <ol class="mt-10 grid gap-4 tablet:grid-cols-2 desktop:grid-cols-4">
-      <AudienceCard number="01" title={scope.title} text={scope.text}>
-        <ScopeIllustration firstVersion={scope.firstVersion} later={scope.later} />
-      </AudienceCard>
-      <AudienceCard number="02" title={decisions.title} text={decisions.text}>
-        <DecisionIllustration decision={decisions.decision} reason={decisions.reason} explained={decisions.explained} />
-      </AudienceCard>
-      <AudienceCard number="03" title={deliverables.title} text={deliverables.text}>
-        <DeliverablesIllustration
-          phase={deliverables.phase}
-          items={deliverables.items}
-          deliveries={deliverables.deliveries}
-        />
-      </AudienceCard>
-      <AudienceCard number="04" title={evolution.title} text={evolution.text}>
-        <EvolutionIllustration maintenance={evolution.maintenance} growth={evolution.growth} />
-      </AudienceCard>
-    </ol>
-  </div>
-</section>
+  <ol class="mt-10 grid gap-4 tablet:grid-cols-2 desktop:grid-cols-4">
+    <AudienceCard number="01" title={scope.title} text={scope.text}>
+      <ScopeIllustration firstVersion={scope.firstVersion} later={scope.later} />
+    </AudienceCard>
+    <AudienceCard number="02" title={decisions.title} text={decisions.text}>
+      <DecisionIllustration decision={decisions.decision} reason={decisions.reason} explained={decisions.explained} />
+    </AudienceCard>
+    <AudienceCard number="03" title={deliverables.title} text={deliverables.text}>
+      <DeliverablesIllustration
+        phase={deliverables.phase}
+        items={deliverables.items}
+        deliveries={deliverables.deliveries}
+      />
+    </AudienceCard>
+    <AudienceCard number="04" title={evolution.title} text={evolution.text}>
+      <EvolutionIllustration maintenance={evolution.maintenance} growth={evolution.growth} />
+    </AudienceCard>
+  </ol>
+</Section>

@@ -1,0 +1,26 @@
+---
+import { Image } from "astro:assets";
+import ruben from "@/assets/people/Ruben.jpg";
+
+export type Props = {
+  name: string;
+  role: string;
+};
+
+const { name, role } = Astro.props;
+---
+
+<div class="flex items-center gap-4 border-b border-subtle pb-6 tablet:gap-5 tablet:pb-7">
+  <Image
+    src={ruben}
+    alt=""
+    width={80}
+    height={80}
+    densities={[1, 2]}
+    class="size-16 shrink-0 rounded-full object-cover grayscale tablet:size-20"
+  />
+  <div class="flex min-w-0 flex-col gap-1">
+    <p class="font-display text-lg leading-6 font-semibold text-primary tablet:text-xl tablet:leading-7">{name}</p>
+    <p class="paragraph paragraph-md">{role}</p>
+  </div>
+</div>

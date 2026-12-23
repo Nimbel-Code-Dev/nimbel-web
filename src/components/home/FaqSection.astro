@@ -1,5 +1,6 @@
 ---
 import FaqList from "@/components/home/FaqList.astro";
+import Section from "@/components/ui/Section.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 
@@ -7,15 +8,13 @@ const locale = (Astro.currentLocale ?? "es") as Locale;
 const t = useTranslations(locale);
 ---
 
-<section id="faq" aria-labelledby="faq-title" class="overflow-x-clip border-t border-subtle bg-primary py-16 desktop:py-28">
-  <div class="page-container grid gap-x-grid-gutter gap-y-12 lg:grid-cols-[3fr_5fr]">
-    <SectionHeading
-      id="faq-title"
-      number={t("faq", "eyebrowNumber")}
-      label={t("faq", "eyebrow")}
-      title={t("faq", "title")}
-      highlight={t("faq", "titleHighlight")}
-    />
-    <FaqList items={t("faq", "items")} class="fade-in-right min-w-0" />
-  </div>
-</section>
+<Section id="faq" divider="top" containerClass="grid gap-x-grid-gutter gap-y-12 lg:grid-cols-[3fr_5fr]">
+  <SectionHeading
+    id="faq-title"
+    number={t("faq", "eyebrowNumber")}
+    label={t("faq", "eyebrow")}
+    title={t("faq", "title")}
+    highlight={t("faq", "titleHighlight")}
+  />
+  <FaqList items={t("faq", "items")} class="fade-in-right min-w-0" />
+</Section>

@@ -1,0 +1,31 @@
+---
+import CaseSlide from "@/components/home/cases/CaseSlide.astro";
+
+export type Props = {
+  id: string;
+  name: string;
+  role: string;
+  excerpt: string;
+  active: boolean;
+};
+
+const { id, name, role, excerpt, active } = Astro.props;
+---
+
+<CaseSlide
+  as="figure"
+  id={`testimonial-card-${id}`}
+  data-case-slide
+  active={active}
+  class="col-start-1 row-start-1 flex scroll-mt-32 flex-col justify-between gap-10"
+>
+  <blockquote
+    class="font-display text-xl leading-7 font-medium text-pretty text-primary desktop:text-3xl desktop:leading-10"
+  >
+    {excerpt}
+  </blockquote>
+  <figcaption class="flex flex-col gap-1">
+    <span class="font-display text-lg leading-6 font-semibold text-primary">{name}</span>
+    <span class="paragraph paragraph-sm">{role}</span>
+  </figcaption>
+</CaseSlide>

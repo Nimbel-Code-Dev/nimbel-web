@@ -1,0 +1,44 @@
+---
+export type SectionBackground = "primary" | "elevated" | "accent";
+export type SectionSpacing = "default" | "compact" | "tight-end" | "joined-end";
+export type SectionDivider = "none" | "top" | "bottom";
+
+export type Props = {
+  id: string;
+  background?: SectionBackground;
+  spacing?: SectionSpacing;
+  divider?: SectionDivider;
+  containerClass?: string;
+};
+
+const { id, background = "primary", spacing = "default", divider = "none", containerClass } = Astro.props;
+
+const backgrounds: Record<SectionBackground, string> = {
+  primary: "bg-primary",
+  elevated: "bg-elevated",
+  accent: "bg-accent",
+};
+
+const spacings: Record<SectionSpacing, string> = {
+  default: "py-16 desktop:py-28",
+  compact: "py-16 desktop:py-24",
+  "tight-end": "py-16 desktop:pt-28 desktop:pb-24",
+  "joined-end": "py-16 desktop:pt-28 desktop:pb-14",
+};
+
+const dividers: Record<SectionDivider, string> = {
+  none: "",
+  top: "border-t border-subtle",
+  bottom: "border-b border-subtle",
+};
+---
+
+<section
+  id={id}
+  aria-labelledby={`${id}-title`}
+  class:list={["overflow-x-clip", backgrounds[background], spacings[spacing], dividers[divider]]}
+>
+  <div class:list={["page-container", containerClass]}>
+    <slot />
+  </div>
+</section>
