@@ -1,9 +1,72 @@
 ---
-import AppDevelopmentPage from "@/components/AppDevelopmentPage.astro";
+import AudienceSection from "@/components/app-development/AudienceSection.astro";
+import CasesSection from "@/components/app-development/CasesSection.astro";
+import FaqSection from "@/components/app-development/FaqSection.astro";
+import HeroSection from "@/components/app-development/HeroSection.astro";
+import LocationSection from "@/components/app-development/LocationSection.astro";
+import PricingSection from "@/components/app-development/PricingSection.astro";
+import ProcessSection from "@/components/app-development/ProcessSection.astro";
+import BookingSection from "@/components/BookingSection.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+import Layout from "@/layouts/Layout.astro";
 
 export function getStaticPaths() {
   return [{ params: { locale: undefined } }]; // /desarrollo-de-apps
 }
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const title = t("appDevelopment", "title");
+const description = t("appDevelopment", "description");
+const siteUrl = "https://www.nimbel.net/";
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+
+const graph = [
+  {
+    "@type": "WebPage",
+    "@id": pageUrl,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: locale,
+    isPartOf: { "@id": `${siteUrl}#website` },
+    about: { "@id": `${siteUrl}#organization` },
+    breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+  },
+  {
+    "@type": "BreadcrumbList",
+    "@id": `${pageUrl}#breadcrumb`,
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: locale === "es" ? "Inicio" : "Home",
+        item: siteUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: t("appDevelopment", "breadcrumb"),
+        item: pageUrl,
+      },
+    ],
+  },
+];
 ---
 
-<AppDevelopmentPage locale="es" />
+<Layout
+  title={title}
+  description={description}
+  lang={locale}
+  alternates={{ es: "/desarrollo-de-apps/" }}
+  graph={graph}
+>
+  <HeroSection />
+  <AudienceSection />
+  <ProcessSection />
+  <PricingSection />
+  <CasesSection />
+  <LocationSection />
+  <FaqSection />
+  <BookingSection slot="booking" />
+</Layout>
