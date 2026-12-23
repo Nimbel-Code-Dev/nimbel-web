@@ -1,0 +1,49 @@
+---
+export type PriceScaleEnd = "open" | "closed";
+
+export type Props = {
+  amounts: readonly string[];
+  end?: PriceScaleEnd;
+  class?: string;
+};
+
+const { amounts, end = "open", class: className } = Astro.props;
+
+const SCALE_STEP = 5000;
+const SCALE_MAX_MOBILE = 20000;
+const scaleMax: Record<PriceScaleEnd, number> = {
+  open: 24000,
+  closed: 20000,
+};
+
+const lastAmounts: Record<PriceScaleEnd, string> = {
+  open: "items-center max-tablet:-translate-x-full tablet:-translate-x-1/2",
+  closed: "items-end -translate-x-full",
+};
+
+const percent = (amount: number, max: number) => `${(amount / max) * 100}%`;
+---
+
+<div
+  aria-hidden="true"
+  class:list={[
+    "relative h-5 text-sm text-secondary tablet:h-9 tablet:border-t tablet:border-subtle tablet:text-xs desktop:text-sm",
+    className,
+  ]}
+>
+  {
+    amounts.map((amount, i) => (
+      <span
+        class:list={[
+          "absolute left-(--at-mobile) flex flex-col gap-1 tablet:top-1 tablet:left-(--at)",
+          i % 2 === 1 && "max-tablet:hidden",
+          i > 0 && (i === amounts.length - 1 ? lastAmounts[end] : "-translate-x-1/2 items-center"),
+        ]}
+        style={`--at-mobile: ${percent(i * SCALE_STEP, SCALE_MAX_MOBILE)}; --at: ${percent(i * SCALE_STEP, scaleMax[end])}`}
+      >
+        <span class="h-2 border-l border-strong max-tablet:hidden" />
+        <span class="whitespace-nowrap">{amount}</span>
+      </span>
+    ))
+  }
+</div>

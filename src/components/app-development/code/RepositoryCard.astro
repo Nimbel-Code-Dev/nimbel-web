@@ -1,0 +1,31 @@
+---
+import OwnershipPoint from "@/components/app-development/code/OwnershipPoint.astro";
+import Card from "@/components/ui/Card.astro";
+import Pill from "@/components/ui/Pill.astro";
+import RepositoryFile from "@/components/ui/RepositoryFile.astro";
+
+export type Props = {
+  repo: string;
+  owner: string;
+  points: readonly string[];
+  class?: string;
+};
+
+const { repo, owner, points, class: className } = Astro.props;
+---
+
+<Card class={["px-6 pt-4 pb-8 tablet:px-8 desktop:pb-14", className].filter(Boolean).join(" ")}>
+  <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+    <p class="font-display text-lg leading-7 font-semibold text-primary">{repo}</p>
+    <Pill variant="accent">{owner}</Pill>
+  </div>
+  <ul class="mt-4 tablet:mt-8">
+    <RepositoryFile type="folder" name="app/" size="md" />
+    <RepositoryFile type="folder" name="backend/" size="md" />
+    <RepositoryFile type="folder" name="docs/" size="md" />
+    <RepositoryFile type="document" name="README.md" size="md" />
+  </ul>
+  <ul class="mt-6 flex flex-col gap-5 desktop:gap-7">
+    {points.map((point) => <OwnershipPoint>{point}</OwnershipPoint>)}
+  </ul>
+</Card>

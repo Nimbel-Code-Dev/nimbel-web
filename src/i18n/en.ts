@@ -713,6 +713,21 @@ export const en = {
       },
       axis: { start: "Start", firstVersion: "First version", later: "Afterwards" },
     },
+    pricing: {
+      eyebrowNumber: "(04)",
+      eyebrow: "Pricing",
+      title: "What it costs",
+      titleHighlight: "to build an app.",
+      note: "In phases, with a fixed budget. Prices exclude VAT.",
+      link: "See the details",
+    },
+    code: {
+      eyebrowNumber: "(05)",
+      eyebrow: "Your code",
+      title: "The code stays",
+      titleHighlight: "in your hands.",
+      points: ["No per-user licenses", "Full access", "Freedom to have another team maintain it"],
+    },
     barcelona: {
       title: "App development in Barcelona",
       paragraphs: [

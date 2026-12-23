@@ -6,11 +6,20 @@ export type Props = {
   description: string;
   price?: string;
   tone?: PricingPhaseTone;
+  class?: string;
   labelClass?: string;
   descriptionClass?: string;
 };
 
-const { title, description, price, tone = "secondary", labelClass, descriptionClass } = Astro.props;
+const {
+  title,
+  description,
+  price,
+  tone = "secondary",
+  class: className,
+  labelClass,
+  descriptionClass,
+} = Astro.props;
 
 const tones: Record<PricingPhaseTone, string> = {
   secondary: "text-primary",
@@ -18,7 +27,7 @@ const tones: Record<PricingPhaseTone, string> = {
 };
 ---
 
-<li class="flex min-w-0 flex-col justify-end gap-4 max-tablet:last:order-last">
+<li class:list={["flex min-w-0 flex-col justify-end gap-4", className]}>
   <div class:list={["flex flex-col gap-1", labelClass]}>
     <h3 class="font-display text-xl leading-7 font-semibold text-primary">{title}</h3>
     {

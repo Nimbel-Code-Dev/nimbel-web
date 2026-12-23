@@ -1,0 +1,13 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
+<li class="flex items-center gap-3 font-display text-base leading-6 font-semibold text-primary">
+  <span
+    aria-hidden="true"
+    class="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground"
+  >
+    <Icon name="material-symbols:check" class="size-4" />
+  </span>
+  <slot />
+</li>

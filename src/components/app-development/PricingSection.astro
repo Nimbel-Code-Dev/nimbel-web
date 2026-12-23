@@ -1,1 +1,61 @@
-<section id="pricing"></section>
+---
+import { Icon } from "astro-icon/components";
+import Card from "@/components/ui/Card.astro";
+import PriceBar from "@/components/ui/PriceBar.astro";
+import PriceScale from "@/components/ui/PriceScale.astro";
+import PricingPhase from "@/components/ui/PricingPhase.astro";
+import Section from "@/components/ui/Section.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+import { navLinks } from "@/utils/navigation";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const pricing = t("appDevelopment", "pricing");
+const { mvp, basic } = t("pricing", "phases");
+const pricingHref = navLinks.find(({ id }) => id === "pricing")?.href[locale] ?? undefined;
+---
+
+<Section id="pricing" containerClass="flex h-full flex-col xl:pr-4 desktop:pr-8">
+  <SectionHeading
+    id="pricing-title"
+    number={pricing.eyebrowNumber}
+    label={pricing.eyebrow}
+    title={pricing.title}
+    highlight={pricing.titleHighlight}
+  />
+
+  <Card class="mt-10 flex-1 justify-center px-6 py-8 tablet:px-8 tablet:py-10 desktop:mt-14">
+    <div class="grid gap-y-8 tablet:grid-cols-[32.5%_57.5%_1fr] tablet:gap-y-3">
+      <ol class="contents">
+        <PricingPhase title={mvp.title} description={mvp.description} price={mvp.price} descriptionClass="tablet:max-w-40">
+          <PriceBar variant="secondary" class="left-1/4 w-[7.5%]" />
+        </PricingPhase>
+        <PricingPhase
+          title={basic.title}
+          description={basic.description}
+          price={basic.price}
+          tone="accent"
+          labelClass="tablet:pl-[22%]"
+          descriptionClass="tablet:max-w-44"
+        >
+          <PriceBar variant="accent" class="left-1/2 w-2/5" />
+        </PricingPhase>
+      </ol>
+      <PriceScale
+        amounts={t("pricing", "scale")}
+        end="closed"
+        class="max-tablet:-mt-3 tablet:col-span-full"
+      />
+    </div>
+
+    <div class="mt-8 flex flex-col items-start gap-5 border-t border-subtle pt-8 desktop:pt-10">
+      <p class="paragraph paragraph-md">{pricing.note}</p>
+      <TextLink href={pricingHref} underline="hover">
+        {pricing.link}
+        <Icon slot="icon-end" name="material-symbols:arrow-right-alt" />
+      </TextLink>
+    </div>
+  </Card>
+</Section>

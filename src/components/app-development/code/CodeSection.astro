@@ -1,0 +1,22 @@
+---
+import RepositoryCard from "@/components/app-development/code/RepositoryCard.astro";
+import Section from "@/components/ui/Section.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const code = t("appDevelopment", "code");
+const { repo, owner } = t("benefits", "handover");
+---
+
+<Section id="code" containerClass="flex h-full flex-col xl:pl-4 desktop:pl-8">
+  <SectionHeading
+    id="code-title"
+    number={code.eyebrowNumber}
+    label={code.eyebrow}
+    title={code.title}
+    highlight={code.titleHighlight}
+  />
+  <RepositoryCard repo={repo} owner={owner} points={code.points} class="mt-10 flex-1 desktop:mt-14" />
+</Section>

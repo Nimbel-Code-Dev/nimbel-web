@@ -711,6 +711,21 @@ export const es = {
       },
       axis: { start: "Inicio", firstVersion: "Primera versión", later: "Después" },
     },
+    pricing: {
+      eyebrowNumber: "(04)",
+      eyebrow: "Precio",
+      title: "Cuánto cuesta",
+      titleHighlight: "crear una app.",
+      note: "Por fases, con presupuesto cerrado. Precios sin IVA.",
+      link: "Ver el detalle",
+    },
+    code: {
+      eyebrowNumber: "(05)",
+      eyebrow: "Tu código",
+      title: "El código queda",
+      titleHighlight: "en tu poder.",
+      points: ["Sin licencias por usuario", "Acceso completo", "Libertad para que lo mantenga otro equipo"],
+    },
     barcelona: {
       title: "Desarrollo de apps en Barcelona",
       paragraphs: [

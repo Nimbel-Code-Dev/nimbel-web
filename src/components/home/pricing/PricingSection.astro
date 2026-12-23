@@ -1,9 +1,9 @@
 ---
 import { Icon } from "astro-icon/components";
-import PriceBar from "@/components/home/pricing/PriceBar.astro";
-import PriceScale from "@/components/home/pricing/PriceScale.astro";
-import PricingPhase from "@/components/home/pricing/PricingPhase.astro";
 import Card from "@/components/ui/Card.astro";
+import PriceBar from "@/components/ui/PriceBar.astro";
+import PriceScale from "@/components/ui/PriceScale.astro";
+import PricingPhase from "@/components/ui/PricingPhase.astro";
 import Section from "@/components/ui/Section.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import TextLink from "@/components/ui/TextLink.astro";
@@ -49,11 +49,16 @@ const pricingHref = navLinks.find(({ id }) => id === "pricing")?.href[locale] ??
         >
           <PriceBar variant="accent" class="left-1/2 w-2/5" />
         </PricingPhase>
-        <PricingPhase title={next.title} description={next.description} descriptionClass="tablet:max-w-40">
+        <PricingPhase
+          title={next.title}
+          description={next.description}
+          class="max-tablet:order-last"
+          descriptionClass="tablet:max-w-40"
+        >
           <PriceBar variant="open" />
         </PricingPhase>
       </ol>
-      <PriceScale amounts={t("pricing", "scale")} />
+      <PriceScale amounts={t("pricing", "scale")} class="max-tablet:-mt-3 tablet:col-span-full" />
     </div>
 
     <div class="mt-8 flex flex-wrap items-center justify-between gap-6 border-t border-subtle pt-8 desktop:mt-10 desktop:pt-10">
