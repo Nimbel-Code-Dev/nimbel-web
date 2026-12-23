@@ -202,8 +202,6 @@ export const en = {
     dayLabel: "Choose a day",
     timeLabel: "Choose a time",
     submit: "Book a call",
-    previousDays: "Previous days",
-    nextDays: "Next days",
     changeSlot: "Change",
     nameLabel: "Name",
     emailLabel: "Email",

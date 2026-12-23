@@ -2,7 +2,7 @@ import { CALENDLY_API_TOKEN, CALENDLY_EVENT_TYPE_URI } from "astro:env/server";
 
 const API_URL = "https://api.calendly.com";
 const DAY_MS = 24 * 60 * 60 * 1000;
-const DAYS_AHEAD = 30;
+const DAYS_AHEAD = 7;
 
 export type Utm = Record<"utm_source" | "utm_medium" | "utm_campaign" | "utm_content" | "utm_term", string | null>;
 
@@ -49,7 +49,7 @@ async function request<T>(path: string, body?: unknown): Promise<T> {
 }
 
 export async function listSlots(): Promise<string[]> {
-  // Calendly rechaza un inicio en el pasado y los rangos de más de 31 días
+  // Calendly rechaza un inicio en el pasado
   const from = Date.now() + 60_000;
   const query = new URLSearchParams({
     event_type: CALENDLY_EVENT_TYPE_URI,

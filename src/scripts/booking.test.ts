@@ -57,7 +57,6 @@ beforeEach(() => {
     <div data-booking data-locale="es" aria-busy="true">
       <div data-booking-view="pick">
         <div data-booking-pickers>
-          <button data-booking-previous></button><button data-booking-next></button>
           <div data-booking-days></div><div data-booking-times></div>
         </div>
         <button data-booking-continue disabled></button>
@@ -75,13 +74,10 @@ beforeEach(() => {
 });
 
 describe("initBooking", () => {
-  it("shows five days per page and the times of the first one", async () => {
+  it("shows five days at most and the times of the first one", async () => {
     await start();
     expect(options("days")).toHaveLength(5);
     expect(options("times")).toHaveLength(2);
-    get("next").click();
-    expect(options("days")).toHaveLength(1);
-    expect(get<HTMLButtonElement>("next").disabled).toBe(true);
   });
 
   it("books the selected slot with the UTM of the page and tracks it", async () => {
@@ -97,10 +93,12 @@ describe("initBooking", () => {
   it("goes back to the picker without the slot when it has been taken", async () => {
     postStatus = 409;
     await start();
+    options("days")[1].click();
     submitBooking();
     await vi.waitFor(() => expect(view()).toBe("pick"));
     expect(visibleMessage()).toBe("taken");
     expect(options("times")).toHaveLength(1);
+    expect(options("days")[1].getAttribute("aria-pressed")).toBe("true");
     expect(get<HTMLButtonElement>("continue").disabled).toBe(true);
   });
 

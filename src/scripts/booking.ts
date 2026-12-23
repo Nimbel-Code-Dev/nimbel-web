@@ -1,4 +1,4 @@
-const DAYS_PER_PAGE = 5;
+const MAX_DAYS = 5;
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
 
 type View = "pick" | "details" | "done";
@@ -24,14 +24,11 @@ export function initBooking(): void {
 
     const daysBox = find("days");
     const timesBox = find("times");
-    const previous = find<HTMLButtonElement>("previous");
-    const next = find<HTMLButtonElement>("next");
     const continueButton = find<HTMLButtonElement>("continue");
     const submit = find<HTMLButtonElement>("submit");
     const form = find<HTMLFormElement>("form");
 
     let days: [string, string[]][] = [];
-    let page = 0;
     let selectedDay: string | undefined;
     let selectedSlot: string | undefined;
 
@@ -82,9 +79,8 @@ export function initBooking(): void {
     };
 
     const renderDays = () => {
-      const start = page * DAYS_PER_PAGE;
       daysBox.replaceChildren(
-        ...days.slice(start, start + DAYS_PER_PAGE).map(([day, [slot]]) => {
+        ...days.map(([day, [slot]]) => {
           const value = new Date(slot);
           const button = createOption("day-template", day === selectedDay, () => selectDay(day));
           button.querySelector("[data-weekday]")!.textContent = weekday.format(value);
@@ -93,25 +89,19 @@ export function initBooking(): void {
           return button;
         }),
       );
-      previous.disabled = page === 0;
-      next.disabled = start + DAYS_PER_PAGE >= days.length;
     };
 
-    const goToPage = (target: number) => {
-      page = target;
-      selectDay(days[page * DAYS_PER_PAGE]?.[0]);
-      renderDays();
-    };
-
-    const setSlots = (slots: string[]) => {
+    const setSlots = (slots: string[], preferredDay?: string) => {
       const groups = new Map<string, string[]>();
       slots.forEach((slot) => {
         const day = fullDate.format(new Date(slot));
         groups.set(day, [...(groups.get(day) ?? []), slot]);
       });
-      days = [...groups];
+      days = [...groups].slice(0, MAX_DAYS);
       find("pickers").hidden = !days.length;
       if (!days.length) showMessage("empty");
+      selectDay(preferredDay && groups.has(preferredDay) ? preferredDay : days[0]?.[0]);
+      renderDays();
     };
 
     const load = async () => {
@@ -119,7 +109,6 @@ export function initBooking(): void {
         const response = await fetch("/api/booking/slots");
         if (!response.ok) throw new Error(String(response.status));
         setSlots((await response.json()).slots);
-        goToPage(0);
       } catch {
         find("pickers").hidden = true;
         showMessage("error");
@@ -128,13 +117,11 @@ export function initBooking(): void {
     };
 
     const dropTakenSlot = () => {
-      const day = selectedDay;
       showMessage("taken");
-      setSlots(days.flatMap(([, slots]) => slots).filter((slot) => slot !== selectedSlot));
-      const index = days.findIndex(([name]) => name === day);
-      goToPage(Math.max(0, Math.floor(index / DAYS_PER_PAGE)));
-      if (index !== -1) selectDay(day);
-      renderDays();
+      setSlots(
+        days.flatMap(([, slots]) => slots).filter((slot) => slot !== selectedSlot),
+        selectedDay,
+      );
       showView("pick");
     };
 
@@ -174,8 +161,6 @@ export function initBooking(): void {
     root.querySelectorAll("[data-booking-timezone]").forEach((element) => {
       element.textContent = timezone.replaceAll("_", " ");
     });
-    previous.addEventListener("click", () => goToPage(page - 1));
-    next.addEventListener("click", () => goToPage(page + 1));
     continueButton.addEventListener("click", () => {
       if (!selectedSlot) return;
       const value = new Date(selectedSlot);

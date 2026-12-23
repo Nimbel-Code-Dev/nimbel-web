@@ -201,8 +201,6 @@ export const es = {
     dayLabel: "Elige un día",
     timeLabel: "Elige una hora",
     submit: "Reservar cita",
-    previousDays: "Días anteriores",
-    nextDays: "Días siguientes",
     changeSlot: "Cambiar",
     nameLabel: "Nombre",
     emailLabel: "Correo electrónico",

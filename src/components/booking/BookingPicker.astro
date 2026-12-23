@@ -1,8 +1,6 @@
 ---
-import { Icon } from "astro-icon/components";
 import SlotButton from "@/components/booking/SlotButton.astro";
 import Button from "@/components/ui/Button.astro";
-import IconButton from "@/components/ui/IconButton.astro";
 import Skeleton from "@/components/ui/Skeleton.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
 
@@ -13,17 +11,7 @@ const t = useTranslations(locale);
 <div data-booking-view="pick" class="flex flex-col gap-8">
   <div data-booking-pickers class="flex flex-col gap-8">
     <div role="group" aria-labelledby="booking-day" class="flex flex-col gap-3">
-      <div class="flex items-center justify-between">
-        <p id="booking-day" class="paragraph paragraph-md">{t("booking", "dayLabel")}</p>
-        <div class="flex gap-1">
-          <IconButton data-booking-previous disabled label={t("booking", "previousDays")}>
-            <Icon name="material-symbols:chevron-left" />
-          </IconButton>
-          <IconButton data-booking-next disabled label={t("booking", "nextDays")}>
-            <Icon name="material-symbols:chevron-right" />
-          </IconButton>
-        </div>
-      </div>
+      <p id="booking-day" class="paragraph paragraph-md">{t("booking", "dayLabel")}</p>
       <div data-booking-days class="grid grid-cols-5 gap-2 tablet:gap-2.5">
         {Array.from({ length: 5 }, () => <Skeleton class="h-16" />)}
       </div>
