@@ -930,7 +930,34 @@ export const en = {
       },
     },
     symptoms: {
-      title: "Does this sound familiar?",
+      eyebrowNumber: "(02)",
+      eyebrow: "Does this sound familiar?",
+      title: "You don't need to start from scratch.",
+      titleHighlight: "You need someone to look at what's there and explain it to you.",
+      silence: {
+        title: "Your provider stopped replying and the project was left half-finished.",
+        contact: "Provider",
+        lastSeen: "last seen a while ago",
+        messages: ["How's it going?", "Any news?", "Can you call me?"],
+        noReply: "No reply",
+      },
+      prototype: {
+        title:
+          "You built a prototype with AI and it works, but you don't dare put it in your customers' hands.",
+        badge: "Made with AI",
+        warning: "Ready for customers?",
+      },
+      payments: {
+        title: "You've been paying for months and there's still no working version.",
+        payment: "Payment",
+        progress: "Working version",
+        status: "No version",
+      },
+      access: {
+        title:
+          "You don't know where the code is, who has the passwords or what happens if something goes down.",
+        items: ["Code", "Passwords", "If something fails"],
+      },
     },
     process: {
       title: "How do we do it?",

@@ -1,5 +1,5 @@
 ---
-export type NumberedHeadingSize = "md" | "lg";
+export type NumberedHeadingSize = "sm" | "md" | "lg";
 
 export type Props = {
   number: string;
@@ -11,6 +11,7 @@ export type Props = {
 const { number, title, size = "md", class: className } = Astro.props;
 
 const sizes: Record<NumberedHeadingSize, string> = {
+  sm: "text-lg leading-7",
   md: "text-xl leading-8",
   lg: "text-2xl leading-8",
 };

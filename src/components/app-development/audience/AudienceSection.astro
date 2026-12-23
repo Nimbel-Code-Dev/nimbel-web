@@ -1,9 +1,9 @@
 ---
-import AudienceCard from "@/components/app-development/audience/AudienceCard.astro";
 import DecisionIllustration from "@/components/app-development/audience/DecisionIllustration.astro";
 import DeliverablesIllustration from "@/components/app-development/audience/DeliverablesIllustration.astro";
 import EvolutionIllustration from "@/components/app-development/audience/EvolutionIllustration.astro";
 import ScopeIllustration from "@/components/app-development/audience/ScopeIllustration.astro";
+import IllustratedCard from "@/components/ui/IllustratedCard.astro";
 import Section from "@/components/ui/Section.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { useTranslations, type Locale } from "@/i18n/utils";
@@ -26,21 +26,21 @@ const { scope, decisions, deliverables, evolution } = audience;
   />
 
   <ol class="mt-10 grid gap-4 tablet:grid-cols-2 desktop:grid-cols-4">
-    <AudienceCard number="01" title={scope.title} text={scope.text}>
+    <IllustratedCard number="01" title={scope.title} text={scope.text}>
       <ScopeIllustration firstVersion={scope.firstVersion} later={scope.later} />
-    </AudienceCard>
-    <AudienceCard number="02" title={decisions.title} text={decisions.text}>
+    </IllustratedCard>
+    <IllustratedCard number="02" title={decisions.title} text={decisions.text}>
       <DecisionIllustration decision={decisions.decision} reason={decisions.reason} explained={decisions.explained} />
-    </AudienceCard>
-    <AudienceCard number="03" title={deliverables.title} text={deliverables.text}>
+    </IllustratedCard>
+    <IllustratedCard number="03" title={deliverables.title} text={deliverables.text}>
       <DeliverablesIllustration
         phase={deliverables.phase}
         items={deliverables.items}
         deliveries={deliverables.deliveries}
       />
-    </AudienceCard>
-    <AudienceCard number="04" title={evolution.title} text={evolution.text}>
+    </IllustratedCard>
+    <IllustratedCard number="04" title={evolution.title} text={evolution.text}>
       <EvolutionIllustration maintenance={evolution.maintenance} growth={evolution.growth} />
-    </AudienceCard>
+    </IllustratedCard>
   </ol>
 </Section>

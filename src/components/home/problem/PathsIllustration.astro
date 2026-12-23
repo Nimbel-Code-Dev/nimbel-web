@@ -1,6 +1,7 @@
 ---
 import paths from "@/assets/home/problem-paths.svg";
 import PathPill from "@/components/home/problem/PathPill.astro";
+import QuestionBadge from "@/components/ui/QuestionBadge.astro";
 
 export type Props = {
   start: string;
@@ -20,9 +21,5 @@ const { start, design, code, platform } = Astro.props;
     <PathPill label={platform} class="top-[64.74%] left-[70.91%]" />
     <PathPill label={start} class="top-[89.02%] left-[18.15%]" />
   </ul>
-  <span
-    aria-hidden="true"
-    class="absolute top-[36.71%] left-[84.13%] inline-flex h-13.5 w-11 -translate-1/2 items-center justify-center rounded-full border border-subtle bg-primary text-lg font-bold text-primary"
-    >?</span
-  >
+  <QuestionBadge class="absolute top-[36.71%] left-[84.13%] -translate-1/2" />
 </div>

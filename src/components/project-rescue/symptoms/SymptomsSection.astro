@@ -1,0 +1,46 @@
+---
+import AccessIllustration from "@/components/project-rescue/symptoms/AccessIllustration.astro";
+import PaymentsIllustration from "@/components/project-rescue/symptoms/PaymentsIllustration.astro";
+import PrototypeIllustration from "@/components/project-rescue/symptoms/PrototypeIllustration.astro";
+import SilenceIllustration from "@/components/project-rescue/symptoms/SilenceIllustration.astro";
+import IllustratedCard from "@/components/ui/IllustratedCard.astro";
+import Section from "@/components/ui/Section.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+
+const locale = (Astro.currentLocale ?? "es") as Locale;
+const t = useTranslations(locale);
+const symptoms = t("projectRescue", "symptoms");
+const { silence, prototype, payments, access } = symptoms;
+---
+
+<Section id="symptoms">
+  <SectionHeading
+    id="symptoms-title"
+    number={symptoms.eyebrowNumber}
+    label={symptoms.eyebrow}
+    title={symptoms.title}
+    highlight={symptoms.titleHighlight}
+    titleClass="text-balance"
+  />
+
+  <ol class="mt-10 grid gap-4 tablet:grid-cols-2 desktop:mt-16 desktop:grid-cols-4">
+    <IllustratedCard number="01" title={silence.title} panel="flush">
+      <SilenceIllustration
+        contact={silence.contact}
+        lastSeen={silence.lastSeen}
+        messages={silence.messages}
+        noReply={silence.noReply}
+      />
+    </IllustratedCard>
+    <IllustratedCard number="02" title={prototype.title} panel="flush">
+      <PrototypeIllustration badge={prototype.badge} warning={prototype.warning} />
+    </IllustratedCard>
+    <IllustratedCard number="03" title={payments.title} panel="flush">
+      <PaymentsIllustration payment={payments.payment} progress={payments.progress} status={payments.status} />
+    </IllustratedCard>
+    <IllustratedCard number="04" title={access.title} panel="flush">
+      <AccessIllustration items={access.items} />
+    </IllustratedCard>
+  </ol>
+</Section>

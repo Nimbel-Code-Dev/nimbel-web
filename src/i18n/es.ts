@@ -928,7 +928,34 @@ export const es = {
       },
     },
     symptoms: {
-      title: "¿Te pasa esto?",
+      eyebrowNumber: "(02)",
+      eyebrow: "¿Te pasa esto?",
+      title: "No hace falta empezar de cero.",
+      titleHighlight: "Hace falta que alguien mire lo que hay y te lo explique.",
+      silence: {
+        title: "Tu proveedor dejó de contestar y el proyecto se quedó a medias.",
+        contact: "Proveedor",
+        lastSeen: "últ. vez hace tiempo",
+        messages: ["¿Cómo vamos?", "¿Hay novedades?", "¿Me llamas cuando puedas?"],
+        noReply: "Sin respuesta",
+      },
+      prototype: {
+        title:
+          "Hiciste un prototipo con IA y funciona, pero no te atreves a ponerlo en manos de tus clientes.",
+        badge: "Hecho con IA",
+        warning: "¿Listo para tus clientes?",
+      },
+      payments: {
+        title: "Llevas meses pagando y todavía no hay una versión que funcione.",
+        payment: "Pago",
+        progress: "Versión que funciona",
+        status: "Sin versión",
+      },
+      access: {
+        title:
+          "No sabes dónde está el código, quién tiene las contraseñas ni qué pasa si algo se cae.",
+        items: ["Código", "Contraseñas", "Si algo se cae"],
+      },
     },
     process: {
       title: "¿Cómo lo hacemos?",

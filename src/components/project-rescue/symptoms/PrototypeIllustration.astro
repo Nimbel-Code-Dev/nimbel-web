@@ -1,0 +1,32 @@
+---
+import { Icon } from "astro-icon/components";
+import FloatingPhone from "@/components/ui/FloatingPhone.astro";
+import Pill from "@/components/ui/Pill.astro";
+import PlaceholderLine from "@/components/ui/PlaceholderLine.astro";
+
+export type Props = {
+  badge: string;
+  warning: string;
+};
+
+const { badge, warning } = Astro.props;
+---
+
+<div class="relative mx-auto h-full w-full max-w-72">
+  <FloatingPhone class="top-8 left-1/2 w-38 -translate-x-1/2">
+    <div class="flex h-full flex-col gap-5 bg-primary px-3 pt-16 text-secondary">
+      <PlaceholderLine class="w-7/8" />
+      <PlaceholderLine class="w-5/8" />
+      <PlaceholderLine class="w-4/5" />
+      <PlaceholderLine class="w-1/2" />
+      <PlaceholderLine class="w-3/4" />
+    </div>
+  </FloatingPhone>
+  <Pill variant="raised" class="absolute top-4 left-4">{badge}</Pill>
+  <p
+    class="absolute right-4 bottom-10 flex h-9 items-center gap-1.5 rounded-lg bg-accent px-3 font-display text-xs font-semibold whitespace-nowrap text-accent-foreground"
+  >
+    <Icon name="material-symbols:warning" class="size-4 shrink-0" />
+    {warning}
+  </p>
+</div>

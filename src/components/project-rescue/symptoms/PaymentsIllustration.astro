@@ -1,0 +1,25 @@
+---
+import PaymentReceipt from "@/components/project-rescue/symptoms/PaymentReceipt.astro";
+
+export type Props = {
+  payment: string;
+  progress: string;
+  status: string;
+};
+
+const { payment, progress, status } = Astro.props;
+---
+
+<div class="mx-auto w-56 pt-6">
+  <PaymentReceipt label={payment} />
+  <PaymentReceipt label={payment} class="-mt-7.5 ml-3.5" />
+  <PaymentReceipt label={payment} class="-mt-7.5 ml-7" />
+  <PaymentReceipt label={payment} class="-mt-7.5 ml-10.5" />
+</div>
+<div class="mt-auto flex flex-col gap-2 px-4 pb-5 font-display text-xs">
+  <p class="font-semibold text-primary">{progress}</p>
+  <div class="h-2 overflow-hidden rounded-full bg-(--border-color-subtle)">
+    <div class="h-full w-1/11 rounded-full bg-accent"></div>
+  </div>
+  <p class="text-secondary">{status}</p>
+</div>

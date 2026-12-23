@@ -1,0 +1,21 @@
+---
+export type QuestionBadgeVariant = "outline" | "accent";
+
+export type Props = {
+  variant?: QuestionBadgeVariant;
+  class?: string;
+};
+
+const { variant = "outline", class: className } = Astro.props;
+
+const variants: Record<QuestionBadgeVariant, string> = {
+  outline: "h-13.5 w-11 border border-subtle bg-primary text-lg text-primary",
+  accent: "h-9 w-8 bg-accent text-base text-accent-foreground",
+};
+---
+
+<span
+  aria-hidden="true"
+  class:list={["inline-flex shrink-0 items-center justify-center rounded-full font-bold", variants[variant], className]}
+  >?</span
+>

@@ -1,0 +1,20 @@
+---
+import QuestionBadge from "@/components/ui/QuestionBadge.astro";
+
+export type Props = {
+  items: readonly string[];
+};
+
+const { items } = Astro.props;
+---
+
+<ul class="flex h-full flex-col justify-center gap-4 px-4">
+  {
+    items.map((item) => (
+      <li class="flex h-17 items-center justify-between gap-3 rounded-lg border border-dashed border-subtle bg-elevated px-4 font-display text-sm font-semibold text-primary">
+        {item}
+        <QuestionBadge variant="accent" />
+      </li>
+    ))
+  }
+</ul>
